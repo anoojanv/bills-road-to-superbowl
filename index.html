@@ -376,8 +376,8 @@ main {
    ========================================================================== */
 .hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 3.5vw, 52px);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.18fr);
+  gap: clamp(20px, 3vw, 44px);
   align-items: center;
 }
 
@@ -546,44 +546,71 @@ main {
   background: #1B2540;
 }
 
-/* Centerpiece #1 Frame: Pure White 3D Highmark Field Sculpture Studio */
-.topo-studio {
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+/* Centerpiece #1: Frameless Floating 3D Architectural New Highmark Stadium */
+.highmark-stage {
+  background: transparent;
+  border: none;
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: visible;
+  min-width: 0;
 }
 
-.topo-header {
+.hm-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--ink-3);
 }
 
-.topo-header strong { color: var(--royal); }
+.hm-lens-switch {
+  background: rgba(238, 243, 251, 0.85);
+}
 
-.topo-canvas-wrap {
+.hm-lens-switch .seg-btn {
+  min-height: 29px;
+  padding: 0 10px;
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+}
+
+.hm-telemetry {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.hm-telemetry strong {
+  color: var(--royal);
+  font-weight: 700;
+}
+
+.hm-telemetry.is-aero strong {
+  color: var(--royal-electric);
+}
+
+.highmark-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 365px;
+  height: 465px;
+  background: transparent;
+  border: none;
   overflow: hidden;
-  border-radius: 0 0 6px 6px;
   cursor: grab;
   touch-action: pan-y;
 }
 
-.topo-canvas-wrap:active { cursor: grabbing; }
+.highmark-canvas-wrap:active { cursor: grabbing; }
 
 #topo-canvas {
   display: block;
@@ -591,41 +618,226 @@ main {
   height: 100%;
 }
 
-.topo-hover-pill {
+/* Projected 3D Architectural Callout Pins */
+.hm-pin {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 9px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--royal);
+  color: var(--royal);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--ink);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 140ms ease, transform 140ms ease;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(10, 15, 30, 0.14);
+  z-index: 6;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, opacity 160ms ease, box-shadow 140ms ease;
+  will-change: transform;
 }
 
-.topo-hover-pill.visible {
+.hm-pin::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.hm-pin:hover,
+.hm-pin:focus-visible,
+.hm-pin.active {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 51, 141, 0.3);
+  z-index: 9;
+}
+
+.hm-pin.is-far {
+  opacity: 0.56;
+}
+
+.hm-pin.is-far:hover,
+.hm-pin.is-far.active {
   opacity: 1;
-  transform: translateY(0);
 }
 
-.topo-hint {
+/* Floating Architectural Pin Callout Micro-Card */
+.hm-pin-card {
   position: absolute;
-  bottom: 10px;
-  right: 12px;
+  left: 4px;
+  bottom: 34px;
+  z-index: 12;
+  width: min(296px, calc(100% - 12px));
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--royal);
+  border-radius: 5px;
+  padding: 11px 13px;
+  box-shadow: 0 12px 28px rgba(10, 15, 30, 0.10);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+}
+
+.hm-pin-card.visible {
+  display: block;
+  animation: heroClipIn 200ms var(--ease-expo) both;
+}
+
+.hm-pc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.hm-pc-kicker {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--royal);
+}
+
+.hm-pc-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-pc-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.hm-pc-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.hm-pc-body {
+  margin-top: 4px;
+  font-size: 0.77rem;
+  line-height: 1.46;
+  color: var(--ink-2);
+}
+
+.hm-pc-foot {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hm-pc-spec {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hm-pc-link {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--royal);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 51, 141, 0.22);
+  background: var(--frost);
+}
+
+.hm-pc-link:hover {
+  background: var(--royal);
+  color: #FFFFFF;
+}
+
+/* Minimal Architectural Scale & Orbit Controls Hairline Footer */
+.hm-bottom-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
-  background: rgba(255, 255, 255, 0.88);
-  padding: 3px 7px;
+}
+
+.hm-scale-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hm-scale-rule {
+  display: inline-block;
+  width: 34px;
+  height: 4px;
+  border-left: 1px solid var(--ink-3);
+  border-right: 1px solid var(--ink-3);
+  border-bottom: 1px solid var(--ink-3);
+}
+
+.hm-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hm-reset-btn {
+  padding: 2px 7px;
   border-radius: 3px;
-  pointer-events: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--royal);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: none;
+}
+
+.hm-reset-btn.visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hm-reset-btn:hover {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
 }
 
 /* Next-Game Christmas Day Leverage Strip (Inspired by jays-playoff-tracker, 10x cleaner) */
@@ -842,6 +1054,42 @@ main {
   font-weight: 700;
 }
 
+.tick-home-dot {
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--royal);
+  opacity: 0.82;
+  display: block;
+}
+
+.tick-btn.is-post .tick-home-dot {
+  background: var(--royal-electric);
+}
+
+.tick-home-spacer {
+  width: 7px;
+  height: 2px;
+  display: block;
+}
+
+.chrono-home-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--royal);
+  font-weight: 700;
+}
+
+.chrono-home-legend::before {
+  content: '';
+  width: 9px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: var(--royal);
+  display: inline-block;
+}
+
 /* Machined Vernier Hairline Cursor + Puck */
 .vernier-cursor {
   position: absolute;
@@ -874,11 +1122,90 @@ main {
 
 /* Focused Single-Game Editorial Stage */
 .chrono-stage {
-  padding: clamp(20px, 2.6vw, 28px) clamp(18px, 2.6vw, 28px);
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 28px);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-  gap: 24px 36px;
+  gap: 18px 36px;
   align-items: center;
+}
+
+.chrono-venue-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cvb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cvb-canopy-svg {
+  width: 36px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.cvb-badge {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.chrono-venue-bar.is-home .cvb-badge {
+  color: var(--royal);
+}
+
+.chrono-venue-bar.is-lxi .cvb-badge {
+  color: var(--gold);
+}
+
+.cvb-tag {
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 51, 141, 0.2);
+  background: var(--frost);
+  color: var(--royal);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.chrono-venue-bar.is-lxi .cvb-tag {
+  border-color: rgba(154, 112, 20, 0.28);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold);
+}
+
+.cvb-jump {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--royal);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+
+.cvb-jump:hover {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
 }
 
 .cs-meta {
@@ -1331,6 +1658,143 @@ main {
   border-color: var(--gold);
   background: var(--gold);
   color: #FFFFFF;
+}
+
+/* Road Through Orchard Park — Live New Highmark Postseason Strip */
+.hm-bracket-strip {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--royal);
+  border-radius: 5px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.hm-bs-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hm-bs-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--royal);
+}
+
+.hm-bs-head {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hm-bs-hfa {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 51, 141, 0.22);
+  background: var(--frost);
+  color: var(--royal);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hm-bs-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hm-bs-rounds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hm-bs-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 78px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.hm-bs-node.is-home {
+  background: var(--frost);
+  border-color: rgba(0, 51, 141, 0.34);
+}
+
+.hm-bs-node.is-bye {
+  background: rgba(212, 175, 55, 0.09);
+  border-color: rgba(154, 112, 20, 0.32);
+}
+
+.hm-bs-node.is-lxi {
+  background: rgba(212, 175, 55, 0.11);
+  border-color: rgba(154, 112, 20, 0.42);
+}
+
+.hm-bs-rnd {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hm-bs-node.is-home .hm-bs-rnd { color: var(--royal); }
+.hm-bs-node.is-bye .hm-bs-rnd,
+.hm-bs-node.is-lxi .hm-bs-rnd { color: var(--gold); }
+
+.hm-bs-svg {
+  width: 34px;
+  height: 14px;
+  display: block;
+}
+
+.hm-bs-loc {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.hm-bs-node.is-home .hm-bs-loc { color: var(--royal); }
+.hm-bs-node.is-lxi .hm-bs-loc { color: var(--gold); }
+
+.hm-bs-conn {
+  width: 10px;
+  height: 1px;
+  background: var(--rule-strong);
+  flex-shrink: 0;
 }
 
 .bracket-stage {
@@ -1967,6 +2431,145 @@ main {
   margin-top: 2px;
 }
 
+/* Chapter 04: Interactive West->East New Highmark Architectural Section Cutaway */
+.hm-section-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hm-sec-head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hm-sec-head strong { color: var(--royal); }
+
+.hm-sec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.hm-sec-pill {
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.hm-sec-pill.is-warm {
+  border-color: rgba(224, 109, 27, 0.35);
+  background: rgba(224, 109, 27, 0.09);
+  color: #B45309;
+}
+
+.hm-sec-pill.is-active {
+  border-color: rgba(0, 51, 141, 0.28);
+  background: var(--frost);
+  color: var(--royal);
+}
+
+.hm-sec-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 245px;
+  background: var(--paper);
+}
+
+#highmark-section-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hm-section-controls {
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  background: var(--sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hm-sec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.hm-sec-slider-grp {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.hm-sec-slider-grp input[type="range"] {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--royal);
+}
+
+.hm-sec-slider-grp strong {
+  color: var(--royal);
+  min-width: 76px;
+  text-align: right;
+}
+
+.hm-sec-snow-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+
+.hm-sec-snow-btn[aria-pressed="true"] {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
+}
+
+.hm-sec-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Centerpiece #4: Orchard Park Drafting-Paper Physics Sandbox */
 .sandbox-panel {
   background: var(--sheet);
@@ -2374,7 +2977,7 @@ main {
 
 @media (max-width: 960px) {
   .hero-split { grid-template-columns: 1fr; }
-  .topo-canvas-wrap { height: 285px; }
+  .highmark-canvas-wrap { height: 370px; }
   .chrono-stage { grid-template-columns: 1fr; }
   .cs-right { padding-left: 0; border-left: none; padding-top: 16px; border-top: 1px solid var(--rule); }
   .studio-split { grid-template-columns: 1fr; }
@@ -2385,9 +2988,29 @@ main {
   .mono-rail { padding: 0 12px; gap: 8px; }
   .rail-rec { display: none; }
   .rail-chip { height: 30px; padding: 0 8px; font-size: 0.62rem; }
+  .highmark-canvas-wrap { height: 335px; }
+  .hm-lens-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-lens-switch .seg-btn { min-height: 32px; padding: 0 4px; font-size: 0.56rem; text-align: center; justify-content: center; }
+  .hm-pin-card {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+  .hm-bs-right { width: 100%; }
+  .hm-bs-rounds {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hm-bs-conn { display: none; }
+  .hm-bs-node { min-width: 0; width: 100%; }
+  .hm-sec-canvas-wrap { height: 215px; }
   .chrono-instrument { padding: 14px 10px; }
   .chrono-ruler { gap: 1px; }
   .tick-lbl { font-size: 0.42rem; letter-spacing: -0.04em; }
+  .tick-home-dot { width: 5px; }
   .sandbox-head { padding: 10px 12px; font-size: 0.61rem; gap: 6px; }
   .sandbox-counter { padding: 3px 6px; font-size: 0.6rem; }
   .bracket-grid { grid-template-columns: 1fr; }
@@ -2507,22 +3130,38 @@ main {
           </div>
         </div>
 
-        <!-- CENTERPIECE #1: Interactive 3D Highmark Field Topography & Lake-Effect Wind Sculpture -->
-        <div class="topo-studio reg-frame">
-          <span class="reg-mark reg-tl" aria-hidden="true">+</span>
-          <span class="reg-mark reg-tr" aria-hidden="true">+</span>
-          <span class="reg-mark reg-bl" aria-hidden="true">+</span>
-          <span class="reg-mark reg-br" aria-hidden="true">+</span>
-
-          <div class="topo-header">
-            <span>FIG. 01 — <strong>HIGHMARK 3D TOPOGRAPHY</strong> · WKS 1–18 + LXI</span>
-            <span class="tabular" id="topo-readout">+115 DIFF · 14.3 EXP W</span>
+        <!-- CENTERPIECE #1: Frameless Interactive 3D Architectural New Highmark Stadium -->
+        <div class="highmark-stage" id="highmark-stage">
+          <div class="hm-toolbar">
+            <div class="seg-switch hm-lens-switch" id="hm-lens-switch" role="tablist" aria-label="New Highmark Stadium 3D Architectural Lenses">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-hm-lens="arch">Architectural</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="xray">X-Ray Bowl</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="aero">Aerodynamics</button>
+            </div>
+            <span class="hm-telemetry tabular" id="hm-telemetry"><strong>60,108</strong> SEATS · 64% CANOPY · 6–1 HOME</span>
           </div>
 
-          <div class="topo-canvas-wrap" id="topo-wrap">
-            <canvas id="topo-canvas" aria-label="Interactive 3D Buffalo Bills 2026 season field topography and lake-effect airflow sculpture"></canvas>
-            <div class="topo-hover-pill tabular" id="topo-hover-pill"></div>
-            <div class="topo-hint">DRAG TO ORBIT · CLICK TO LAUNCH PASS</div>
+          <div class="highmark-canvas-wrap" id="topo-wrap">
+            <canvas id="topo-canvas" aria-label="Interactive 3D architectural model of New Highmark Stadium with 64 percent cantilevered canopy, heated Kentucky bluegrass field, and Lake Erie aerodynamics"></canvas>
+            <button type="button" class="hm-pin" data-hm-pin="1" aria-label="Pin 01: 64% Asymmetrical Wind Canopy">01</button>
+            <button type="button" class="hm-pin" data-hm-pin="2" aria-label="Pin 02: Heated Natural Kentucky Bluegrass">02</button>
+            <button type="button" class="hm-pin" data-hm-pin="3" aria-label="Pin 03: World's Largest Snow-Melt Roof">03</button>
+            <button type="button" class="hm-pin" data-hm-pin="4" aria-label="Pin 04: 60,108-Seat Steep Stacked Bowl">04</button>
+            <button type="button" class="hm-pin" data-hm-pin="5" aria-label="Pin 05: Family Circle Plaza and 4,400 Perforated Panels">05</button>
+          </div>
+
+          <div class="hm-pin-card" id="hm-pin-card" role="region" aria-label="New Highmark Stadium architectural callout"></div>
+
+          <div class="hm-bottom-meta tabular">
+            <span class="hm-scale-bar">
+              <span>0</span>
+              <span class="hm-scale-rule" aria-hidden="true"></span>
+              <span>100 FT · ORCHARD PARK 42.77°N</span>
+            </span>
+            <span class="hm-bottom-right">
+              <span>DRAG 360° · CLICK PIN OR FIELD</span>
+              <button type="button" class="hm-reset-btn" id="hm-reset-btn">Reset View</button>
+            </span>
           </div>
         </div>
       </div>
@@ -2574,7 +3213,7 @@ main {
 
         <div class="chrono-instrument">
           <div class="chrono-top-bar tabular">
-            <span>CUMULATIVE POINT DIFFERENTIAL &amp; MARGIN TICKS</span>
+            <span>CUMULATIVE POINT DIFFERENTIAL &amp; MARGIN TICKS · <span class="chrono-home-legend">NEW HIGHMARK HOME</span></span>
             <span>ACTUAL: <strong>+115 (12–2)</strong> · VERIFIED EPA: <strong>+6.07 / GM</strong></span>
           </div>
 
@@ -2693,6 +3332,9 @@ main {
         <button type="button" class="bracket-tab gold" data-bview="sb">Super Bowl LXI</button>
         <button type="button" class="bracket-tab" data-bview="nfc">NFC Bracket</button>
       </div>
+
+      <!-- Live Road Through Orchard Park Home-Field Architectural Strip -->
+      <div class="hm-bracket-strip" id="hm-bracket-strip" aria-live="polite"></div>
 
       <!-- Full-Width Dynamic Sankey Probability-Ribbon Bracket -->
       <div class="bracket-stage reg-frame" id="bracket-stage" data-bview="afc">
@@ -3859,7 +4501,8 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
   let REDUCED_MOTION = motionMQ.matches;
   motionMQ.addEventListener('change', (e) => {
     REDUCED_MOTION = e.matches;
-    TopoSculpture.syncMotion();
+    Highmark3D.syncMotion();
+    if (typeof HighmarkSection !== 'undefined') HighmarkSection.syncMotion();
   });
 
   const Ticker = {
@@ -4178,6 +4821,10 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
 
   const STATE = {
     windMode: 'breeze', // 'breeze' | 'gust' | 'still'
+    stadiumLens: 'arch', // 'arch' | 'xray' | 'aero'
+    activeStadiumPin: null, // null | 1..5
+    sectionWindMph: 26, // 0..45 (Chapter 04 architectural wind-tunnel cutaway)
+    sectionSnow: false, // boolean (Chapter 04 lake-effect snowfall toggle)
     activeWeekIdx: 14,  // Default focus: Week 15 (0-indexed: 14 -> Wk 15 vs Bears AFC East clincher!)
     ledgerTab: 'roster',
     rosterUnit: 'all',
@@ -4244,8 +4891,8 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     const railSeed = document.getElementById('rail-seed-txt');
     if (railRec) railRec.textContent = rec.str;
     if (railSeed) {
-      const topAfc = res.projectedBracket.afc[0]?.abbr;
-      railSeed.textContent = topAfc === 'BUF' ? '#1 AFC' : '#2 AFC';
+      const bufEntry = res.projectedBracket.afc.find((x) => x.abbr === 'BUF');
+      railSeed.textContent = `#${bufEntry ? bufEntry.seed : 1} AFC`;
     }
 
     springNum(document.getElementById('hero-seed1-pct'), b.seed1Pct, '%', 1);
@@ -4277,10 +4924,6 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       }
     }
 
-    // Update Topo Header Readout
-    const topoR = document.getElementById('topo-readout');
-    if (topoR) topoR.textContent = `+115 DIFF · ${b.avgWins.toFixed(1)} EXP W`;
-
     // Sync Next-Game Leverage Strip switch active state
     const denOv = STATE.simOpts.overrides.wk16_BUF_DEN || 'auto';
     document.querySelectorAll('#next-game-strip [data-game-ov="wk16_BUF_DEN"]').forEach((btn) => {
@@ -4307,57 +4950,179 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     renderLabGamesAndRivals();
     renderChronograph(false);
     renderBracket(false);
-    TopoSculpture.updateFromState();
+    Highmark3D.updateFromState();
     if (STATE.sheet.open && STATE.sheet.type === 'week') {
       openWeekSheet(STATE.sheet.key);
     }
   }
 
+  /* Shared Populous Undulating Canopy Miniature SVG (Chronograph & Bracket Strip) */
+  function miniCanopySvg(active = true, cls = 'cvb-canopy-svg') {
+    const stroke = active ? '#00338D' : '#8A9BB8';
+    const fill = active ? 'rgba(0, 51, 141, 0.12)' : 'rgba(138, 155, 184, 0.08)';
+    const red = active ? '#C60C30' : '#A6B4CC';
+    return `<svg class="${cls}" viewBox="0 0 38 16" fill="none" aria-hidden="true">
+      <path d="M2 12 L4 6 Q19 1.5 34 6 L36 12 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M7 6.5 Q19 3.6 31 6.5" stroke="${red}" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="9" y1="8.5" x2="9" y2="12" stroke="${stroke}" stroke-width="0.9" opacity="0.65"/>
+      <line x1="19" y1="7.5" x2="19" y2="12" stroke="${stroke}" stroke-width="0.9" opacity="0.65"/>
+      <line x1="29" y1="8.5" x2="29" y2="12" stroke="${stroke}" stroke-width="0.9" opacity="0.65"/>
+      <line x1="1" y1="13.5" x2="37" y2="13.5" stroke="${stroke}" stroke-width="0.85" opacity="0.4"/>
+    </svg>`;
+  }
+
+  /* Cross-Chapter Navigation Helper: Focus Hero 3D New Highmark Stadium */
+  function jumpToHeroStadium(lens = 'arch', pinId = null) {
+    Highmark3D.setLens(lens, !pinId);
+    if (pinId) Highmark3D.selectPin(pinId);
+    else Highmark3D.selectPin(null);
+    SoundEngine.switchClick();
+    document.getElementById('field')?.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* Cross-Chapter Navigation Helper: Jump to Chapter 04 New Highmark Section Cutaway */
+  function openStadiumSectionTab() {
+    STATE.ledgerTab = 'stadium';
+    document.querySelectorAll('#ledger-tabs .tab-btn').forEach((b) => {
+      const act = b.dataset.ltab === 'stadium';
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    SoundEngine.switchClick();
+    renderLedger();
+    document.getElementById('studio')?.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+  }
+
   /* ------------------------------------------------------------------------
-     4. CENTERPIECE #1: 3D HIGHMARK FIELD TOPOGRAPHY & LAKE-EFFECT SCULPTURE
+     4. CENTERPIECE #1: ICONIC 3D ARCHITECTURAL NEW HIGHMARK STADIUM (PURE CANVAS 2D)
      ------------------------------------------------------------------------ */
-  const TopoSculpture = {
+  const STADIUM_PINS = [
+    {
+      id: 1,
+      num: '01',
+      label: 'Wind Canopy',
+      title: '64% Asymmetrical Canopy',
+      spec: 'POPULOUS · 750,000W ACOUSTIC FUNNEL',
+      body: 'Undulating steel cantilever rises toward midfield and extends deeper on the West windward side, deflecting Lake Erie gusts while trapping Bills Mafia roar onto the turf.',
+      pos: [0.05, 0.49, -0.68],
+      yaw: -0.64,
+      pitch: 0.54,
+      lens: 'arch'
+    },
+    {
+      id: 2,
+      num: '02',
+      label: 'Heated Grass',
+      title: 'Heated Natural Kentucky Bluegrass',
+      spec: 'TUCKAHOE TURF · 62°F SUBAIR COILS',
+      body: 'Uncovered natural grass underlain by hydronic heating coils and an Augusta-style SubAir vacuum system keeps the rootzone playable at 62°F through single-digit Lake Erie blizzards.',
+      pos: [0.0, 0.04, 0.0],
+      yaw: -0.34,
+      pitch: 0.88,
+      lens: 'xray'
+    },
+    {
+      id: 3,
+      num: '03',
+      label: 'Snow-Melt Roof',
+      title: "World's Largest Snow-Melt Roof",
+      spec: 'HYDRONIC VALLEY RING · 95+ IN/YR',
+      body: 'Automated moisture and thermal sensors trigger hot-water pipes embedded along the gutter-free canopy valley, melting heavy Orchard Park lake-effect snow on contact.',
+      pos: [-0.42, 0.45, -0.45],
+      yaw: -0.96,
+      pitch: 0.56,
+      lens: 'aero'
+    },
+    {
+      id: 4,
+      num: '04',
+      label: 'Stacked Bowl',
+      title: '60,108-Seat Steep Stacked Bowl',
+      spec: '12 FT PROXIMITY · 360° OPEN CONCOURSE',
+      body: 'Tottenham-inspired steep 3-tier geometry places fans just 12 feet above the North Endzone (NFL’s closest), complete with under-tier infrared radiant heating on open concourses.',
+      pos: [0.58, 0.25, 0.42],
+      yaw: -2.26,
+      pitch: 0.52,
+      lens: 'xray'
+    },
+    {
+      id: 5,
+      num: '05',
+      label: 'Buffalo Plaza',
+      title: 'Family Circle & 4,400 Perforated Panels',
+      spec: 'IRON-SPOT BRICK · 29-FT BISON TRIO',
+      body: 'Iron-spot brick plinth, Kleinhans-inspired charcoal colonnade fins, 4,400 charging-buffalo perforated steel wind panels, and three monumental faceted bison guarding the North portal.',
+      pos: [1.18, 0.11, 0.02],
+      yaw: -1.16,
+      pitch: 0.34,
+      lens: 'arch'
+    }
+  ];
+
+  const LENS_POSES = {
+    arch: { yaw: -0.58, pitch: 0.58 },
+    xray: { yaw: -0.46, pitch: 0.64 },
+    aero: { yaw: -0.78, pitch: 0.52 }
+  };
+
+  const Highmark3D = {
     canvas: document.getElementById('topo-canvas'),
     wrap: document.getElementById('topo-wrap'),
-    pill: document.getElementById('topo-hover-pill'),
+    telemetryEl: document.getElementById('hm-telemetry'),
+    pinCardEl: document.getElementById('hm-pin-card'),
+    resetBtn: document.getElementById('hm-reset-btn'),
+    pinEls: [],
     ctx: null,
     w: 0,
     h: 0,
     visible: true,
     stopFn: null,
-    yaw: -0.44,
-    pitch: 0.54,
-    targetYaw: -0.44,
-    targetPitch: 0.54,
+    yaw: -0.58,
+    pitch: 0.58,
+    targetYaw: -0.58,
+    targetPitch: 0.58,
     scrollPitchBias: 0,
     velYaw: 0,
+    userMoved: false,
     dragging: false,
     dragMoved: false,
     lastPtr: { x: 0, y: 0 },
     pointer: { x: -999, y: -999, active: false },
-    hoveredWeek: -1,
+    xrayMix: 0,
+    aeroMix: 0,
+    time: 0,
+    tdPulse: 0,
+    activeMilestone: null,
+    ribbonText: 'NEW HIGHMARK · BUF 12–2 · #1 AFC',
+    weatherBoost: 0,
+    ringSegs: 48,
+    ring: [],
     streams: [],
     passes: [],
     ripples: [],
-    weekHeights: [],
-    weekScreenPts: [],
-    time: 0,
+    steam: [],
+    driveArcs: [],
+    sun: { x: -0.52, y: 0.78, z: -0.35 },
 
     init() {
       if (!this.canvas || !this.wrap) return;
       this.ctx = this.canvas.getContext('2d');
-      this.updateFromState();
+      this.pinEls = Array.from(this.wrap.querySelectorAll('.hm-pin'));
+      this.buildRingTable();
       this.seedStreams();
+      this.updateFromState();
       this.resize();
 
       window.addEventListener('resize', () => this.resize(), { passive: true });
       window.addEventListener('scroll', () => {
-        const ratio = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight * 0.75, 420)));
-        this.scrollPitchBias = ratio * 0.32;
+        const ratio = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight * 0.80, 440)));
+        this.scrollPitchBias = ratio * 0.36;
+        if (REDUCED_MOTION && this.ctx) this.draw(0);
       }, { passive: true });
 
-      // Drag-to-orbit + click-to-launch 3D spiral pass + hover vortex/callout
+      // Full 360-degree drag-to-orbit + click-field to launch 3D spiral pass
       this.wrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hm-pin')) return;
         this.dragging = true;
         this.dragMoved = false;
         this.lastPtr = { x: e.clientX, y: e.clientY };
@@ -4371,28 +5136,71 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         if (this.dragging) {
           const dx = e.clientX - this.lastPtr.x;
           const dy = e.clientY - this.lastPtr.y;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) this.dragMoved = true;
-          this.targetYaw = Math.max(-0.92, Math.min(0.12, this.targetYaw + dx * 0.006));
-          this.targetPitch = Math.max(0.28, Math.min(0.86, this.targetPitch + dy * 0.0045));
-          this.velYaw = dx * 0.015;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            this.dragMoved = true;
+            this.userMoved = true;
+            this.updateResetBtn();
+          }
+          this.targetYaw += dx * 0.0072; // Unclamped 360-degree continuous orbit!
+          this.targetPitch = Math.max(0.22, Math.min(1.18, this.targetPitch + dy * 0.0052));
+          this.velYaw = dx * 0.016;
           this.lastPtr = { x: e.clientX, y: e.clientY };
+          if (REDUCED_MOTION) {
+            this.yaw = this.targetYaw;
+            this.pitch = this.targetPitch;
+            this.draw(0);
+          }
         }
-        this.detectHoveredWeek();
       });
 
       this.wrap.addEventListener('pointerup', (e) => {
+        if (!this.dragging) return;
         const wasClick = !this.dragMoved;
         this.dragging = false;
         this.wrap.releasePointerCapture?.(e.pointerId);
-        if (wasClick) {
+        if (wasClick && !e.target.closest('.hm-pin')) {
           this.launchSpiralPass();
         }
       });
 
       this.wrap.addEventListener('pointerleave', () => {
         this.pointer.active = false;
-        this.hoveredWeek = -1;
-        this.pill?.classList.remove('visible');
+      });
+
+      // Architectural Lens Switcher
+      document.getElementById('hm-lens-switch')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hm-lens]');
+        if (!btn) return;
+        SoundEngine.switchClick();
+        this.setLens(btn.dataset.hmLens, !STATE.activeStadiumPin);
+      });
+
+      // 5 Clickable Architectural Pins
+      this.pinEls.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pid = Number(btn.dataset.hmPin);
+          SoundEngine.switchClick();
+          this.selectPin(STATE.activeStadiumPin === pid ? null : pid);
+        });
+      });
+
+      // Floating Micro-Card internal close & jump buttons
+      this.pinCardEl?.addEventListener('click', (e) => {
+        if (e.target.closest('.hm-pc-close')) {
+          SoundEngine.switchClick();
+          this.selectPin(null);
+          return;
+        }
+        if (e.target.closest('[data-open-section]')) {
+          openStadiumSectionTab();
+        }
+      });
+
+      // Reset View button
+      this.resetBtn?.addEventListener('click', () => {
+        SoundEngine.switchClick();
+        this.resetView();
       });
 
       if ('IntersectionObserver' in window) {
@@ -4401,106 +5209,327 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           this.syncMotion();
         }, { threshold: 0.05 }).observe(this.wrap);
       }
+
+      // Guarantee crisp cold-boot first frame regardless of motion setting
+      this.draw(0);
       this.syncMotion();
     },
 
+    buildRingTable() {
+      const N = this.ringSegs;
+      const exp = 2.65;
+      this.ring = [];
+      for (let i = 0; i < N; i++) {
+        const th = (i / N) * Math.PI * 2;
+        const c = Math.cos(th), s = Math.sin(th);
+        const sx = Math.sign(c) * Math.pow(Math.abs(c), 2 / exp);
+        const sz = Math.sign(s) * Math.pow(Math.abs(s), 2 / exp);
+        // Subtle Memorial Auditorium mid-East/mid-West vertical facade indentation
+        const audIndent = Math.pow(Math.abs(s), 6) * 0.024;
+        // Populous undulating canopy wave height (higher at midfield, dips at N/S endzones, West windward lift)
+        const sideWave = s * s;
+        const westLift = Math.max(0, -s) * 0.036;
+        const canopyH = 0.388 + 0.072 * sideWave + westLift;
+        // Outward unit normal in XZ plane
+        const nLen = Math.hypot(sx / 1.05, sz / 0.74) || 1;
+        this.ring.push({
+          th, c, s, sx, sz,
+          audIndent,
+          canopyH,
+          nx: (sx / 1.05) / nLen,
+          nz: (sz / 0.74) / nLen,
+          isNorthPortal: c > 0.905,
+          isWestSuite: s < -0.28 && Math.abs(c) < 0.72
+        });
+      }
+    },
+
     resize() {
+      if (!this.wrap || !this.canvas || !this.ctx) return;
       const rect = this.wrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.w = Math.max(260, rect.width);
-      this.h = Math.max(240, rect.height);
+      this.h = Math.max(260, rect.height);
       this.canvas.width = Math.floor(this.w * dpr);
       this.canvas.height = Math.floor(this.h * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.draw(0);
+    },
+
+    updateResetBtn() {
+      const show = this.userMoved || STATE.activeStadiumPin !== null || STATE.stadiumLens !== 'arch';
+      this.resetBtn?.classList.toggle('visible', show);
+    },
+
+    setLens(lens, moveCamera = true) {
+      if (!LENS_POSES[lens]) lens = 'arch';
+      STATE.stadiumLens = lens;
+      document.querySelectorAll('#hm-lens-switch [data-hm-lens]').forEach((b) => {
+        const act = b.dataset.hmLens === lens;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      if (moveCamera && LENS_POSES[lens]) {
+        this.targetYaw = LENS_POSES[lens].yaw;
+        this.targetPitch = LENS_POSES[lens].pitch;
+        this.velYaw = 0;
+      }
+      if (REDUCED_MOTION) {
+        this.xrayMix = lens === 'xray' ? 1 : 0;
+        this.aeroMix = lens === 'aero' ? 1 : 0;
+        if (moveCamera) {
+          this.yaw = this.targetYaw;
+          this.pitch = this.targetPitch;
+        }
+      }
+      this.updateTelemetry();
+      this.updateResetBtn();
+      this.draw(0);
+    },
+
+    selectPin(pinId) {
+      STATE.activeStadiumPin = pinId;
+      this.pinEls.forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.hmPin) === pinId);
+      });
+      if (!pinId) {
+        this.pinCardEl?.classList.remove('visible');
+        this.updateResetBtn();
+        if (REDUCED_MOTION) this.draw(0);
+        return;
+      }
+      const pin = STADIUM_PINS.find((p) => p.id === pinId);
+      if (!pin) return;
+      this.setLens(pin.lens, false);
+      this.targetYaw = pin.yaw;
+      this.targetPitch = pin.pitch;
+      this.velYaw = 0;
+      if (REDUCED_MOTION) {
+        this.yaw = pin.yaw;
+        this.pitch = pin.pitch;
+      }
+      if (this.pinCardEl) {
+        this.pinCardEl.innerHTML = `
+          <div class="hm-pc-head">
+            <span class="hm-pc-kicker">PIN ${pin.num} · ${pin.label.toUpperCase()}</span>
+            <button type="button" class="hm-pc-close" aria-label="Close architectural callout">✕</button>
+          </div>
+          <div class="hm-pc-title">${pin.title}</div>
+          <p class="hm-pc-body">${pin.body}</p>
+          <div class="hm-pc-foot">
+            <span class="hm-pc-spec">${pin.spec}</span>
+            <button type="button" class="hm-pc-link" data-open-section="1">Section Cutaway ↓</button>
+          </div>`;
+        this.pinCardEl.classList.add('visible');
+      }
+      this.updateResetBtn();
       if (REDUCED_MOTION) this.draw(0);
     },
 
+    resetView() {
+      this.userMoved = false;
+      this.velYaw = 0;
+      this.selectPin(null);
+      this.setLens('arch', true);
+      this.targetYaw = LENS_POSES.arch.yaw;
+      this.targetPitch = LENS_POSES.arch.pitch;
+      if (REDUCED_MOTION) {
+        this.yaw = this.targetYaw;
+        this.pitch = this.targetPitch;
+        this.xrayMix = 0;
+        this.aeroMix = 0;
+        this.draw(0);
+      }
+      this.updateResetBtn();
+    },
+
+    syncMilestone(item, activeIdx) {
+      this.activeMilestone = item || null;
+      this.weatherBoost = 0;
+      if (!item) {
+        this.ribbonText = `NEW HIGHMARK · BUF ${getLiveBillsRecord().str}`;
+      } else if (item.kind === 'regular') {
+        const wk = String(item.week).padStart(2, '0');
+        if (item.location === 'home') {
+          if (item.week === 2) this.ribbonText = `WK 02 INAUGURAL · BUF 41 DET 31 · 60,644`;
+          else if (item.week === 12) { this.ribbonText = `WK 12 THANKSGIVING · BUF 13 KC 10 · 57-YD FG`; this.weatherBoost = 0.35; }
+          else if (item.week === 15) { this.ribbonText = `WK 15 CLINCHER · BUF 34 CHI 28 · AFC EAST`; this.weatherBoost = 0.25; }
+          else if (item.week === 18) { this.ribbonText = `WK 18 FINALE · VS NYJ · NEW HIGHMARK`; this.weatherBoost = 0.3; }
+          else if (item.status === 'final') this.ribbonText = `WK ${wk} HOME · BUF ${item.billsScore} ${item.opponentAbbr} ${item.oppScore}`;
+          else this.ribbonText = `WK ${wk} HOME · VS ${item.opponentAbbr}`;
+        } else if (item.status === 'bye') {
+          this.ribbonText = `WK 07 BYE · ORCHARD PARK RESET · 5–1`;
+        } else {
+          this.ribbonText = `WK ${wk} ROAD @ ${item.opponentAbbr} · NEXT HOME WK 18`;
+        }
+      } else {
+        this.weatherBoost = item.shortLbl === 'LXI' ? 0 : 0.4;
+        this.ribbonText = item.shortLbl === 'LXI'
+          ? `SUPER BOWL LXI · SOFI · ${STATE.simResult.bills.sbWinPct.toFixed(1)}% WIN`
+          : `${item.shortLbl} · ORCHARD PARK · ${STATE.simResult.bills.seed1Pct.toFixed(1)}% #1 SEED`;
+      }
+      this.updateTelemetry();
+      if (REDUCED_MOTION && this.ctx) this.draw(0);
+    },
+
+    updateTelemetry() {
+      if (!this.telemetryEl) return;
+      const lens = STATE.stadiumLens;
+      const b = STATE.simResult.bills;
+      this.telemetryEl.classList.toggle('is-aero', lens === 'aero');
+      if (lens === 'aero') {
+        const windMph = STATE.windMode === 'gust' ? 38 : STATE.windMode === 'still' ? 0 : 26;
+        const fieldMph = Math.round(windMph * 0.41);
+        this.telemetryEl.innerHTML = `<strong>WSW ${windMph} MPH</strong> · FIELD ${fieldMph} MPH (-59%) · 62°F TURF`;
+        return;
+      }
+      if (lens === 'xray') {
+        this.telemetryEl.innerHTML = `<strong>12 FT</strong> PROXIMITY · 3 TIERS · <strong>${b.sbWinPct.toFixed(1)}%</strong> LXI ARC`;
+        return;
+      }
+      const m = this.activeMilestone;
+      if (m && m.kind === 'regular' && m.location === 'home') {
+        const sc = m.status === 'final' ? `${m.result} ${m.billsScore}–${m.oppScore}` : (m.simWin ? 'SIM W' : m.simLoss ? 'SIM L' : 'FINALE');
+        this.telemetryEl.innerHTML = `<strong>HOME</strong> · WK ${String(m.week).padStart(2, '0')} VS ${m.opponentAbbr} · ${sc}`;
+      } else if (m && m.kind === 'regular' && m.location === 'away') {
+        this.telemetryEl.innerHTML = `ROAD · WK ${String(m.week).padStart(2, '0')} @ ${m.opponentAbbr} · <strong>6–1 HIGHMARK</strong>`;
+      } else {
+        this.telemetryEl.innerHTML = `<strong>60,108</strong> SEATS · 64% CANOPY · <strong>6–1</strong> HOME`;
+      }
+    },
+
     updateFromState() {
-      let cum = 0;
       const ov = STATE.simOpts.overrides;
-      this.weekHeights = DATA.schedule.map((g) => {
-        if (g.status === 'final') {
-          cum += (g.billsScore - g.oppScore);
-          return { week: g.week, cum, status: g.result === 'W' ? 'win' : 'loss', game: g };
+      // 3D season & playoff drive arcs rendered inside the exposed bowl in X-Ray mode
+      this.driveArcs = [
+        { sx: -0.46, sz: -0.14, ex: 0.42, ez: 0.10, peak: 0.24, color: '#00338D', dashed: false, label: 'WK2 DET' },
+        { sx: -0.40, sz: 0.14, ex: 0.45, ez: -0.06, peak: 0.28, color: '#0046C7', dashed: false, label: 'WK8 BAL' },
+        { sx: -0.32, sz: -0.05, ex: 0.50, ez: 0.02, peak: 0.30, color: '#0F7B4D', dashed: false, label: 'WK12 KC 57YD' },
+        { sx: -0.48, sz: 0.08, ex: 0.52, ez: -0.12, peak: 0.34, color: '#C60C30', dashed: false, label: 'WK15 CHI' },
+        {
+          sx: -0.42, sz: -0.10, ex: 0.46, ez: 0.14,
+          peak: ov.wk16_BUF_DEN === 'home' ? 0.18 : 0.32,
+          color: ov.wk16_BUF_DEN === 'away' ? '#0F7B4D' : ov.wk16_BUF_DEN === 'home' ? '#C60C30' : '#0046C7',
+          dashed: !ov.wk16_BUF_DEN,
+          label: 'WK16-18'
+        },
+        {
+          sx: -0.18, sz: 0.0, ex: 0.55, ez: 0.0,
+          peak: 0.36 + (STATE.simResult.bills.sbWinPct / 45) * 0.36,
+          color: '#D4AF37',
+          dashed: false,
+          isLombardi: true,
+          label: `LXI ${STATE.simResult.bills.sbWinPct.toFixed(1)}%`
         }
-        if (g.status === 'bye') {
-          return { week: g.week, cum, status: 'bye', game: g };
-        }
-        // Live forecast ridge elevation reacts to Week 16-18 overrides!
-        let projDelta = g.week === 16 ? 2 : g.week === 17 ? 11 : 9;
-        let st = 'upcoming';
-        if (g.week === 16 && ov.wk16_BUF_DEN) {
-          projDelta = ov.wk16_BUF_DEN === 'away' ? 10 : -8;
-          st = ov.wk16_BUF_DEN === 'away' ? 'sim-w' : 'sim-l';
-        } else if (g.week === 17 && ov.wk17_BUF_MIA) {
-          projDelta = ov.wk17_BUF_MIA === 'away' ? 16 : -6;
-          st = ov.wk17_BUF_MIA === 'away' ? 'sim-w' : 'sim-l';
-        } else if (g.week === 18 && ov.wk18_NYJ_BUF) {
-          projDelta = ov.wk18_NYJ_BUF === 'home' ? 13 : -7;
-          st = ov.wk18_NYJ_BUF === 'home' ? 'sim-w' : 'sim-l';
-        }
-        cum += projDelta;
-        return { week: g.week, cum, status: st, game: g };
-      });
+      ];
+      this.updateTelemetry();
       if (REDUCED_MOTION && this.ctx) this.draw(0);
     },
 
     seedStreams() {
       this.streams = [];
-      for (let i = 0; i < 54; i++) {
+      for (let i = 0; i < 68; i++) {
         this.streams.push({
-          x: Math.random() * 2.2 - 1.1,
-          z: Math.random() * 1.4 - 0.7,
-          y: 0.14 + Math.random() * 0.42,
-          len: 0.12 + Math.random() * 0.18,
-          spd: 0.28 + Math.random() * 0.34,
-          alpha: 0.12 + Math.random() * 0.18
+          x: (Math.random() - 0.5) * 2.15,
+          z: -1.45 + Math.random() * 2.9,
+          yBase: 0.08 + Math.random() * 0.46,
+          len: 0.20 + Math.random() * 0.24,
+          spd: 0.55 + Math.random() * 0.48,
+          alpha: 0.18 + Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2
         });
       }
     },
 
     launchSpiralPass() {
       SoundEngine.passWhoosh();
-      const targetIdx = this.hoveredWeek >= 0 ? this.hoveredWeek : 17;
-      const startX = -0.82;
-      const endX = -0.88 + (targetIdx / 17) * 1.76;
-      const endZ = (Math.random() - 0.5) * 0.42;
-      this.passes.push({ t: 0, sx: startX, sz: 0, ex: endX, ez: endZ, peak: 0.72 + Math.random() * 0.18 });
+      const targets = [
+        { ex: 0.53, ez: -0.10 },
+        { ex: 0.54, ez: 0.11 },
+        { ex: 0.44, ez: 0.02 },
+        { ex: 0.52, ez: 0.0 }
+      ];
+      const t = targets[Math.floor(Math.random() * targets.length)];
+      this.passes.push({
+        t: 0,
+        sx: -0.36,
+        sz: (Math.random() - 0.5) * 0.10,
+        ex: t.ex,
+        ez: t.ez,
+        peak: 0.30 + Math.random() * 0.10
+      });
       if (REDUCED_MOTION) {
-        this.ripples.push({ x: endX, z: endZ, r: 0.12, alpha: 0.65 });
+        this.ripples.push({ x: t.ex, z: t.ez, r: 0.11, alpha: 0.78 });
+        this.tdPulse = 0.85;
         this.draw(0);
       }
     },
 
-    detectHoveredWeek() {
-      if (!this.pointer.active || !this.weekScreenPts.length) return;
-      let bestIdx = -1, bestDist = 26;
-      this.weekScreenPts.forEach((pt, idx) => {
-        const d = Math.hypot(pt.x - this.pointer.x, pt.y - this.pointer.y);
-        if (d < bestDist) { bestDist = d; bestIdx = idx; }
-      });
-      this.hoveredWeek = bestIdx;
-      if (bestIdx >= 0 && this.pill) {
-        const item = this.weekHeights[bestIdx];
-        const g = item.game;
-        const score = g.status === 'final' ? `${g.result} ${g.billsScore}–${g.oppScore}` : (g.status === 'bye' ? 'BYE' : 'FORECAST');
-        this.pill.textContent = `WK ${String(g.week).padStart(2, '0')} · ${g.location === 'away' ? '@' : 'VS'} ${g.opponentAbbr} · ${score} · ${item.cum >= 0 ? '+' : ''}${item.cum}`;
-        this.pill.classList.add('visible');
-      } else {
-        this.pill?.classList.remove('visible');
+    spawnBisonSteam() {
+      for (let i = 0; i < 10; i++) {
+        this.steam.push({
+          x: 1.21 + (Math.random() - 0.5) * 0.10,
+          y: 0.09 + Math.random() * 0.04,
+          z: (Math.random() - 0.5) * 0.12,
+          vy: 0.08 + Math.random() * 0.07,
+          vx: 0.03 + Math.random() * 0.04,
+          r: 2.5 + Math.random() * 3.5,
+          alpha: 0.65
+        });
       }
     },
 
+    // Exact right-handed 3D camera projection (+X North, +Z East, +Y Up; +zCam away from viewer)
     project(x, y, z) {
       const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
       const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const yRel = y - 0.14;
       const x1 = x * cy - z * sy;
       const z1 = x * sy + z * cy;
-      const y2 = y * cp - z1 * sp;
-      const z2 = y * sp + z1 * cp;
-      const fov = 3.1;
-      const scale = (Math.min(this.w, this.h) * 0.72) * (fov / (fov + z2 + 1.55));
-      return { x: this.w * 0.49 + x1 * scale, y: this.h * 0.62 - y2 * scale, scale };
+      const yCam = yRel * cp + z1 * sp;
+      const zCam = -yRel * sp + z1 * cp;
+      const fov = 4.6;
+      const d = fov + zCam + 2.5;
+      const baseScale = Math.min(this.w * 0.65, this.h * 0.84);
+      const scale = baseScale * (fov / d);
+      const yScreenCenter = this.h * (0.54 + 0.055 * this.xrayMix);
+      return {
+        x: this.w * 0.50 + x1 * scale,
+        y: yScreenCenter - yCam * scale,
+        z: zCam,
+        scale
+      };
+    },
+
+    shadeRGB(rgb, nx, ny, nz, alpha = 1) {
+      const L = this.sun;
+      const dot = nx * L.x + ny * L.y + nz * L.z;
+      const lit = 0.68 + 0.34 * Math.max(0, Math.min(1, dot * 0.58 + 0.42));
+      // Blend cool snow-paper sky bounce on shadowed faces so model stays architectural & bright
+      const shadowMix = Math.max(0, 1 - lit) * 0.35;
+      const r = Math.min(255, Math.round(rgb[0] * lit + 188 * shadowMix));
+      const g = Math.min(255, Math.round(rgb[1] * lit + 206 * shadowMix));
+      const b = Math.min(255, Math.round(rgb[2] * lit + 232 * shadowMix));
+      return alpha >= 0.995 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+    },
+
+    quadNormal(a, b, c) {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const l = Math.hypot(nx, ny, nz) || 1;
+      return [nx / l, ny / l, nz / l];
+    },
+
+    drawPoly(ctx, pts, fill, stroke = null, lw = 0.8) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
     },
 
     syncMotion() {
@@ -4515,266 +5544,773 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
 
     draw(dt) {
       const ctx = this.ctx;
-      if (!ctx) return;
+      if (!ctx || !this.w || !this.h) return;
       this.time += dt;
+      if (this.tdPulse > 0) this.tdPulse = Math.max(0, this.tdPulse - dt * 1.15);
 
-      // Damped spring camera pose + gentle hover tilt + scroll pitch
-      if (!this.dragging) {
-        this.targetYaw = Math.max(-0.92, Math.min(0.12, this.targetYaw + this.velYaw * dt));
-        this.velYaw *= Math.pow(0.06, dt || 0.016);
+      // Smooth camera inertia & lens transition interpolation
+      const lerp = REDUCED_MOTION ? 1 : Math.min((dt || 0.016) * 7.2, 1);
+      if (!this.dragging && dt > 0) {
+        this.targetYaw += this.velYaw * dt;
+        this.velYaw *= Math.pow(0.04, dt);
       }
-      const hoverYaw = this.pointer.active && !this.dragging ? ((this.pointer.x / this.w) - 0.5) * 0.12 : 0;
-      const desiredYaw = this.targetYaw + hoverYaw;
-      const desiredPitch = Math.min(1.02, this.targetPitch + this.scrollPitchBias);
-      this.yaw += (desiredYaw - this.yaw) * Math.min((dt || 0.016) * 7, 1);
-      this.pitch += (desiredPitch - this.pitch) * Math.min((dt || 0.016) * 7, 1);
+      const hoverBias = (!REDUCED_MOTION && this.pointer.active && !this.dragging && !STATE.activeStadiumPin)
+        ? ((this.pointer.x / this.w) - 0.5) * 0.08
+        : 0;
+      const desiredYaw = this.targetYaw + hoverBias;
+      const desiredPitch = Math.min(1.22, this.targetPitch + this.scrollPitchBias);
+      this.yaw += (desiredYaw - this.yaw) * lerp;
+      this.pitch += (desiredPitch - this.pitch) * lerp;
+
+      const tXray = STATE.stadiumLens === 'xray' ? 1 : 0;
+      const tAero = STATE.stadiumLens === 'aero' ? 1 : 0;
+      const lensLerp = REDUCED_MOTION ? 1 : Math.min((dt || 0.016) * 5.8, 1);
+      this.xrayMix += (tXray - this.xrayMix) * lensLerp;
+      this.aeroMix += (tAero - this.aeroMix) * lensLerp;
 
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // 1. Subtle architectural field ground plane + yard hash geometry
-      const corners = [
-        this.project(-0.98, 0, -0.52),
-        this.project(1.06, 0, -0.52),
-        this.project(1.06, 0, 0.52),
-        this.project(-0.98, 0, 0.52)
+      /* ================================================================
+         PASS 1: GROUND SHADOW, DRAFTING COMPASS, PLAZA PAD & HEATED TURF
+         ================================================================ */
+      const N = this.ringSegs;
+      const ring = this.ring;
+
+      // 1a. Soft multi-layer ambient contact shadow directly on #F7F8FC paper
+      const shadowOuter = ring.map((r) => this.project(r.sx * 1.24 + 0.04, 0, r.sz * 0.92 + 0.03));
+      const shadowInner = ring.map((r) => this.project(r.sx * 1.10 + 0.02, 0, r.sz * 0.79 + 0.01));
+      this.drawPoly(ctx, shadowOuter, 'rgba(0, 51, 141, 0.045)');
+      this.drawPoly(ctx, shadowInner, 'rgba(10, 15, 30, 0.082)');
+
+      // 1b. Architectural drafting compass hairlines & Lake Erie wind vector
+      const axisPts = [
+        [this.project(-1.38, 0, 0), this.project(1.44, 0, 0)],
+        [this.project(0, 0, -1.06), this.project(0, 0, 1.04)]
       ];
-      ctx.beginPath();
-      ctx.moveTo(corners[0].x, corners[0].y);
-      corners.slice(1).forEach((c) => ctx.lineTo(c.x, c.y));
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(238, 243, 251, 0.52)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(10, 15, 30, 0.14)';
+      ctx.strokeStyle = 'rgba(10, 15, 30, 0.09)';
       ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      axisPts.forEach(([a, b]) => {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillStyle = 'rgba(10, 15, 30, 0.34)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const cN = this.project(1.48, 0, 0), cS = this.project(-1.43, 0, 0);
+      const cW = this.project(0, 0, -1.11), cE = this.project(0, 0, 1.09);
+      ctx.fillText('N', cN.x, cN.y);
+      ctx.fillText('S', cS.x, cS.y);
+      ctx.fillText('W', cW.x, cW.y);
+      ctx.fillText('E', cE.x, cE.y);
+
+      // Prevailing Lake Erie WSW arrow on ground plane
+      const wA = this.project(-0.34, 0.01, -1.04), wB = this.project(-0.14, 0.01, -0.88);
+      ctx.strokeStyle = this.aeroMix > 0.2 ? 'rgba(0, 70, 199, 0.55)' : 'rgba(0, 51, 141, 0.26)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(wA.x, wA.y); ctx.lineTo(wB.x, wB.y); ctx.stroke();
+      const wAng = Math.atan2(wB.y - wA.y, wB.x - wA.x);
+      ctx.beginPath();
+      ctx.moveTo(wB.x, wB.y);
+      ctx.lineTo(wB.x - Math.cos(wAng - 0.5) * 6, wB.y - Math.sin(wAng - 0.5) * 6);
+      ctx.moveTo(wB.x, wB.y);
+      ctx.lineTo(wB.x - Math.cos(wAng + 0.5) * 6, wB.y - Math.sin(wAng + 0.5) * 6);
       ctx.stroke();
+      const wLbl = this.project(-0.36, 0.01, -1.09);
+      const wLblX = Math.max(48, Math.min(this.w - 48, wLbl.x));
+      ctx.fillStyle = this.aeroMix > 0.2 ? 'rgba(0, 70, 199, 0.78)' : 'rgba(10, 15, 30, 0.34)';
+      ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText('LAKE ERIE WSW', wLblX, wLbl.y);
 
-      // Longitudinal guide rails
-      [-0.44, -0.22, 0, 0.22, 0.44].forEach((z) => {
-        const a = this.project(-0.96, 0, z);
-        const b = this.project(1.04, 0, z);
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = z === 0 ? 'rgba(0, 51, 141, 0.16)' : 'rgba(10, 15, 30, 0.06)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
+      // 1c. Family Circle North Granite Plaza Pad
+      const plazaPts = [];
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        plazaPts.push(this.project(1.20 + Math.cos(a) * 0.18, 0.004, Math.sin(a) * 0.19));
+      }
+      this.drawPoly(ctx, plazaPts, '#EEF3FB', 'rgba(10, 15, 30, 0.18)', 0.9);
+      const plazaInner = [];
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        plazaInner.push(this.project(1.20 + Math.cos(a) * 0.11, 0.005, Math.sin(a) * 0.11));
+      }
+      this.drawPoly(ctx, plazaInner, 'rgba(0, 51, 141, 0.06)', 'rgba(0, 51, 141, 0.22)', 0.8);
 
-      // 2. 18-Week Elevated Highmark Topography Mesh
-      this.weekScreenPts = [];
-      const ridgePtsTop = [];
-      const ridgePtsBase = [];
+      // 1d. Heated Natural Kentucky Bluegrass Playing Field
+      const fieldY = 0.008;
+      // Outer turf apron
+      const apron = [
+        this.project(-0.67, fieldY - 0.002, -0.34),
+        this.project(0.67, fieldY - 0.002, -0.34),
+        this.project(0.67, fieldY - 0.002, 0.34),
+        this.project(-0.67, fieldY - 0.002, 0.34)
+      ];
+      this.drawPoly(ctx, apron, '#266A43');
 
-      this.weekHeights.forEach((item, i) => {
-        const x = -0.88 + (i / 17) * 1.72;
-        const elev = Math.max(0.05, Math.min(0.62, (item.cum / 155) * 0.54 + 0.08));
-        const isForecast = i >= 15;
-        const isHovered = i === this.hoveredWeek;
-
-        // Transverse ridge arch across field width (-0.42..+0.42)
-        const steps = 6;
-        const pts = [];
-        for (let s = 0; s <= steps; s++) {
-          const z = -0.42 + (s / steps) * 0.84;
-          const bell = Math.cos((z / 0.42) * Math.PI * 0.46);
-          pts.push(this.project(x, elev * bell, z));
-        }
-
-        // Shaded facet under ridge
-        const baseL = this.project(x, 0, -0.42);
-        const baseR = this.project(x, 0, 0.42);
-        ctx.beginPath();
-        ctx.moveTo(baseL.x, baseL.y);
-        pts.forEach((p) => ctx.lineTo(p.x, p.y));
-        ctx.lineTo(baseR.x, baseR.y);
-        ctx.closePath();
-
-        if (isHovered) {
-          ctx.fillStyle = 'rgba(0, 70, 199, 0.16)';
-        } else if (item.status === 'loss' || item.status === 'sim-l') {
-          ctx.fillStyle = 'rgba(198, 12, 48, 0.08)';
-        } else if (isForecast) {
-          ctx.fillStyle = 'rgba(0, 70, 199, 0.06)';
-        } else {
-          ctx.fillStyle = 'rgba(238, 243, 251, 0.65)';
-        }
-        ctx.fill();
-
-        ctx.beginPath();
-        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.setLineDash(isForecast && item.status === 'upcoming' ? [4, 3] : []);
-        ctx.strokeStyle = isHovered
-          ? '#0046C7'
-          : (item.status === 'loss' || item.status === 'sim-l')
-            ? 'rgba(198, 12, 48, 0.72)'
-            : (item.status === 'sim-w')
-              ? 'rgba(15, 123, 77, 0.85)'
-              : isForecast
-                ? 'rgba(0, 70, 199, 0.62)'
-                : 'rgba(0, 51, 141, 0.56)';
-        ctx.lineWidth = isHovered ? 2.1 : 1.15;
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        const peak = pts[3];
-        ridgePtsTop.push(peak);
-        ridgePtsBase.push(this.project(x, 0, 0));
-        this.weekScreenPts.push(peak);
-      });
-
-      // Crest spine connecting all 18 week peaks
-      if (ridgePtsTop.length > 1) {
-        ctx.beginPath();
-        ridgePtsTop.slice(0, 15).forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.strokeStyle = '#00338D';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(ridgePtsTop[14].x, ridgePtsTop[14].y);
-        ridgePtsTop.slice(15).forEach((p) => ctx.lineTo(p.x, p.y));
-        ctx.setLineDash([5, 4]);
-        ctx.strokeStyle = '#0046C7';
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Subtle red highlight dots on key milestones (Wk 15 AFC East clincher)
-        const wk15 = ridgePtsTop[14];
-        ctx.beginPath();
-        ctx.arc(wk15.x, wk15.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#C60C30';
-        ctx.fill();
+      // 10 Alternating 10-yard mowed emerald grass stripes
+      for (let k = 0; k < 10; k++) {
+        const x0 = -0.50 + k * 0.10;
+        const x1 = x0 + 0.10;
+        const band = [
+          this.project(x0, fieldY, -0.27),
+          this.project(x1, fieldY, -0.27),
+          this.project(x1, fieldY, 0.27),
+          this.project(x0, fieldY, 0.27)
+        ];
+        this.drawPoly(ctx, band, k % 2 === 0 ? '#2E7D50' : '#39905E');
       }
 
-      // 3. Raised Brushed Lombardi Gold "LXI" Endzone Monument (Height scales with live SB Win %)
-      const sbPct = STATE.simResult.bills.sbWinPct;
-      const monH = 0.24 + (sbPct / 45) * 0.44;
-      const mx = 0.98;
-      const mBase = [
-        this.project(mx - 0.06, 0, -0.14),
-        this.project(mx + 0.06, 0, -0.14),
-        this.project(mx + 0.06, 0, 0.14),
-        this.project(mx - 0.06, 0, 0.14)
+      // Bills Royal Endzones (South: BUFFALO, North: BILLS)
+      const ezSouth = [
+        this.project(-0.60, fieldY, -0.27),
+        this.project(-0.50, fieldY, -0.27),
+        this.project(-0.50, fieldY, 0.27),
+        this.project(-0.60, fieldY, 0.27)
       ];
-      const mTop = [
-        this.project(mx - 0.04, monH, -0.1),
-        this.project(mx + 0.04, monH, -0.1),
-        this.project(mx + 0.04, monH, 0.1),
-        this.project(mx - 0.04, monH, 0.1)
+      const ezNorth = [
+        this.project(0.50, fieldY, -0.27),
+        this.project(0.60, fieldY, -0.27),
+        this.project(0.60, fieldY, 0.27),
+        this.project(0.50, fieldY, 0.27)
       ];
-      ctx.beginPath();
-      ctx.moveTo(mBase[0].x, mBase[0].y);
-      ctx.lineTo(mTop[0].x, mTop[0].y);
-      ctx.lineTo(mTop[1].x, mTop[1].y);
-      ctx.lineTo(mTop[2].x, mTop[2].y);
-      ctx.lineTo(mBase[2].x, mBase[2].y);
-      ctx.lineTo(mBase[3].x, mBase[3].y);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(212, 175, 55, 0.22)';
-      ctx.fill();
-      ctx.strokeStyle = '#B88A1E';
-      ctx.lineWidth = 1.4;
+      this.drawPoly(ctx, ezSouth, '#00338D', 'rgba(255,255,255,0.6)', 0.9);
+      this.drawPoly(ctx, ezNorth, '#00338D', 'rgba(255,255,255,0.6)', 0.9);
+
+      // Yard lines + hash marks + outer field boundary
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.80)';
+      for (let k = 0; k <= 10; k++) {
+        const gx = -0.50 + k * 0.10;
+        const a = this.project(gx, fieldY + 0.001, -0.27);
+        const b = this.project(gx, fieldY + 0.001, 0.27);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.lineWidth = k === 5 ? 1.5 : 0.85;
+        ctx.stroke();
+        if (k < 10) {
+          // Hash ticks
+          [-0.08, 0.08].forEach((hz) => {
+            const h1 = this.project(gx + 0.05, fieldY + 0.001, hz - 0.015);
+            const h2 = this.project(gx + 0.05, fieldY + 0.001, hz + 0.015);
+            ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y);
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          });
+        }
+      }
+      const fieldOutline = [
+        this.project(-0.60, fieldY + 0.001, -0.27),
+        this.project(0.60, fieldY + 0.001, -0.27),
+        this.project(0.60, fieldY + 0.001, 0.27),
+        this.project(-0.60, fieldY + 0.001, 0.27)
+      ];
+      this.drawPoly(ctx, fieldOutline, null, 'rgba(255, 255, 255, 0.88)', 1.25);
+
+      // Endzone projected stencil labels (oriented along endzone axis)
+      const drawEzText = (cx, text) => {
+        const pC = this.project(cx, fieldY + 0.002, 0);
+        const pU = this.project(cx, fieldY + 0.002, 0.12);
+        const ang = Math.atan2(pU.y - pC.y, pU.x - pC.x);
+        ctx.save();
+        ctx.translate(pC.x, pC.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.font = `800 ${Math.max(6, Math.round(pC.scale * 0.044))}px system-ui, -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 0, 0);
+        ctx.restore();
+      };
+      drawEzText(-0.55, 'BUFFALO');
+      drawEzText(0.55, 'BILLS');
+
+      // Midfield Charging Buffalo Emblem on turf
+      const buffPoly = [
+        [-0.085, 0.055], [-0.055, -0.04], [-0.01, -0.068], [0.055, -0.058],
+        [0.095, -0.015], [0.075, 0.045], [0.035, 0.04], [0.02, 0.075],
+        [-0.015, 0.042], [-0.045, 0.072]
+      ].map(([bx, bz]) => this.project(bx, fieldY + 0.003, bz));
+      this.drawPoly(ctx, buffPoly, '#00338D', 'rgba(255,255,255,0.9)', 1.0);
+      const swA = this.project(-0.095, fieldY + 0.004, 0.015);
+      const swB = this.project(0.105, fieldY + 0.004, -0.025);
+      ctx.beginPath(); ctx.moveTo(swA.x, swA.y); ctx.lineTo(swB.x, swB.y);
+      ctx.strokeStyle = '#C60C30';
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = 'round';
       ctx.stroke();
-      const lxiLbl = this.project(mx, monH + 0.09, 0);
-      ctx.fillStyle = '#9A7014';
-      ctx.font = '700 10px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`LXI ${sbPct.toFixed(1)}%`, lxiLbl.x, lxiLbl.y);
 
-      // 4. Live Lake-Effect Airflow Streamlines with Pointer Aerodynamic Vortex Deflection
-      if (STATE.windMode !== 'still' && this.streams.length > 0) {
-        const windMult = STATE.windMode === 'gust' ? 2.15 : 0.85;
-        const streamCount = Math.min(STATE.windMode === 'gust' ? this.streams.length : 34, this.streams.length);
-        for (let i = 0; i < streamCount; i++) {
-          const s = this.streams[i];
-          if (dt > 0) {
-            s.x += s.spd * windMult * dt;
-            if (s.x > 1.2) {
-              s.x = -1.15;
-              s.z = Math.random() * 1.2 - 0.6;
+      // Aerodynamics Lens: Glowing Sub-Turf Hydronic Heating Coils
+      if (this.aeroMix > 0.03) {
+        const pulse = 0.78 + 0.22 * Math.sin(this.time * 3.2);
+        ctx.save();
+        ctx.strokeStyle = `rgba(232, 106, 23, ${(0.58 * this.aeroMix * pulse).toFixed(3)})`;
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        for (let i = 0; i <= 10; i++) {
+          const x = -0.46 + (i / 10) * 0.92;
+          const pA = this.project(x, fieldY + 0.004, i % 2 === 0 ? -0.22 : 0.22);
+          const pB = this.project(x, fieldY + 0.004, i % 2 === 0 ? 0.22 : -0.22);
+          if (i === 0) ctx.moveTo(pA.x, pA.y);
+          else ctx.lineTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Crisp 3D Yellow Goalposts at both endzones
+      [-0.59, 0.59].forEach((gx) => {
+        const base = this.project(gx, fieldY, 0);
+        const mid = this.project(gx, fieldY + 0.038, 0);
+        const cbL = this.project(gx, fieldY + 0.038, -0.055);
+        const cbR = this.project(gx, fieldY + 0.038, 0.055);
+        const upL = this.project(gx, fieldY + 0.135, -0.055);
+        const upR = this.project(gx, fieldY + 0.135, 0.055);
+        ctx.strokeStyle = '#E6B800';
+        ctx.lineWidth = 1.85;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(base.x, base.y); ctx.lineTo(mid.x, mid.y);
+        ctx.moveTo(cbL.x, cbL.y); ctx.lineTo(cbR.x, cbR.y);
+        ctx.moveTo(cbL.x, cbL.y); ctx.lineTo(upL.x, upL.y);
+        ctx.moveTo(cbR.x, cbR.y); ctx.lineTo(upR.x, upR.y);
+        ctx.stroke();
+      });
+
+      // Turf landing ripples from spiral passes
+      for (let i = this.ripples.length - 1; i >= 0; i--) {
+        const rp = this.ripples[i];
+        if (dt > 0) {
+          rp.r += dt * 0.34;
+          rp.alpha -= dt * 1.1;
+          if (rp.alpha <= 0.02) { this.ripples.splice(i, 1); continue; }
+        }
+        const cp = this.project(rp.x, fieldY + 0.005, rp.z);
+        ctx.beginPath();
+        ctx.ellipse(cp.x, cp.y, rp.r * cp.scale, rp.r * cp.scale * 0.44, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(198, 12, 48, ${rp.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      /* ================================================================
+         PASS 2: DEPTH-SORTED 3-TIER BOWL, EXTERIOR SHELL, COLONNADE FINS,
+                 VIDEO BOARDS & FAMILY CIRCLE POLYGONAL BISON TRIO
+         ================================================================ */
+      const prims = [];
+      const facadeAlpha = 1 - 0.76 * this.xrayMix;
+      const pushQuad = (a, b, c, d, fill, stroke = null, lw = 0.65, zBias = 0, extra = null) => {
+        const pa = this.project(a[0], a[1], a[2]);
+        const pb = this.project(b[0], b[1], b[2]);
+        const pc = this.project(c[0], c[1], c[2]);
+        const pd = this.project(d[0], d[1], d[2]);
+        const z = (pa.z + pb.z + pc.z + pd.z) * 0.25 + zBias;
+        prims.push({ pts: [pa, pb, pc, pd], z, fill, stroke, lw, extra });
+      };
+
+      for (let i = 0; i < N; i++) {
+        const r0 = ring[i];
+        const r1 = ring[(i + 1) % N];
+        const mS = (r0.s + r1.s) * 0.5;
+        const mC = (r0.c + r1.c) * 0.5;
+        const mNx = (r0.nx + r1.nx) * 0.5;
+        const mNz = (r0.nz + r1.nz) * 0.5;
+
+        // --- A. INTERIOR 3-TIER STACKED BOWL ---
+        // Field padded wall (y: 0.008 -> 0.034)
+        const fw0 = [r0.sx * 0.68, 0.008, r0.sz * 0.35];
+        const fw1 = [r1.sx * 0.68, 0.008, r1.sz * 0.35];
+        const fw2 = [r1.sx * 0.69, 0.034, r1.sz * 0.36];
+        const fw3 = [r0.sx * 0.69, 0.034, r0.sz * 0.36];
+        pushQuad(fw0, fw1, fw2, fw3, this.shadeRGB([0, 56, 152], -mNx, 0.2, -mNz), 'rgba(255,255,255,0.28)', 0.55);
+
+        // 100-Level Lower Bowl (y: 0.034 -> 0.145)
+        const l0 = fw3, l1 = fw2;
+        const l2 = [r1.sx * 0.84, 0.145, r1.sz * 0.52];
+        const l3 = [r0.sx * 0.84, 0.145, r0.sz * 0.52];
+        const isAisle = (i % 4 === 0);
+        const lCol = isAisle ? [32, 82, 174] : [45, 96, 186];
+        pushQuad(l0, l1, l2, l3, this.shadeRGB(lCol, -mNx * 0.65, 0.76, -mNz * 0.65), 'rgba(10, 26, 63, 0.24)', 0.55);
+
+        // 200-Level Club / Suite Fascia & Live 360-deg LED Telemetry Ribbon (y: 0.145 -> 0.188)
+        const c0 = l3, c1 = l2;
+        const c2 = [r1.sx * 0.85, 0.188, r1.sz * 0.53];
+        const c3 = [r0.sx * 0.85, 0.188, r0.sz * 0.53];
+        if (r0.isWestSuite) {
+          // Stacked West Suite Tower glazing
+          pushQuad(c0, c1, c2, c3, this.shadeRGB([212, 229, 252], -mNx, 0.18, -mNz, 0.96), 'rgba(0, 51, 141, 0.38)', 0.65);
+        } else {
+          // Animated 360-deg Bills Royal / Charging Red LED Telemetry Ribbon
+          const ledWave = Math.sin(i * 0.52 - this.time * 4.0);
+          const tdGlow = this.tdPulse > 0.15;
+          const ribRGB = tdGlow
+            ? [214, 24, 58]
+            : (ledWave > 0.62 ? [198, 12, 48] : ledWave > -0.15 ? [0, 70, 199] : [16, 39, 92]);
+          pushQuad(c0, c1, c2, c3, `rgb(${ribRGB[0]},${ribRGB[1]},${ribRGB[2]})`, 'rgba(255,255,255,0.22)', 0.5);
+        }
+
+        // 300-Level Steep Stacked Cantilevered Upper Bowl (follows undulating canopy profile!)
+        const u0 = [r0.sx * 0.835, 0.188, r0.sz * 0.515];
+        const u1 = [r1.sx * 0.835, 0.188, r1.sz * 0.515];
+        const uTop0 = r0.canopyH - 0.058;
+        const uTop1 = r1.canopyH - 0.058;
+        const u2 = [r1.sx * 1.015, uTop1, r1.sz * 0.705];
+        const u3 = [r0.sx * 1.015, uTop0, r0.sz * 0.705];
+        const uCol = (i % 4 === 0) ? [36, 82, 168] : [50, 99, 188];
+        pushQuad(u0, u1, u2, u3, this.shadeRGB(uCol, -mNx * 0.55, 0.82, -mNz * 0.55), 'rgba(255,255,255,0.20)', 0.55);
+
+        // --- B. EXTERIOR ARCHITECTURAL SHELL (Iron-Spot Brick + 4,400 Perforated Steel Panels) ---
+        const rx0 = 1.055 - r0.audIndent, rz0 = 0.745 - r0.audIndent;
+        const rx1 = 1.055 - r1.audIndent, rz1 = 0.745 - r1.audIndent;
+        // Rises seamlessly to meet Populous's undulating canopy outer cornice (zero gap!)
+        const hWall0 = r0.canopyH - 0.002;
+        const hWall1 = r1.canopyH - 0.002;
+
+        // Ground-Level Iron-Spot Brick Base (y: 0 -> 0.084) or North Entry Glazed Portal
+        const b0 = [r0.sx * rx0, 0.0, r0.sz * rz0];
+        const b1 = [r1.sx * rx1, 0.0, r1.sz * rz1];
+        const b2 = [r1.sx * rx1, 0.084, r1.sz * rz1];
+        const b3 = [r0.sx * rx0, 0.084, r0.sz * rz0];
+        if (r0.isNorthPortal) {
+          pushQuad(b0, b1, b2, b3, this.shadeRGB([194, 219, 250], mNx, 0.15, mNz, Math.max(0.38, facadeAlpha)), '#00338D', 1.0);
+        } else {
+          pushQuad(b0, b1, b2, b3, this.shadeRGB([140, 110, 99], mNx, 0.15, mNz, facadeAlpha), `rgba(74, 55, 48, ${(0.34 * facadeAlpha).toFixed(2)})`, 0.55);
+        }
+
+        // Upper Perforated Wind-Screen Steel Cladding (y: 0.084 -> undulating canopy cornice)
+        const s0 = b3, s1 = b2;
+        const s2 = [r1.sx * (rx1 + 0.022), hWall1, r1.sz * (rz1 + 0.022)];
+        const s3 = [r0.sx * (rx0 + 0.022), hWall0, r0.sz * (rz0 + 0.022)];
+        const steelFill = r0.isNorthPortal
+          ? this.shadeRGB([206, 226, 252], mNx, 0.20, mNz, Math.max(0.30, facadeAlpha * 0.92))
+          : this.shadeRGB([230, 238, 250], mNx, 0.22, mNz, facadeAlpha);
+        const steelStroke = this.xrayMix > 0.35
+          ? `rgba(0, 51, 141, ${(0.22 + 0.28 * this.xrayMix).toFixed(2)})`
+          : `rgba(10, 15, 30, ${(0.11 * facadeAlpha).toFixed(2)})`;
+        const showPerf = !r0.isNorthPortal && facadeAlpha > 0.55 && (i % 2 === 0);
+        pushQuad(s0, s1, s2, s3, steelFill, steelStroke, 0.6, 0, showPerf ? 'perf' : null);
+
+        // --- C. 48 KLEINHANS-INSPIRED SLEEK CHARCOAL EXTERIOR COLONNADE FINS ---
+        const fIn0 = [r0.sx * (rx0 + 0.004), 0.012, r0.sz * (rz0 + 0.004)];
+        const fOut0 = [r0.sx * (rx0 + 0.026), 0.012, r0.sz * (rz0 + 0.026)];
+        const fOut1 = [r0.sx * (rx0 + 0.042), hWall0, r0.sz * (rz0 + 0.042)];
+        const fIn1 = [r0.sx * (rx0 + 0.022), hWall0, r0.sz * (rz0 + 0.022)];
+        const finCol = this.shadeRGB([46, 62, 92], mNx * 0.8 + 0.2, 0.25, mNz * 0.8, Math.max(0.32, facadeAlpha));
+        pushQuad(fIn0, fOut0, fOut1, fIn1, finCol, `rgba(10, 15, 30, ${(0.26 * Math.max(0.4, facadeAlpha)).toFixed(2)})`, 0.45, -0.006);
+      }
+
+      // --- D. TWIN ENDZONE HD VIDEO BOARDS ---
+      [-0.86, 0.86].forEach((bx) => {
+        const sgn = Math.sign(bx);
+        const p0 = [bx, 0.245, -0.175];
+        const p1 = [bx, 0.245, 0.175];
+        const p2 = [bx, 0.335, 0.175];
+        const p3 = [bx, 0.335, -0.175];
+        pushQuad(p0, p1, p2, p3, '#0A0F1E', '#00338D', 1.1, 0, { type: 'board', sgn, bx });
+      });
+
+      // --- E. FAMILY CIRCLE 3 MONUMENTAL POLYGONAL BISON SCULPTURES (North Plaza) ---
+      const herd = [
+        { x: 1.22, z: 0.0, s: 1.0, ang: 0.08 },
+        { x: 1.16, z: -0.085, s: 0.70, ang: -0.18 },
+        { x: 1.16, z: 0.085, s: 0.70, ang: 0.28 }
+      ];
+      herd.forEach((b) => {
+        const sc = b.s;
+        const ca = Math.cos(b.ang), sa = Math.sin(b.ang);
+        const rot = (lx, ly, lz) => [b.x + lx * ca - lz * sa, ly, b.z + lx * sa + lz * ca];
+        const body = [
+          rot(-0.048 * sc, 0.018 * sc, 0),
+          rot(-0.032 * sc, 0.072 * sc, 0),
+          rot(0.016 * sc, 0.098 * sc, 0),
+          rot(0.056 * sc, 0.072 * sc, 0),
+          rot(0.048 * sc, 0.034 * sc, 0),
+          rot(0.022 * sc, 0.006, 0),
+          rot(-0.026 * sc, 0.006, 0)
+        ].map((v) => this.project(v[0], v[1], v[2]));
+        const pz = body.reduce((acc, p) => acc + p.z, 0) / body.length;
+        prims.push({
+          pts: body,
+          z: pz - 0.01,
+          fill: this.shadeRGB([48, 66, 98], 0.4, 0.8, -0.2),
+          stroke: 'rgba(10, 15, 30, 0.45)',
+          lw: 0.85,
+          extra: {
+            type: 'bison',
+            swA: this.project(...rot(-0.042 * sc, 0.048 * sc, 0.005)),
+            swB: this.project(...rot(0.052 * sc, 0.068 * sc, 0.005))
+          }
+        });
+      });
+
+      // Back-to-front Painter's Algorithm sort for Pass 2
+      prims.sort((a, b) => b.z - a.z);
+      for (let i = 0; i < prims.length; i++) {
+        const pr = prims[i];
+        this.drawPoly(ctx, pr.pts, pr.fill, pr.stroke, pr.lw);
+
+        // Delicate Buffalo micro-perforation architectural texture on sunlit front panels
+        if (pr.extra === 'perf' && pr.z < 0.05) {
+          const cx = (pr.pts[0].x + pr.pts[1].x + pr.pts[2].x + pr.pts[3].x) * 0.25;
+          const cy = (pr.pts[0].y + pr.pts[1].y + pr.pts[2].y + pr.pts[3].y) * 0.25;
+          ctx.fillStyle = 'rgba(0, 51, 141, 0.22)';
+          ctx.fillRect(cx - 1.5, cy - 3.5, 1.3, 1.3);
+          ctx.fillRect(cx + 1.2, cy - 0.5, 1.3, 1.3);
+          ctx.fillRect(cx - 1.5, cy + 2.5, 1.3, 1.3);
+        } else if (pr.extra && pr.extra.type === 'board') {
+          // Inner glowing Bills Royal screen inside video board bezel
+          const cx = (pr.pts[0].x + pr.pts[1].x + pr.pts[2].x + pr.pts[3].x) * 0.25;
+          const cy = (pr.pts[0].y + pr.pts[1].y + pr.pts[2].y + pr.pts[3].y) * 0.25;
+          const bw = Math.hypot(pr.pts[1].x - pr.pts[0].x, pr.pts[1].y - pr.pts[0].y);
+          if (bw > 18) {
+            const inner = pr.pts.map((p) => ({ x: cx + (p.x - cx) * 0.84, y: cy + (p.y - cy) * 0.74 }));
+            this.drawPoly(ctx, inner, this.tdPulse > 0.15 ? '#C60C30' : '#00338D');
+            if (bw > 34) {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.font = '700 7px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(this.tdPulse > 0.15 ? 'TOUCHDOWN!' : `BUF ${getLiveBillsRecord().str}`, cx, cy);
             }
           }
-          const curl = Math.sin(s.x * 2.8 + this.time * 1.2 + i) * 0.045;
-          const pA = this.project(s.x, s.y + curl, s.z);
-          const pB = this.project(s.x + s.len * (STATE.windMode === 'gust' ? 1.45 : 1), s.y + curl * 0.6, s.z + curl * 0.8);
-
-          // Cursor aerodynamic vortex deflection
-          let vx = 0, vy = 0;
-          if (this.pointer.active) {
-            const dx = pA.x - this.pointer.x;
-            const dy = pA.y - this.pointer.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < 9000 && distSq > 4) {
-              const push = (1 - distSq / 9000) * 18;
-              vx = (dx / Math.sqrt(distSq)) * push;
-              vy = (dy / Math.sqrt(distSq)) * push;
-            }
-          }
-
+        } else if (pr.extra && pr.extra.type === 'bison') {
           ctx.beginPath();
-          ctx.moveTo(pA.x + vx, pA.y + vy);
-          ctx.lineTo(pB.x + vx * 0.7, pB.y + vy * 0.7);
-          ctx.strokeStyle = STATE.windMode === 'gust'
-            ? `rgba(0, 70, 199, ${(s.alpha * 1.45).toFixed(2)})`
-            : `rgba(0, 70, 199, ${s.alpha.toFixed(2)})`;
-          ctx.lineWidth = STATE.windMode === 'gust' ? 1.35 : 1;
+          ctx.moveTo(pr.extra.swA.x, pr.extra.swA.y);
+          ctx.lineTo(pr.extra.swB.x, pr.extra.swB.y);
+          ctx.strokeStyle = this.tdPulse > 0.15 ? '#FF2A4B' : '#C60C30';
+          ctx.lineWidth = this.tdPulse > 0.15 ? 2.6 : 1.7;
+          ctx.lineCap = 'round';
           ctx.stroke();
         }
       }
 
-      // 5. Parabolic Josh Allen 3D Spiral Pass Arcs & Landing Ripples
+      // Rising white steam puffs from polygonal bison after spiral-pass TD
+      for (let i = this.steam.length - 1; i >= 0; i--) {
+        const st = this.steam[i];
+        if (dt > 0) {
+          st.y += st.vy * dt;
+          st.x += st.vx * dt;
+          st.r += dt * 4.5;
+          st.alpha -= dt * 0.75;
+          if (st.alpha <= 0.02) { this.steam.splice(i, 1); continue; }
+        }
+        const sp = this.project(st.x, st.y, st.z);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      /* ================================================================
+         PASS 2.5: X-RAY 3D SEASON DRIVE ARCS + LIVE 3D SPIRAL PASS ARCS
+         ================================================================ */
+      if (this.xrayMix > 0.04) {
+        const xm = this.xrayMix;
+        this.driveArcs.forEach((arc) => {
+          ctx.save();
+          ctx.beginPath();
+          const steps = 18;
+          let peakPt = null;
+          for (let s = 0; s <= steps; s++) {
+            const u = s / steps;
+            const px = arc.sx + (arc.ex - arc.sx) * u;
+            const pz = arc.sz + (arc.ez - arc.sz) * u;
+            const py = 0.03 + 4 * arc.peak * u * (1 - u);
+            const sp = this.project(px, py, pz);
+            if (s === 0) ctx.moveTo(sp.x, sp.y);
+            else ctx.lineTo(sp.x, sp.y);
+            if (s === 9) peakPt = sp;
+          }
+          ctx.globalAlpha = (arc.isLombardi ? 0.96 : 0.76) * xm;
+          ctx.strokeStyle = arc.color;
+          ctx.lineWidth = arc.isLombardi ? 2.6 : 1.75;
+          ctx.setLineDash(arc.dashed ? [4, 4] : []);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          if (arc.isLombardi && peakPt && xm > 0.45) {
+            ctx.beginPath();
+            ctx.arc(peakPt.x, peakPt.y, 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#D4AF37';
+            ctx.fill();
+            ctx.fillStyle = '#9A7014';
+            ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(arc.label, peakPt.x, peakPt.y - 10);
+          }
+          ctx.restore();
+        });
+      }
+
+      // Live 3D Spiral Passes (launched on canvas click)
       for (let i = this.passes.length - 1; i >= 0; i--) {
         const ps = this.passes[i];
-        ps.t += dt * 1.45;
+        if (dt > 0) ps.t += dt * 1.38;
         if (ps.t >= 1.0) {
-          this.ripples.push({ x: ps.ex, z: ps.ez, r: 0.02, alpha: 0.85 });
+          this.ripples.push({ x: ps.ex, z: ps.ez, r: 0.025, alpha: 0.88 });
+          this.tdPulse = 1.0;
+          this.spawnBisonSteam();
           this.passes.splice(i, 1);
           continue;
         }
         ctx.beginPath();
-        const trailSteps = 14;
-        for (let k = 0; k <= trailSteps; k++) {
-          const u = Math.max(0, ps.t - (k / trailSteps) * 0.34);
+        const steps = 16;
+        for (let k = 0; k <= steps; k++) {
+          const u = Math.max(0, ps.t - (k / steps) * 0.36);
           const px = ps.sx + (ps.ex - ps.sx) * u;
           const pz = ps.sz + (ps.ez - ps.sz) * u;
-          const py = 0.14 + 4 * ps.peak * u * (1 - u);
+          const py = 0.06 + 4 * ps.peak * u * (1 - u);
           const sp = this.project(px, py, pz);
           if (k === 0) ctx.moveTo(sp.x, sp.y);
           else ctx.lineTo(sp.x, sp.y);
         }
         ctx.strokeStyle = '#C60C30';
         ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
         ctx.stroke();
 
-        // Ball head
+        // Football marker
         const hx = ps.sx + (ps.ex - ps.sx) * ps.t;
         const hz = ps.sz + (ps.ez - ps.sz) * ps.t;
-        const hy = 0.14 + 4 * ps.peak * ps.t * (1 - ps.t);
+        const hy = 0.06 + 4 * ps.peak * ps.t * (1 - ps.t);
         const hp = this.project(hx, hy, hz);
+        ctx.save();
+        ctx.translate(hp.x, hp.y);
+        ctx.rotate(ps.t * 8);
         ctx.beginPath();
-        ctx.arc(hp.x, hp.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#00338D';
+        ctx.ellipse(0, 0, 5.2, 3.1, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#6B3A1E';
         ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(-2, 0); ctx.lineTo(2, 0); ctx.stroke();
+        ctx.restore();
       }
 
-      for (let i = this.ripples.length - 1; i >= 0; i--) {
-        const rp = this.ripples[i];
-        rp.r += dt * 0.45;
-        rp.alpha -= dt * 1.35;
-        if (rp.alpha <= 0.02) {
-          this.ripples.splice(i, 1);
-          continue;
+      /* ================================================================
+         PASS 3: POPULOUS UNDULATING ASYMMETRICAL 64% CANTILEVERED CANOPY
+                 + SNOW-MELT VALLEY RING + LIVE CFD LAKE ERIE STREAMLINES
+         ================================================================ */
+      const yLift = 0.23 * this.xrayMix;
+      const rxOut = 1.09, rzOut = 0.78;
+      const rxIn = 0.72, rzIn = 0.405;
+      const eastOffset = 0.048; // Populous asymmetrical East oculus offset (deeper West windward overhang!)
+
+      // Vertical axonometric drop-lines in X-Ray mode connecting lifted canopy to bowl columns
+      if (this.xrayMix > 0.08) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(0, 70, 199, ${(0.30 * this.xrayMix).toFixed(2)})`;
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([3, 3]);
+        for (let i = 0; i < N; i += 4) {
+          const r = ring[i];
+          const pBot = this.project(r.sx * 1.07, r.canopyH - 0.004, r.sz * 0.76);
+          const pTop = this.project(r.sx * rxOut, r.canopyH + yLift, r.sz * rzOut);
+          ctx.beginPath(); ctx.moveTo(pBot.x, pBot.y); ctx.lineTo(pTop.x, pTop.y); ctx.stroke();
         }
-        const cp = this.project(rp.x, 0.03, rp.z);
-        ctx.beginPath();
-        ctx.ellipse(cp.x, cp.y, rp.r * cp.scale, rp.r * cp.scale * 0.46, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(198, 12, 48, ${rp.alpha.toFixed(2)})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
       }
+
+      // Build depth-sorted canopy panels (48 segments)
+      const canopyPrims = [];
+      for (let i = 0; i < N; i++) {
+        const r0 = ring[i];
+        const r1 = ring[(i + 1) % N];
+        const hOut0 = r0.canopyH + yLift;
+        const hOut1 = r1.canopyH + yLift;
+        const hIn0 = hOut0 - 0.048; // Gutter-free valley funnel taper toward oculus
+        const hIn1 = hOut1 - 0.048;
+
+        const o0 = [r0.sx * rxOut, hOut0, r0.sz * rzOut];
+        const o1 = [r1.sx * rxOut, hOut1, r1.sz * rzOut];
+        const i1 = [r1.sx * rxIn, hIn1, r1.sz * rzIn + eastOffset];
+        const i0 = [r0.sx * rxIn, hIn0, r0.sz * rzIn + eastOffset];
+
+        const po0 = this.project(o0[0], o0[1], o0[2]);
+        const po1 = this.project(o1[0], o1[1], o1[2]);
+        const pi1 = this.project(i1[0], i1[1], i1[2]);
+        const pi0 = this.project(i0[0], i0[1], i0[2]);
+        const zAvg = (po0.z + po1.z + pi1.z + pi0.z) * 0.25;
+
+        const norm = this.quadNormal(o0, o1, i0);
+        // Ensure upward-pointing normal for daylight top skin
+        const ny = Math.abs(norm[1]);
+        const nx = norm[1] < 0 ? -norm[0] : norm[0];
+        const nz = norm[1] < 0 ? -norm[2] : norm[2];
+
+        const skinAlpha = Math.max(0.06, 0.94 - 0.87 * this.xrayMix - 0.22 * this.aeroMix);
+        const panelFill = this.xrayMix > 0.55
+          ? `rgba(0, 70, 199, ${(0.06 + 0.04 * (1 - this.xrayMix)).toFixed(3)})`
+          : this.shadeRGB([246, 250, 255], nx * 0.45, Math.max(0.75, ny), nz * 0.45, skinAlpha);
+
+        // Mid-valley snow-melt hydronic pipe coordinates
+        const mv0 = this.project(
+          (o0[0] * 0.44 + i0[0] * 0.56),
+          (hOut0 * 0.44 + hIn0 * 0.56) + 0.004,
+          (o0[2] * 0.44 + i0[2] * 0.56)
+        );
+        const mv1 = this.project(
+          (o1[0] * 0.44 + i1[0] * 0.56),
+          (hOut1 * 0.44 + hIn1 * 0.56) + 0.004,
+          (o1[2] * 0.44 + i1[2] * 0.56)
+        );
+
+        canopyPrims.push({
+          idx: i,
+          pts: [po0, po1, pi1, pi0],
+          z: zAvg,
+          fill: panelFill,
+          mv0,
+          mv1
+        });
+      }
+
+      canopyPrims.sort((a, b) => b.z - a.z);
+      for (let k = 0; k < canopyPrims.length; k++) {
+        const cp = canopyPrims[k];
+        const [po0, po1, pi1, pi0] = cp.pts;
+
+        // Canopy panel fill
+        this.drawPoly(ctx, cp.pts, cp.fill);
+
+        // Radial structural steel truss rib
+        ctx.beginPath();
+        ctx.moveTo(po0.x, po0.y);
+        ctx.lineTo(pi0.x, pi0.y);
+        ctx.strokeStyle = this.xrayMix > 0.35
+          ? `rgba(0, 70, 199, ${(0.42 + 0.36 * this.xrayMix).toFixed(2)})`
+          : 'rgba(10, 15, 30, 0.18)';
+        ctx.lineWidth = this.xrayMix > 0.35 ? 1.05 : 0.8;
+        ctx.stroke();
+
+        // Outer Bills Royal cornice fascia trim
+        ctx.beginPath();
+        ctx.moveTo(po0.x, po0.y);
+        ctx.lineTo(po1.x, po1.y);
+        ctx.strokeStyle = this.xrayMix > 0.4 ? '#0046C7' : '#00338D';
+        ctx.lineWidth = this.xrayMix > 0.4 ? 1.55 : 2.1;
+        ctx.stroke();
+
+        // Inner Charging Red oculus tension ring
+        ctx.beginPath();
+        ctx.moveTo(pi0.x, pi0.y);
+        ctx.lineTo(pi1.x, pi1.y);
+        ctx.strokeStyle = '#C60C30';
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+
+        // Aerodynamics Lens: Glowing Hydronic Snow-Melt Valley Ring + Moisture Sensors
+        if (this.aeroMix > 0.05) {
+          const meltPulse = 0.72 + 0.28 * Math.sin(this.time * 3.8 + cp.idx * 0.35);
+          ctx.beginPath();
+          ctx.moveTo(cp.mv0.x, cp.mv0.y);
+          ctx.lineTo(cp.mv1.x, cp.mv1.y);
+          ctx.strokeStyle = `rgba(224, 109, 27, ${(0.88 * this.aeroMix * meltPulse).toFixed(2)})`;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          if (cp.idx % 3 === 0) {
+            ctx.beginPath();
+            ctx.arc(cp.mv0.x, cp.mv0.y, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 175, 55, ${(0.95 * this.aeroMix).toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+      }
+
+      // Live CFD-Style Lake Erie Airflow Streamlines (Subtle in Architectural, Vivid Deflection in Aerodynamics!)
+      const showWind = STATE.windMode !== 'still' || this.aeroMix > 0.1;
+      if (showWind && this.streams.length > 0) {
+        const isAero = this.aeroMix > 0.15;
+        const windMult = STATE.windMode === 'gust' ? 1.85 : (STATE.windMode === 'still' ? 0.65 : 1.0);
+        const count = isAero ? this.streams.length : (STATE.windMode === 'gust' ? 38 : 22);
+
+        for (let i = 0; i < count; i++) {
+          const s = this.streams[i];
+          if (dt > 0) {
+            s.z += s.spd * windMult * dt;
+            if (s.z > 1.48) {
+              s.z = -1.48;
+              s.x = (Math.random() - 0.5) * 2.1;
+            }
+          }
+          // Authentic aerodynamic deflection: streamlines sweeping from -Z (Lake Erie) curve steeply UP and OVER West canopy lip!
+          const inFootprintX = Math.exp(-Math.pow(s.x / 1.05, 4));
+          const aeroDeflect = (zPos) => {
+            const crest = Math.exp(-Math.pow((zPos + 0.36) / 0.58, 2));
+            const lift = (0.28 + 0.08 * Math.sin(s.phase)) * crest * inFootprintX;
+            const wake = Math.sin(zPos * 3.1 + this.time * 1.8 + s.phase) * 0.025;
+            return Math.max(0.10, s.yBase + lift + wake);
+          };
+
+          const segSteps = isAero ? 6 : 3;
+          const segLen = s.len * (isAero ? 1.45 : 1.0) * (STATE.windMode === 'gust' ? 1.25 : 1.0);
+          ctx.beginPath();
+          for (let k = 0; k <= segSteps; k++) {
+            const zz = s.z + (k / segSteps) * segLen;
+            const yy = aeroDeflect(zz);
+            const pt = this.project(s.x, yy, zz);
+            if (k === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          const crestBoost = Math.exp(-Math.pow((s.z + 0.35) / 0.55, 2));
+          const aBase = isAero
+            ? Math.min(0.85, (s.alpha + 0.25 * crestBoost) * (0.45 + 0.65 * this.aeroMix))
+            : Math.min(0.32, s.alpha * (0.45 + this.weatherBoost) * (STATE.windMode === 'gust' ? 1.4 : 0.72));
+          ctx.strokeStyle = isAero
+            ? (crestBoost > 0.45 ? `rgba(45, 140, 255, ${aBase.toFixed(2)})` : `rgba(0, 70, 199, ${aBase.toFixed(2)})`)
+            : `rgba(0, 70, 199, ${aBase.toFixed(2)})`;
+          ctx.lineWidth = isAero ? (1.25 + crestBoost * 0.9) : 1.0;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // Crisp architectural flow annotations in Aerodynamics Lens
+        if (this.aeroMix > 0.45) {
+          const tagAlpha = ((this.aeroMix - 0.45) / 0.55).toFixed(2);
+          const drawTag = (wx, wy, wz, text, color) => {
+            const p = this.project(wx, wy, wz);
+            ctx.save();
+            ctx.globalAlpha = Number(tagAlpha);
+            ctx.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const tw = ctx.measureText(text).width + 10;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.strokeStyle = 'rgba(0, 51, 141, 0.28)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.roundRect(p.x - tw * 0.5, p.y - 9, tw, 17, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, p.x, p.y - 0.5);
+            ctx.restore();
+          };
+          drawTag(-0.35, 0.56, -0.92, 'WSW GUST 28 MPH →', '#0046C7');
+          drawTag(0.10, 0.72, -0.22, 'DEFLECTED OVER 64% CANOPY', '#00338D');
+          drawTag(0.0, 0.12, 0.04, 'CALM BOWL -58% WIND · 62°F TURF', '#B45309');
+        }
+      }
+
+      /* ================================================================
+         PASS 4: PROJECT 5 CLICKABLE HTML ARCHITECTURAL PINS
+         ================================================================ */
+      STADIUM_PINS.forEach((pin, idx) => {
+        const el = this.pinEls[idx];
+        if (!el) return;
+        const yOff = (pin.id === 1 || pin.id === 3) ? yLift : 0;
+        const pt = this.project(pin.pos[0], pin.pos[1] + yOff, pin.pos[2]);
+        const cx = Math.max(18, Math.min(this.w - 18, pt.x));
+        const cy = Math.max(18, Math.min(this.h - 18, pt.y));
+        el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+        el.classList.toggle('is-far', pt.z > 0.42);
+      });
     }
   };
+
+  window.Highmark3D = Highmark3D;
+  const TopoSculpture = Highmark3D;
 
   /* ------------------------------------------------------------------------
      5. CENTERPIECE #2: THE TACTILE YARD-LINE CHRONOGRAPH (22 MILESTONES)
@@ -4874,7 +6410,16 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         <circle cx="${ap.x}" cy="${ap.y}" r="4.5" fill="${activeIdx >= 18 ? '#D4AF37' : '#C60C30'}" stroke="#FFFFFF" stroke-width="1.5"/>`;
     }
 
-    // 2. Render 22-Tick Precision Vernier Scale
+    // 2. Render 22-Tick Precision Vernier Scale (with New Highmark home micro-markers)
+    const bufSeed = STATE.simResult.projectedBracket.afc.find((x) => x.abbr === 'BUF')?.seed || 1;
+    const isHighmarkRound = (m) => {
+      if (m.kind === 'regular') return m.location === 'home';
+      if (m.idxKey === 'po-wc') return bufSeed >= 2 && bufSeed <= 4;
+      if (m.idxKey === 'po-div') return bufSeed <= 2;
+      if (m.idxKey === 'po-afc') return bufSeed === 1;
+      return false;
+    };
+
     const ruler = document.getElementById('chrono-ruler');
     if (ruler) {
       ruler.innerHTML = items.map((m, i) => {
@@ -4883,22 +6428,26 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         if (m.kind === 'regular') {
           if (m.status === 'final') {
             const margin = Math.abs(m.billsScore - m.oppScore);
-            h = Math.max(10, Math.min(34, 8 + margin * 1.05));
+            h = Math.max(10, Math.min(32, 8 + margin * 1.0));
             cls = m.result === 'L' ? 'is-loss' : '';
           } else if (m.status === 'bye') {
             cls = 'is-bye'; h = 8;
           } else {
             cls = m.simWin ? 'is-sim-w' : m.simLoss ? 'is-sim-l' : 'is-upcoming';
-            h = 22;
+            h = 20;
           }
         } else {
           cls = 'is-post';
-          h = i === 21 ? 32 : 20;
+          h = i === 21 ? 30 : 19;
         }
+        const homeMark = isHighmarkRound(m)
+          ? '<span class="tick-home-dot" aria-hidden="true"></span>'
+          : '<span class="tick-home-spacer" aria-hidden="true"></span>';
         return `
           <button type="button" class="tick-btn ${cls} ${i === activeIdx ? 'is-active' : ''}" data-tick-idx="${i}" aria-label="Select ${m.kind === 'regular' ? `Week ${m.week}` : m.round}">
             <span class="tick-bar" style="height:${h}px"></span>
             <span class="tick-lbl">${m.shortLbl}</span>
+            ${homeMark}
           </button>`;
       }).join('');
     }
@@ -4911,9 +6460,75 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     }
     if (track) track.setAttribute('aria-valuenow', String(activeIdx + 1));
 
-    // 4. Render Focused Single-Game Editorial Stage
+    // Sync Hero 3D New Highmark Stadium telemetry & weather ribbon
+    Highmark3D.syncMilestone(item, activeIdx);
+
+    // 4. Render Focused Single-Game Editorial Stage + Inline New Highmark Architectural Venue Bar
     const stage = document.getElementById('chrono-stage');
     if (!stage) return;
+
+    const atHighmark = isHighmarkRound(item);
+    const isLxi = item.idxKey === 'po-lxi';
+    let venueTag = '6–1 HOME IN 2026';
+    if (item.kind === 'regular') {
+      if (item.week === 2) venueTag = 'INAUGURAL GAME · 60,644 FANS';
+      else if (item.week === 3) venueTag = 'NICKEL CITY DEBUT';
+      else if (item.week === 4) venueTag = 'ONLY HOME LOSS';
+      else if (item.week === 8) venueTag = 'ALLEN BREAKS KELLY RECORD';
+      else if (item.week === 11) venueTag = '8TH WINNING SEASON';
+      else if (item.week === 12) venueTag = '57-YD RAIN WALK-OFF';
+      else if (item.week === 15) venueTag = 'RED HELMETS · AFC EAST CLINCHED';
+      else if (item.week === 18) venueTag = 'REGULAR-SEASON FINALE';
+    } else if (item.idxKey === 'po-div') {
+      venueTag = `PROJECTED #${bufSeed} SEED HOST`;
+    } else if (item.idxKey === 'po-afc') {
+      venueTag = `AFC TITLE IN ORCHARD PARK`;
+    } else if (item.idxKey === 'po-wc') {
+      venueTag = bufSeed === 1 ? 'FIRST-ROUND BYE · REST WEEK' : `HOSTS WILD CARD (#${bufSeed} SEED)`;
+    }
+
+    let venueBarHTML = '';
+    if (atHighmark) {
+      const jumpLens = (item.week === 12 || item.week === 15 || item.week === 18 || item.kind === 'postseason') ? 'aero' : 'arch';
+      venueBarHTML = `
+        <div class="chrono-venue-bar is-home">
+          <div class="cvb-left">
+            ${miniCanopySvg(true, 'cvb-canopy-svg')}
+            <span class="cvb-badge">AT NEW HIGHMARK STADIUM · ORCHARD PARK</span>
+            <span class="cvb-tag">${venueTag}</span>
+          </div>
+          <button type="button" class="cvb-jump" data-jump-stadium="${jumpLens}">Inspect in 3D ↑</button>
+        </div>`;
+    } else if (isLxi) {
+      venueBarHTML = `
+        <div class="chrono-venue-bar is-lxi">
+          <div class="cvb-left">
+            ${miniCanopySvg(false, 'cvb-canopy-svg')}
+            <span class="cvb-badge">NEUTRAL CHAMPIONSHIP · SOFI STADIUM, INGLEWOOD</span>
+            <span class="cvb-tag">FEB 14, 2027 · ABC / ESPN</span>
+          </div>
+          <span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>
+        </div>`;
+    } else if (item.status === 'bye' || (item.idxKey === 'po-wc' && bufSeed === 1)) {
+      venueBarHTML = `
+        <div class="chrono-venue-bar is-home">
+          <div class="cvb-left">
+            ${miniCanopySvg(true, 'cvb-canopy-svg')}
+            <span class="cvb-badge">ORCHARD PARK BYE WEEK · NEW HIGHMARK STANDBY</span>
+            <span class="cvb-tag">${item.idxKey === 'po-wc' ? 'BYE REST EDGE' : '3–4 DEFENSIVE RESET'}</span>
+          </div>
+          <button type="button" class="cvb-jump" data-jump-stadium="xray">X-Ray Bowl ↑</button>
+        </div>`;
+    } else {
+      venueBarHTML = `
+        <div class="chrono-venue-bar">
+          <div class="cvb-left">
+            ${miniCanopySvg(false, 'cvb-canopy-svg')}
+            <span class="cvb-badge">ROAD VENUE · ${item.venue}</span>
+          </div>
+          <span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>
+        </div>`;
+    }
 
     let metaTxt = '', matchupTxt = '', scoreTxt = '', scoreCls = '', trio = [], simCtrlHTML = '';
     if (item.kind === 'regular') {
@@ -4960,6 +6575,7 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     }
 
     stage.innerHTML = `
+      ${venueBarHTML}
       <div>
         <div class="cs-meta">${metaTxt}</div>
         <div class="cs-headline-row">
@@ -5261,7 +6877,80 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       </div>`;
   }
 
+  function renderHighmarkBracketStrip() {
+    const el = document.getElementById('hm-bracket-strip');
+    if (!el) return;
+    const afcSeeds = STATE.simResult.projectedBracket.afc;
+    const bufEntry = afcSeeds.find((x) => x.abbr === 'BUF');
+    const bufSeed = bufEntry ? bufEntry.seed : 1;
+    const hfa = STATE.simOpts.hfaPts;
+    const seed1Pct = STATE.simResult.bills.seed1Pct;
+
+    let headline = '';
+    let rounds = [];
+    if (bufSeed === 1) {
+      headline = 'ROAD THROUGH ORCHARD PARK · 2 HOME PLAYOFF GAMES + BYE';
+      rounds = [
+        { rnd: 'WC', cls: 'is-bye', active: false, loc: 'FIRST-RD BYE' },
+        { rnd: 'DIV', cls: 'is-home', active: true, loc: 'AT HIGHMARK' },
+        { rnd: 'AFCCG', cls: 'is-home', active: true, loc: 'AT HIGHMARK' },
+        { rnd: 'LXI', cls: 'is-lxi', active: false, loc: 'SOFI · FEB 14' }
+      ];
+    } else if (bufSeed === 2) {
+      headline = '2 HOME GAMES AT NEW HIGHMARK · ROAD AFC CHAMPIONSHIP';
+      rounds = [
+        { rnd: 'WC', cls: 'is-home', active: true, loc: 'AT HIGHMARK' },
+        { rnd: 'DIV', cls: 'is-home', active: true, loc: 'AT HIGHMARK' },
+        { rnd: 'AFCCG', cls: '', active: false, loc: 'PROJ ROAD' },
+        { rnd: 'LXI', cls: 'is-lxi', active: false, loc: 'SOFI · FEB 14' }
+      ];
+    } else if (bufSeed === 3 || bufSeed === 4) {
+      headline = '1 GUARANTEED HOME GAME AT NEW HIGHMARK · WILD CARD HOST';
+      rounds = [
+        { rnd: 'WC', cls: 'is-home', active: true, loc: 'AT HIGHMARK' },
+        { rnd: 'DIV', cls: '', active: false, loc: 'PROJ ROAD' },
+        { rnd: 'AFCCG', cls: '', active: false, loc: 'PROJ ROAD' },
+        { rnd: 'LXI', cls: 'is-lxi', active: false, loc: 'SOFI · FEB 14' }
+      ];
+    } else {
+      headline = 'WILD CARD ROAD PATH · ZERO GUARANTEED HIGHMARK GAMES';
+      rounds = [
+        { rnd: 'WC', cls: '', active: false, loc: 'ROAD GAME' },
+        { rnd: 'DIV', cls: '', active: false, loc: 'ROAD GAME' },
+        { rnd: 'AFCCG', cls: '', active: false, loc: 'ROAD GAME' },
+        { rnd: 'LXI', cls: 'is-lxi', active: false, loc: 'SOFI · FEB 14' }
+      ];
+    }
+
+    const lxiIcon = `<svg class="hm-bs-svg" viewBox="0 0 38 16" fill="none" aria-hidden="true">
+      <circle cx="19" cy="8" r="5.5" fill="rgba(212,175,55,0.22)" stroke="#9A7014" stroke-width="1.3"/>
+      <text x="19" y="10.4" fill="#9A7014" font-family="ui-monospace, monospace" font-size="6.5" font-weight="700" text-anchor="middle">LXI</text>
+    </svg>`;
+
+    const nodesHtml = rounds.map((r, i) => `
+      ${i > 0 ? '<span class="hm-bs-conn" aria-hidden="true"></span>' : ''}
+      <div class="hm-bs-node ${r.cls}">
+        <span class="hm-bs-rnd">${r.rnd}</span>
+        ${r.rnd === 'LXI' ? lxiIcon : miniCanopySvg(r.active, 'hm-bs-svg')}
+        <span class="hm-bs-loc">${r.loc}</span>
+      </div>`).join('');
+
+    el.innerHTML = `
+      <div class="hm-bs-left">
+        <span class="hm-bs-kicker tabular">NEW HIGHMARK POSTSEASON FOOTPRINT · LIVE SEED #${bufSeed} (${seed1Pct.toFixed(1)}% #1 SEED)</span>
+        <div class="hm-bs-head">
+          <span>${headline}</span>
+          <span class="hm-bs-hfa tabular">HIGHMARK HFA: +${hfa.toFixed(1)} PTS</span>
+        </div>
+      </div>
+      <div class="hm-bs-right">
+        <div class="hm-bs-rounds">${nodesHtml}</div>
+        <button type="button" class="cvb-jump" data-jump-stadium="aero">Aerodynamics ↑</button>
+      </div>`;
+  }
+
   function renderBracket(checkReseed = false) {
+    renderHighmarkBracketStrip();
     const grid = document.getElementById('bracket-grid');
     const snap = captureFlip(grid);
 
@@ -5551,9 +7240,493 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     return out;
   }
 
+  /* ------------------------------------------------------------------------
+     CHAPTER 04 INTERACTIVE ARCHITECTURAL CROSS-SECTION (WEST -> EAST CUTAWAY)
+     ------------------------------------------------------------------------ */
+  const HighmarkSection = {
+    canvas: null,
+    wrap: null,
+    ctx: null,
+    w: 0,
+    h: 0,
+    stopFn: null,
+    ro: null,
+    time: 0,
+    streams: [],
+    flakes: [],
+    melts: [],
+
+    mount() {
+      this.destroy();
+      this.canvas = document.getElementById('highmark-section-canvas');
+      this.wrap = this.canvas?.parentElement || null;
+      if (!this.canvas || !this.wrap) return;
+      this.ctx = this.canvas.getContext('2d');
+      this.seedParticles();
+      this.resize();
+
+      const windSlider = document.getElementById('hm-sec-wind');
+      const snowBtn = document.getElementById('hm-sec-snow');
+      if (windSlider) {
+        windSlider.addEventListener('input', () => {
+          STATE.sectionWindMph = Number(windSlider.value);
+          this.updateReadouts();
+          if (REDUCED_MOTION) this.draw(0);
+        });
+      }
+      if (snowBtn) {
+        snowBtn.addEventListener('click', () => {
+          STATE.sectionSnow = !STATE.sectionSnow;
+          SoundEngine.switchClick();
+          this.updateReadouts();
+          if (REDUCED_MOTION) this.draw(0);
+        });
+      }
+
+      if ('ResizeObserver' in window) {
+        this.ro = new ResizeObserver(() => this.resize());
+        this.ro.observe(this.wrap);
+      }
+      this.updateReadouts();
+      this.draw(0);
+      this.syncMotion();
+    },
+
+    destroy() {
+      if (this.stopFn) { this.stopFn(); this.stopFn = null; }
+      if (this.ro) { this.ro.disconnect(); this.ro = null; }
+      this.canvas = null;
+      this.wrap = null;
+      this.ctx = null;
+    },
+
+    syncWindFromRail() {
+      const target = STATE.windMode === 'still' ? 0 : STATE.windMode === 'gust' ? 40 : 22;
+      STATE.sectionWindMph = target;
+      const slider = document.getElementById('hm-sec-wind');
+      if (slider) slider.value = String(target);
+      this.updateReadouts();
+      if (REDUCED_MOTION && this.ctx) this.draw(0);
+    },
+
+    updateReadouts() {
+      const w = STATE.sectionWindMph;
+      const fieldW = (w * 0.40).toFixed(1);
+      const windVal = document.getElementById('hm-sec-wind-val');
+      const pillWind = document.getElementById('hm-sec-pill-wind');
+      const pillMelt = document.getElementById('hm-sec-pill-melt');
+      const snowBtn = document.getElementById('hm-sec-snow');
+      if (windVal) windVal.textContent = `${w} MPH WSW`;
+      if (pillWind) pillWind.textContent = w === 0 ? 'FIELD WIND: CALM' : `FIELD WIND: ${fieldW} MPH (-60%)`;
+      if (pillMelt) {
+        pillMelt.textContent = STATE.sectionSnow ? 'ROOF MELT: ACTIVE' : 'ROOF MELT: STANDBY';
+        pillMelt.classList.toggle('is-warm', STATE.sectionSnow);
+      }
+      if (snowBtn) {
+        snowBtn.setAttribute('aria-pressed', String(STATE.sectionSnow));
+        snowBtn.textContent = `Lake-Effect Snow: ${STATE.sectionSnow ? 'ON' : 'OFF'}`;
+      }
+    },
+
+    seedParticles() {
+      this.streams = [];
+      for (let i = 0; i < 28; i++) {
+        this.streams.push({
+          u: (i / 28) + Math.random() * 0.04,
+          lane: i < 8 ? 'low' : 'upper',
+          yNorm: i < 8 ? (0.48 + (i / 8) * 0.28) : (0.14 + ((i - 8) / 20) * 0.40),
+          spd: 0.14 + Math.random() * 0.11,
+          len: 0.08 + Math.random() * 0.06
+        });
+      }
+      this.flakes = [];
+      for (let i = 0; i < 55; i++) {
+        this.flakes.push({
+          x: Math.random(),
+          y: Math.random() * 0.80,
+          r: 1.2 + Math.random() * 1.4,
+          spd: 0.12 + Math.random() * 0.12,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      this.melts = [];
+    },
+
+    resize() {
+      if (!this.canvas || !this.wrap || !this.ctx) return;
+      const rect = this.wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.w = Math.max(260, rect.width);
+      this.h = Math.max(195, rect.height);
+      this.canvas.width = Math.floor(this.w * dpr);
+      this.canvas.height = Math.floor(this.h * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.draw(0);
+    },
+
+    syncMotion() {
+      if (this.stopFn) { this.stopFn(); this.stopFn = null; }
+      if (!this.ctx) return;
+      if (REDUCED_MOTION) {
+        this.draw(0);
+        return;
+      }
+      this.stopFn = Ticker.add((dt) => this.draw(dt));
+    },
+
+    draw(dt) {
+      const ctx = this.ctx;
+      if (!ctx || !this.w || !this.h) return;
+      this.time += dt;
+
+      const W = this.w, H = this.h;
+      const windMph = STATE.sectionWindMph;
+      const windRatio = windMph / 45;
+      const snowOn = STATE.sectionSnow;
+
+      // Key architectural section coordinates (West = Left, East = Right)
+      const turfY = H * 0.785;
+      const subBot = H * 0.94;
+      const westWallX = W * 0.145;
+      const eastWallX = W * 0.855;
+      const fieldL = W * 0.34;
+      const fieldR = W * 0.68;
+      // Populous Asymmetrical Canopy: West overhangs deeper (to 0.395), East stops at 0.665!
+      const westRoofOutX = W * 0.105, westRoofOutY = H * 0.255;
+      const westRoofInX = W * 0.395, westRoofInY = H * 0.335;
+      const eastRoofOutX = W * 0.895, eastRoofOutY = H * 0.280;
+      const eastRoofInX = W * 0.665, eastRoofInY = H * 0.350;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Subtle architectural blueprint grid
+      ctx.strokeStyle = 'rgba(10, 15, 30, 0.045)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 24) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 24) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // 2. Diagonal Pale-Gold Winter Sunlight Shaft angling through Asymmetrical Oculus onto Turf!
+      ctx.save();
+      const sunGrad = ctx.createLinearGradient(eastRoofInX, eastRoofInY, fieldL + (fieldR - fieldL) * 0.3, turfY);
+      sunGrad.addColorStop(0, snowOn ? 'rgba(212, 175, 55, 0.05)' : 'rgba(212, 175, 55, 0.17)');
+      sunGrad.addColorStop(1, 'rgba(212, 175, 55, 0.02)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.moveTo(westRoofInX + W * 0.05, westRoofInY - 12);
+      ctx.lineTo(eastRoofInX, eastRoofInY);
+      ctx.lineTo(fieldR - W * 0.04, turfY);
+      ctx.lineTo(fieldL + W * 0.01, turfY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Sub-Grade Foundation, Soil Hatching, SubAir Plenums & Hydronic Turf Coils
+      ctx.fillStyle = '#E6ECF5';
+      ctx.fillRect(W * 0.08, turfY, W * 0.84, subBot - turfY);
+      ctx.strokeStyle = 'rgba(10, 15, 30, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(W * 0.08, turfY, W * 0.84, subBot - turfY);
+
+      // Soil diagonal architectural hatching
+      ctx.strokeStyle = 'rgba(10, 15, 30, 0.07)';
+      ctx.beginPath();
+      for (let hx = W * 0.08; hx < W * 0.92; hx += 12) {
+        ctx.moveTo(hx, turfY + 2);
+        ctx.lineTo(hx - 10, subBot - 2);
+      }
+      ctx.stroke();
+
+      // SubAir Vacuum Plenum Ducts
+      const subY = turfY + (subBot - turfY) * 0.66;
+      ctx.strokeStyle = 'rgba(0, 51, 141, 0.35)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(fieldL + 8, subY); ctx.lineTo(fieldR - 8, subY); ctx.stroke();
+
+      // Glowing Hydronic Turf Heating Coils directly under grass
+      const heatIntensity = 0.48 + 0.34 * windRatio + (snowOn ? 0.25 : 0);
+      const heatPulse = 0.84 + 0.16 * Math.sin(this.time * 3.4);
+      const coilY = turfY + (subBot - turfY) * 0.32;
+      ctx.strokeStyle = `rgba(224, 109, 27, ${Math.min(0.95, heatIntensity * heatPulse).toFixed(2)})`;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      for (let cx = fieldL + 10; cx <= fieldR - 10; cx += 12) {
+        ctx.moveTo(cx, coilY);
+        ctx.arc(cx, coilY, 2.2, 0, Math.PI * 2);
+      }
+      ctx.stroke();
+
+      // Rising subtle thermal wisps above heated turf
+      ctx.strokeStyle = `rgba(224, 109, 27, ${(0.28 * heatIntensity).toFixed(2)})`;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        const tx = fieldL + ((i + 0.5) / 6) * (fieldR - fieldL);
+        const wave = Math.sin(this.time * 2.8 + i) * 3;
+        ctx.beginPath();
+        ctx.moveTo(tx, turfY - 2);
+        ctx.quadraticCurveTo(tx + wave, turfY - 9, tx - wave * 0.5, turfY - 16);
+        ctx.stroke();
+      }
+
+      // 4. Emerald Heated Kentucky Bluegrass Turf + Mini Yellow Goalposts
+      ctx.fillStyle = '#0F7B4D';
+      ctx.fillRect(fieldL, turfY - 3, fieldR - fieldL, 4.5);
+      // Center midfield mark
+      ctx.fillStyle = '#00338D';
+      ctx.fillRect((fieldL + fieldR) * 0.5 - 6, turfY - 3.5, 12, 4.5);
+      ctx.fillStyle = '#C60C30';
+      ctx.fillRect((fieldL + fieldR) * 0.5 - 4, turfY - 2, 8, 1.5);
+      // Tiny goalposts at sidelines/ends indicator
+      [fieldL + 10, fieldR - 10].forEach((gx) => {
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gx, turfY - 3); ctx.lineTo(gx, turfY - 14);
+        ctx.moveTo(gx - 3, turfY - 10); ctx.lineTo(gx + 3, turfY - 10);
+        ctx.stroke();
+      });
+
+      // 5. WEST SIDE (LEFT — LAKE ERIE WINDWARD): Brick Plinth, Perforated Screen, Colonnade Fin, 3-Tier Bowl + Suite Tower
+      // Iron-spot brick base
+      ctx.fillStyle = '#8B6F65';
+      ctx.fillRect(westWallX - 6, turfY - H * 0.14, W * 0.045, H * 0.14);
+      // Perforated steel wind screen (4,400 panels)
+      ctx.fillStyle = '#DCE6F5';
+      ctx.fillRect(westWallX - 3, H * 0.28, W * 0.025, turfY - H * 0.14 - H * 0.28);
+      ctx.strokeStyle = '#00338D';
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([2.5, 2.5]);
+      ctx.beginPath(); ctx.moveTo(westWallX - 3, H * 0.28); ctx.lineTo(westWallX - 3, turfY - H * 0.14); ctx.stroke();
+      ctx.setLineDash([]);
+      // Tall Charcoal Kleinhans Colonnade Fin
+      ctx.fillStyle = '#1E2B44';
+      ctx.fillRect(westWallX - 8, H * 0.265, 4.5, turfY - H * 0.265);
+
+      // West 3-Tier Stacked Seating Bowl + Suite Tower
+      const drawBowlSide = (isWest) => {
+        const sgn = isWest ? 1 : -1;
+        const baseX = isWest ? fieldL : fieldR;
+        const wallX = isWest ? westWallX + 8 : eastWallX - 8;
+        const tiers = [
+          { f0: 0.0, y0: turfY - 2, f1: 0.42, y1: turfY - H * 0.17, col: '#2A59AE' },
+          { f0: 0.40, y0: turfY - H * 0.21, f1: 0.66, y1: turfY - H * 0.31, col: isWest ? '#C9DDF8' : '#183C85' },
+          { f0: 0.54, y0: turfY - H * 0.32, f1: 0.98, y1: turfY - H * 0.49, col: '#2D60BD' }
+        ];
+        tiers.forEach((tr) => {
+          const x0 = baseX + (wallX - baseX) * tr.f0;
+          const x1 = baseX + (wallX - baseX) * tr.f1;
+          ctx.beginPath();
+          ctx.moveTo(x0, tr.y0);
+          ctx.lineTo(x1, tr.y1);
+          ctx.lineTo(x1, tr.y1 + 9);
+          ctx.lineTo(x0, tr.y0 + 7);
+          ctx.closePath();
+          ctx.fillStyle = tr.col;
+          ctx.fill();
+          ctx.strokeStyle = '#0A0F1E';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        });
+        // Under-tier radiant infrared heaters on East open concourses
+        if (!isWest) {
+          [0.44, 0.72].forEach((frac, idx) => {
+            const hx = baseX + (wallX - baseX) * frac;
+            const hy = turfY - H * (idx === 0 ? 0.175 : 0.305);
+            ctx.fillStyle = 'rgba(224, 109, 27, 0.85)';
+            ctx.beginPath(); ctx.arc(hx, hy, 2.6, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+      };
+      drawBowlSide(true);
+      drawBowlSide(false);
+
+      // 6. EAST SIDE (RIGHT — CLUBS & SUNLIGHT): Brick Base, Colonnade Fin, Open 360 Concourse
+      ctx.fillStyle = '#8B6F65';
+      ctx.fillRect(eastWallX - W * 0.038, turfY - H * 0.14, W * 0.045, H * 0.14);
+      ctx.fillStyle = '#DCE6F5';
+      ctx.fillRect(eastWallX - W * 0.022, H * 0.30, W * 0.024, turfY - H * 0.14 - H * 0.30);
+      ctx.fillStyle = '#1E2B44';
+      ctx.fillRect(eastWallX + 3.5, H * 0.285, 4.5, turfY - H * 0.285);
+
+      // 7. POPULOUS ASYMMETRICAL VALLEY CANOPIES (West deeper + East shorter)
+      const drawCanopy = (ox, oy, ix, iy) => {
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ix, iy);
+        ctx.lineTo(ix, iy + 5.5);
+        ctx.lineTo(ox, oy + 10);
+        ctx.closePath();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#00338D';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Charging Red oculus lip accent
+        ctx.fillStyle = '#C60C30';
+        ctx.beginPath(); ctx.arc(ix, iy + 2.5, 3.0, 0, Math.PI * 2); ctx.fill();
+
+        // Embedded Hydronic Snow-Melt Pipe + 2 Moisture Sensors per roof side
+        const pipeCol = snowOn
+          ? `rgba(224, 109, 27, ${(0.78 + 0.22 * Math.sin(this.time * 4.5)).toFixed(2)})`
+          : 'rgba(180, 128, 30, 0.42)';
+        ctx.strokeStyle = pipeCol;
+        ctx.lineWidth = snowOn ? 2.4 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(ox + (ix - ox) * 0.14, oy + (iy - oy) * 0.14 + 4.5);
+        ctx.lineTo(ox + (ix - ox) * 0.88, oy + (iy - oy) * 0.88 + 3.2);
+        ctx.stroke();
+
+        [0.32, 0.68].forEach((f) => {
+          const sx = ox + (ix - ox) * f;
+          const sy = oy + (iy - oy) * f - 2;
+          ctx.fillStyle = snowOn ? '#E06D1B' : '#9A7014';
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - 4); ctx.lineTo(sx - 3, sy + 1); ctx.lineTo(sx + 3, sy + 1);
+          ctx.closePath();
+          ctx.fill();
+        });
+      };
+      drawCanopy(westRoofOutX, westRoofOutY, westRoofInX, westRoofInY);
+      drawCanopy(eastRoofOutX, eastRoofOutY, eastRoofInX, eastRoofInY);
+
+      // 8. LIVE CFD WIND STREAMLINES (West -> East Deflection Over Canopy!)
+      const streamY = (xNorm, lane, yNorm) => {
+        if (lane === 'low') {
+          // Low gusts diffuse gently through 4,400 perforated panels
+          const bleed = xNorm > 0.15 ? Math.sin(xNorm * 10 + this.time * 2) * 0.015 : 0;
+          return H * (yNorm + bleed);
+        }
+        // Upper/Mid gusts hit West canopy lip and deflect steeply UP & OVER the open oculus!
+        const deflect = Math.exp(-Math.pow((xNorm - 0.36) / 0.24, 2)) * (0.16 + 0.08 * windRatio);
+        const ripple = Math.sin(xNorm * 9 - this.time * 2.6) * 0.008;
+        return Math.max(12, H * (yNorm - deflect + ripple));
+      };
+
+      const flowSpeed = windMph === 0 ? 0 : (0.45 + 1.55 * windRatio);
+      this.streams.forEach((s) => {
+        if (dt > 0 && flowSpeed > 0) {
+          const speedScale = s.lane === 'low' && s.u > 0.15 ? 0.32 : 1.0;
+          s.u += s.spd * flowSpeed * speedScale * dt;
+          if (s.u > 1.06) s.u = -0.06;
+        }
+        if (s.lane === 'low' && s.u > 0.34) return; // Damped eddies stay near West facade!
+        const x0 = s.u;
+        const x1 = s.u + s.len * (0.7 + 0.6 * windRatio);
+        ctx.beginPath();
+        const steps = 6;
+        for (let k = 0; k <= steps; k++) {
+          const xn = x0 + (x1 - x0) * (k / steps);
+          const px = xn * W;
+          const py = streamY(xn, s.lane, s.yNorm);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        if (windMph === 0) {
+          ctx.setLineDash([3, 4]);
+          ctx.strokeStyle = 'rgba(0, 51, 141, 0.16)';
+          ctx.lineWidth = 1;
+        } else {
+          ctx.setLineDash([]);
+          const isCrest = s.lane === 'upper' && s.u > 0.12 && s.u < 0.68;
+          ctx.strokeStyle = s.lane === 'low'
+            ? `rgba(0, 70, 199, ${(0.22 + 0.16 * windRatio).toFixed(2)})`
+            : isCrest
+              ? `rgba(45, 140, 255, ${(0.45 + 0.40 * windRatio).toFixed(2)})`
+              : `rgba(0, 70, 199, ${(0.36 + 0.34 * windRatio).toFixed(2)})`;
+          ctx.lineWidth = isCrest ? 1.55 : 1.1;
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // 9. LAKE-EFFECT SNOWFALL + ROOF/TURF MELT VAPORIZATION
+      if (snowOn) {
+        this.flakes.forEach((f) => {
+          const px = f.x * W;
+          const py = f.y * H;
+          // Check calm bowl microclimate pocket
+          const inBowl = px > westRoofInX && px < eastRoofInX && py > westRoofInY;
+          if (dt > 0) {
+            const vx = (inBowl ? 0.18 : 0.62) * (0.12 + windRatio * 0.48);
+            const vy = f.spd * (inBowl ? 0.68 : 0.85);
+            f.x += vx * dt;
+            f.y += vy * dt;
+            // Check hit on heated West or East canopy roof
+            const onWestRoof = px >= westRoofOutX && px <= westRoofInX && Math.abs(py - (westRoofOutY + ((px - westRoofOutX) / (westRoofInX - westRoofOutX)) * (westRoofInY - westRoofOutY))) < 7;
+            const onEastRoof = px >= eastRoofInX && px <= eastRoofOutX && Math.abs(py - (eastRoofInY + ((px - eastRoofInX) / (eastRoofOutX - eastRoofInX)) * (eastRoofOutY - eastRoofInY))) < 7;
+            const onTurf = py >= turfY - 4 && px >= fieldL && px <= fieldR;
+            if (onWestRoof || onEastRoof || onTurf) {
+              if (this.melts.length < 24) {
+                this.melts.push({ x: px, y: py - 2, r: 2, alpha: 0.85, warm: onTurf || onWestRoof || onEastRoof });
+              }
+              f.x = Math.random() * 0.85;
+              f.y = 0.01;
+            }
+            if (f.x > 1.03 || f.y > 0.84) {
+              f.x = Math.random() * 0.92;
+              f.y = 0.01;
+            }
+          }
+          ctx.beginPath();
+          ctx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 70, 199, 0.52)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        });
+
+        for (let i = this.melts.length - 1; i >= 0; i--) {
+          const m = this.melts[i];
+          if (dt > 0) {
+            m.r += dt * 11;
+            m.alpha -= dt * 1.9;
+            if (m.alpha <= 0.02) { this.melts.splice(i, 1); continue; }
+          }
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(224, 109, 27, ${m.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      // 10. Crisp Architectural Callout Annotations
+      ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#00338D';
+      ctx.textAlign = 'left';
+      ctx.fillText('WEST · LAKE ERIE →', 8, 14);
+      ctx.fillStyle = '#5A6B88';
+      ctx.textAlign = 'right';
+      ctx.fillText('EAST · CLUBS & SUN', W - 8, 14);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00338D';
+      ctx.fillText('64% ASYMMETRICAL CANOPY', W * 0.25, westRoofOutY - 12);
+      ctx.fillStyle = '#9A7014';
+      ctx.fillText('WINTER SUN → GRASS', (westRoofInX + eastRoofInX) * 0.51, eastRoofInY + 14);
+      ctx.fillStyle = '#0F7B4D';
+      ctx.fillText('62°F HEATED BLUEGRASS + SUBAIR', (fieldL + fieldR) * 0.5, turfY + (subBot - turfY) * 0.52);
+
+      ctx.fillStyle = '#5A6B88';
+      ctx.textAlign = 'left';
+      ctx.fillText('4,400 PERF.', 8, H * 0.55);
+      ctx.fillText('BRICK BASE', 8, turfY - 10);
+    }
+  };
+
   function renderLedger() {
     const host = document.getElementById('ledger-content');
     if (!host) return;
+
+    if (STATE.ledgerTab !== 'stadium') {
+      HighmarkSection.destroy();
+    }
 
     if (STATE.ledgerTab === 'roster') {
       const all = getRosterList();
@@ -5577,18 +7750,41 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         </div>`;
     } else if (STATE.ledgerTab === 'stadium') {
       const st = DATA.stadium;
+      const wMph = STATE.sectionWindMph;
+      const fieldW = (wMph * 0.40).toFixed(1);
       host.innerHTML = `
-        <svg viewBox="0 0 460 156" fill="none" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:8px;" role="img" aria-label="New Highmark Stadium architectural open-air blueprint">
-          <rect x="34" y="14" width="392" height="128" rx="64" stroke="#00338D" stroke-width="1.6" stroke-dasharray="5 4"/>
-          <rect x="62" y="28" width="336" height="100" rx="48" fill="#EEF3FB" stroke="#0A0F1E" stroke-width="1.2"/>
-          <rect x="116" y="46" width="228" height="64" rx="5" fill="rgba(15,123,77,0.12)" stroke="#0F7B4D" stroke-width="1.2"/>
-          <line x1="154" y1="46" x2="154" y2="110" stroke="rgba(10,15,30,0.2)"/>
-          <line x1="230" y1="46" x2="230" y2="110" stroke="#C60C30" stroke-width="1.5"/>
-          <line x1="306" y1="46" x2="306" y2="110" stroke="rgba(10,15,30,0.2)"/>
-          <circle cx="230" cy="78" r="12" fill="#00338D"/>
-          <text x="230" y="81" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle">BUF</text>
-          <text x="230" y="151" fill="#5A6B88" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">64% WIND CANOPY · HEATED KENTUCKY BLUEGRASS · WORLD'S LARGEST SNOW-MELT ROOF</text>
-        </svg>
+        <div class="hm-section-box">
+          <div class="hm-sec-head tabular">
+            <span>SECTION A–A · <strong>WEST (LAKE ERIE) → EAST CUTAWAY</strong></span>
+            <div class="hm-sec-pills">
+              <span class="hm-sec-pill is-active" id="hm-sec-pill-wind">${wMph === 0 ? 'FIELD WIND: CALM' : `FIELD WIND: ${fieldW} MPH (-60%)`}</span>
+              <span class="hm-sec-pill is-warm">TURF: 62°F</span>
+              <span class="hm-sec-pill ${STATE.sectionSnow ? 'is-warm' : ''}" id="hm-sec-pill-melt">ROOF MELT: ${STATE.sectionSnow ? 'ACTIVE' : 'STANDBY'}</span>
+            </div>
+          </div>
+
+          <div class="hm-sec-canvas-wrap">
+            <canvas id="highmark-section-canvas" aria-label="Interactive West to East architectural wind-tunnel and snow-melt cross-section of New Highmark Stadium"></canvas>
+          </div>
+
+          <div class="hm-section-controls">
+            <div class="hm-sec-row">
+              <label class="hm-sec-slider-grp tabular" for="hm-sec-wind">
+                <span>Lake Erie Wind</span>
+                <input type="range" id="hm-sec-wind" min="0" max="45" step="1" value="${wMph}">
+                <strong id="hm-sec-wind-val">${wMph} MPH WSW</strong>
+              </label>
+              <button type="button" class="hm-sec-snow-btn" id="hm-sec-snow" aria-pressed="${STATE.sectionSnow}">Lake-Effect Snow: ${STATE.sectionSnow ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="hm-sec-row">
+              <span class="mono" style="font-size:0.59rem;color:var(--ink-3);text-transform:uppercase;">POPULOUS WIND-MITIGATION &amp; HYDRONIC SNOW-MELT STUDY</span>
+              <div class="hm-sec-jumps">
+                <button type="button" class="cvb-jump" data-jump-stadium="aero">Inspect in 3D Aero ↑</button>
+                <button type="button" class="cvb-jump" data-jump-stadium="xray">X-Ray Bowl ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="spec-grid tabular">
           <div class="spec-cell"><div class="spec-k">Capacity</div><div class="spec-v">${st.capacitySeated.toLocaleString()} (${st.capacityWithStandingRoom.toLocaleString()} SRO)</div></div>
           <div class="spec-cell"><div class="spec-k">Cost &amp; Architect</div><div class="spec-v">$2.1B · ${st.architect}</div></div>
@@ -5598,6 +7794,7 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         <ul class="bullet-ledger">
           ${st.designHighlights.slice(0, 4).map((h) => `<li>${h}</li>`).join('')}
         </ul>`;
+      HighmarkSection.mount();
     } else {
       const sb = DATA.superBowlLXI;
       host.innerHTML = `
@@ -6444,13 +8641,22 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       document.getElementById('wind-label').textContent = `WIND: ${STATE.windMode.toUpperCase()}`;
       document.getElementById('wind-toggle').classList.toggle('is-active', STATE.windMode !== 'still');
       SoundEngine.switchClick();
+      Highmark3D.updateTelemetry();
+      if (REDUCED_MOTION) Highmark3D.draw(0);
+      if (STATE.ledgerTab === 'stadium') HighmarkSection.syncWindFromRail();
       if (STATE.windMode === 'gust') PhysicsSandbox.triggerGust();
       showToast(`Orchard Park airflow set to ${STATE.windMode.toUpperCase()}`);
     });
     document.getElementById('audio-toggle')?.addEventListener('click', () => SoundEngine.toggle());
 
-    // Global Game Override Delegation (Hero Leverage Bar + Chronograph + Odds Lab!)
+    // Global Game Override & Cross-Chapter Stadium Navigation Delegation
     document.body.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-stadium]');
+      if (jumpBtn) {
+        jumpToHeroStadium(jumpBtn.dataset.jumpStadium || 'arch');
+        return;
+      }
+
       const ovBtn = e.target.closest('[data-game-ov]');
       if (ovBtn) {
         const gid = ovBtn.dataset.gameOv;
@@ -6687,7 +8893,7 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
   }
 
   function boot() {
-    TopoSculpture.init();
+    Highmark3D.init();
     initChronograph();
     PhysicsSandbox.init();
     wireEvents();
