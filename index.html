@@ -669,27 +669,23 @@ main {
   opacity: 1;
 }
 
-/* Floating Architectural Pin Callout Micro-Card */
+/* Docked Architectural Pin Callout Card (Zero occlusion of 3D stadium or pins) */
 .hm-pin-card {
-  position: absolute;
-  left: 4px;
-  bottom: 34px;
-  z-index: 12;
-  width: min(296px, calc(100% - 12px));
-  background: rgba(255, 255, 255, 0.97);
+  position: static;
+  width: 100%;
+  margin: 4px 0 9px;
+  background: var(--sheet);
   border: 1px solid var(--rule-strong);
   border-left: 3px solid var(--royal);
   border-radius: 5px;
-  padding: 11px 13px;
-  box-shadow: 0 12px 28px rgba(10, 15, 30, 0.10);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(10, 15, 30, 0.05);
   display: none;
 }
 
 .hm-pin-card.visible {
   display: block;
-  animation: heroClipIn 200ms var(--ease-expo) both;
+  animation: heroClipIn 180ms var(--ease-expo) both;
 }
 
 .hm-pc-head {
@@ -5372,15 +5368,22 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       if (REDUCED_MOTION && this.ctx) this.draw(0);
     },
 
+    getAeroMetrics() {
+      const windMph = STATE.windMode === 'gust' ? 40 : STATE.windMode === 'still' ? 0 : 26;
+      const fieldMph = (windMph * 0.40).toFixed(1);
+      return { windMph, fieldMph, pct: 60 };
+    },
+
     updateTelemetry() {
       if (!this.telemetryEl) return;
       const lens = STATE.stadiumLens;
       const b = STATE.simResult.bills;
       this.telemetryEl.classList.toggle('is-aero', lens === 'aero');
       if (lens === 'aero') {
-        const windMph = STATE.windMode === 'gust' ? 38 : STATE.windMode === 'still' ? 0 : 26;
-        const fieldMph = Math.round(windMph * 0.41);
-        this.telemetryEl.innerHTML = `<strong>WSW ${windMph} MPH</strong> · FIELD ${fieldMph} MPH (-59%) · 62°F TURF`;
+        const m = this.getAeroMetrics();
+        this.telemetryEl.innerHTML = m.windMph === 0
+          ? `<strong>CALM AIR</strong> · 0 MPH WSW · 62°F TURF`
+          : `<strong>WSW ${m.windMph} MPH</strong> · FIELD ${m.fieldMph} MPH (-${m.pct}%) · 62°F TURF`;
         return;
       }
       if (lens === 'xray') {
@@ -5599,12 +5602,14 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       ctx.fillStyle = 'rgba(10, 15, 30, 0.34)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const cN = this.project(1.48, 0, 0), cS = this.project(-1.43, 0, 0);
-      const cW = this.project(0, 0, -1.11), cE = this.project(0, 0, 1.09);
-      ctx.fillText('N', cN.x, cN.y);
-      ctx.fillText('S', cS.x, cS.y);
-      ctx.fillText('W', cW.x, cW.y);
-      ctx.fillText('E', cE.x, cE.y);
+      const clampX = (v, pad = 14) => Math.max(pad, Math.min(this.w - pad, v));
+      const clampY = (v, pad = 14) => Math.max(pad, Math.min(this.h - pad, v));
+      const cN = this.project(1.42, 0, 0), cS = this.project(-1.38, 0, 0);
+      const cW = this.project(0, 0, -1.08), cE = this.project(0, 0, 1.06);
+      ctx.fillText('N', clampX(cN.x), clampY(cN.y));
+      ctx.fillText('S', clampX(cS.x), clampY(cS.y));
+      ctx.fillText('W', clampX(cW.x), clampY(cW.y));
+      ctx.fillText('E', clampX(cE.x), clampY(cE.y));
 
       // Prevailing Lake Erie WSW arrow on ground plane
       const wA = this.project(-0.34, 0.01, -1.04), wB = this.project(-0.14, 0.01, -0.88);
@@ -5902,10 +5907,10 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       // --- D. TWIN ENDZONE HD VIDEO BOARDS ---
       [-0.86, 0.86].forEach((bx) => {
         const sgn = Math.sign(bx);
-        const p0 = [bx, 0.245, -0.175];
-        const p1 = [bx, 0.245, 0.175];
-        const p2 = [bx, 0.335, 0.175];
-        const p3 = [bx, 0.335, -0.175];
+        const p0 = [bx, 0.226, -0.178];
+        const p1 = [bx, 0.226, 0.178];
+        const p2 = [bx, 0.308, 0.178];
+        const p3 = [bx, 0.308, -0.178];
         pushQuad(p0, p1, p2, p3, '#0A0F1E', '#00338D', 1.1, 0, { type: 'board', sgn, bx });
       });
 
@@ -5958,21 +5963,38 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           ctx.fillRect(cx + 1.2, cy - 0.5, 1.3, 1.3);
           ctx.fillRect(cx - 1.5, cy + 2.5, 1.3, 1.3);
         } else if (pr.extra && pr.extra.type === 'board') {
-          // Inner glowing Bills Royal screen inside video board bezel
+          // Inner glowing Bills Royal screen inside video board bezel (upright & clipped!)
           const cx = (pr.pts[0].x + pr.pts[1].x + pr.pts[2].x + pr.pts[3].x) * 0.25;
           const cy = (pr.pts[0].y + pr.pts[1].y + pr.pts[2].y + pr.pts[3].y) * 0.25;
-          const bw = Math.hypot(pr.pts[1].x - pr.pts[0].x, pr.pts[1].y - pr.pts[0].y);
-          if (bw > 18) {
-            const inner = pr.pts.map((p) => ({ x: cx + (p.x - cx) * 0.84, y: cy + (p.y - cy) * 0.74 }));
-            this.drawPoly(ctx, inner, this.tdPulse > 0.15 ? '#C60C30' : '#00338D');
-            if (bw > 34) {
-              ctx.fillStyle = '#FFFFFF';
-              ctx.font = '700 7px ui-monospace, SFMono-Regular, Menlo, monospace';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(this.tdPulse > 0.15 ? 'TOUCHDOWN!' : `BUF ${getLiveBillsRecord().str}`, cx, cy);
+          const dx = pr.pts[1].x - pr.pts[0].x;
+          const dy = pr.pts[1].y - pr.pts[0].y;
+          const bw = Math.hypot(dx, dy);
+          const bh = Math.hypot(pr.pts[3].x - pr.pts[0].x, pr.pts[3].y - pr.pts[0].y);
+            if (bw > 18 && bh > 6) {
+              const inner = pr.pts.map((p) => ({ x: cx + (p.x - cx) * 0.86, y: cy + (p.y - cy) * 0.76 }));
+              this.drawPoly(ctx, inner, this.tdPulse > 0.15 ? '#C60C30' : '#00338D');
+              let ang = Math.atan2(dy, dx);
+              if (ang > Math.PI * 0.5) ang -= Math.PI;
+              else if (ang < -Math.PI * 0.5) ang += Math.PI;
+              if (bw > 48 && bh > 11 && Math.abs(ang) < 0.52) {
+                const txt = this.tdPulse > 0.15 ? 'TD BILLS!' : `BUF ${getLiveBillsRecord().str}`;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(inner[0].x, inner[0].y);
+                for (let j = 1; j < inner.length; j++) ctx.lineTo(inner[j].x, inner[j].y);
+                ctx.closePath();
+                ctx.clip();
+                ctx.translate(cx, cy);
+                ctx.rotate(ang);
+                const fSize = Math.max(5.5, Math.min(7.4, bw * 0.115, bh * 0.44));
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(txt, 0, 0.2, bw * 0.64);
+                ctx.restore();
+              }
             }
-          }
         } else if (pr.extra && pr.extra.type === 'bison') {
           ctx.beginPath();
           ctx.moveTo(pr.extra.swA.x, pr.extra.swA.y);
@@ -6029,13 +6051,29 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           ctx.setLineDash([]);
           if (arc.isLombardi && peakPt && xm > 0.45) {
             ctx.beginPath();
-            ctx.arc(peakPt.x, peakPt.y, 3.8, 0, Math.PI * 2);
+            ctx.arc(peakPt.x, peakPt.y, 4.0, 0, Math.PI * 2);
             ctx.fillStyle = '#D4AF37';
             ctx.fill();
-            ctx.fillStyle = '#9A7014';
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // High-contrast frosted snow-paper pill behind Lombardi LXI label
             ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const tw = ctx.measureText(arc.label).width + 12;
+            const lx = Math.max(tw * 0.5 + 8, Math.min(this.w - tw * 0.5 - 8, peakPt.x));
+            const ly = Math.max(14, peakPt.y - 14);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.strokeStyle = 'rgba(154, 112, 20, 0.52)';
+            ctx.lineWidth = 1.0;
+            ctx.beginPath();
+            ctx.roundRect(lx - tw * 0.5, ly - 8.5, tw, 17, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#855E0B';
             ctx.textAlign = 'center';
-            ctx.fillText(arc.label, peakPt.x, peakPt.y - 10);
+            ctx.textBaseline = 'middle';
+            ctx.fillText(arc.label, lx, ly + 0.2);
           }
           ctx.restore();
         });
@@ -6264,48 +6302,80 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           ctx.lineCap = 'round';
           ctx.stroke();
         }
-
-        // Crisp architectural flow annotations in Aerodynamics Lens
-        if (this.aeroMix > 0.45) {
-          const tagAlpha = ((this.aeroMix - 0.45) / 0.55).toFixed(2);
-          const drawTag = (wx, wy, wz, text, color) => {
-            const p = this.project(wx, wy, wz);
-            ctx.save();
-            ctx.globalAlpha = Number(tagAlpha);
-            ctx.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-            const tw = ctx.measureText(text).width + 10;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-            ctx.strokeStyle = 'rgba(0, 51, 141, 0.28)';
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.roundRect(p.x - tw * 0.5, p.y - 9, tw, 17, 3);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = color;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(text, p.x, p.y - 0.5);
-            ctx.restore();
-          };
-          drawTag(-0.35, 0.56, -0.92, 'WSW GUST 28 MPH →', '#0046C7');
-          drawTag(0.10, 0.72, -0.22, 'DEFLECTED OVER 64% CANOPY', '#00338D');
-          drawTag(0.0, 0.12, 0.04, 'CALM BOWL -58% WIND · 62°F TURF', '#B45309');
-        }
       }
 
       /* ================================================================
          PASS 4: PROJECT 5 CLICKABLE HTML ARCHITECTURAL PINS
          ================================================================ */
+      const pinCoords = [];
       STADIUM_PINS.forEach((pin, idx) => {
         const el = this.pinEls[idx];
-        if (!el) return;
         const yOff = (pin.id === 1 || pin.id === 3) ? yLift : 0;
         const pt = this.project(pin.pos[0], pin.pos[1] + yOff, pin.pos[2]);
         const cx = Math.max(18, Math.min(this.w - 18, pt.x));
         const cy = Math.max(18, Math.min(this.h - 18, pt.y));
-        el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-        el.classList.toggle('is-far', pt.z > 0.42);
+        pinCoords.push({ id: pin.id, x: cx, y: cy });
+        if (el) {
+          el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+          el.classList.toggle('is-far', pt.z > 0.42);
+        }
       });
+
+      // Crisp architectural flow annotations in Aerodynamics Lens (synced to live metrics, clamped & pin-safe!)
+      if (showWind && this.aeroMix > 0.45) {
+        const tagAlpha = ((this.aeroMix - 0.45) / 0.55).toFixed(2);
+        const aeroM = this.getAeroMetrics();
+        const isNarrow = this.w < 460;
+        const placedRects = [];
+
+        const drawTag = (wx, wy, wz, text, color, prefDir = -1) => {
+          const p = this.project(wx, wy, wz);
+          ctx.save();
+          ctx.globalAlpha = Number(tagAlpha);
+          ctx.font = `700 ${isNarrow ? '7.5px' : '8.5px'} ui-monospace, SFMono-Regular, Menlo, monospace`;
+          const tw = ctx.measureText(text).width + 10;
+          const th = 16;
+          let tx = Math.max(tw * 0.5 + 8, Math.min(this.w - tw * 0.5 - 8, p.x));
+          let ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, p.y));
+
+          // Avoid colliding with any of the 5 projected pins or earlier Aero pills
+          for (let attempt = 0; attempt < 6; attempt++) {
+            const hitsPin = pinCoords.some((pc) => (
+              pc.x > tx - tw * 0.5 - 15 && pc.x < tx + tw * 0.5 + 15 &&
+              pc.y > ty - th * 0.5 - 15 && pc.y < ty + th * 0.5 + 15
+            ));
+            const hitsPill = placedRects.some((rc) => (
+              Math.abs(rc.x - tx) < (rc.w + tw) * 0.5 + 4 &&
+              Math.abs(rc.y - ty) < (rc.h + th) * 0.5 + 4
+            ));
+            if (!hitsPin && !hitsPill) break;
+            ty += prefDir * 22;
+            ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, ty));
+          }
+          placedRects.push({ x: tx, y: ty, w: tw, h: th });
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+          ctx.strokeStyle = 'rgba(0, 51, 141, 0.30)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.roundRect(tx - tw * 0.5, ty - th * 0.5, tw, th, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, tx, ty + 0.2);
+          ctx.restore();
+        };
+
+        const gustTxt = aeroM.windMph === 0 ? 'CALM AIR · 0 MPH' : `WSW ${aeroM.windMph} MPH →`;
+        const bowlTxt = aeroM.windMph === 0
+          ? 'CALM BOWL · 62°F TURF'
+          : (isNarrow ? `CALM -${aeroM.pct}% · 62°F TURF` : `CALM BOWL -${aeroM.pct}% WIND · 62°F TURF`);
+        drawTag(isNarrow ? -0.18 : -0.35, isNarrow ? 0.70 : 0.58, -0.88, gustTxt, '#0046C7', -1);
+        drawTag(0.14, 0.78, -0.18, isNarrow ? '64% CANOPY DEFLECT' : 'DEFLECTED OVER 64% CANOPY', '#00338D', -1);
+        drawTag(isNarrow ? 0.14 : 0.04, 0.14, isNarrow ? 0.18 : 0.08, bowlTxt, '#B45309', 1);
+      }
     }
   };
 
@@ -7385,17 +7455,18 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       const snowOn = STATE.sectionSnow;
 
       // Key architectural section coordinates (West = Left, East = Right)
-      const turfY = H * 0.785;
-      const subBot = H * 0.94;
-      const westWallX = W * 0.145;
-      const eastWallX = W * 0.855;
-      const fieldL = W * 0.34;
-      const fieldR = W * 0.68;
-      // Populous Asymmetrical Canopy: West overhangs deeper (to 0.395), East stops at 0.665!
-      const westRoofOutX = W * 0.105, westRoofOutY = H * 0.255;
-      const westRoofInX = W * 0.395, westRoofInY = H * 0.335;
-      const eastRoofOutX = W * 0.895, eastRoofOutY = H * 0.280;
-      const eastRoofInX = W * 0.665, eastRoofInY = H * 0.350;
+      const isNarrow = W < 440;
+      const turfY = H * 0.745;
+      const subBot = H * 0.875;
+      const westWallX = isNarrow ? W * 0.19 : W * 0.155;
+      const eastWallX = isNarrow ? W * 0.84 : W * 0.855;
+      const fieldL = isNarrow ? W * 0.36 : W * 0.34;
+      const fieldR = isNarrow ? W * 0.67 : W * 0.68;
+      // Populous Asymmetrical Canopy: West overhangs deeper (to 0.40), East stops at 0.665!
+      const westRoofOutX = westWallX - W * 0.04, westRoofOutY = H * 0.245;
+      const westRoofInX = W * 0.405, westRoofInY = H * 0.325;
+      const eastRoofOutX = eastWallX + W * 0.04, eastRoofOutY = H * 0.270;
+      const eastRoofInX = W * 0.665, eastRoofInY = H * 0.340;
 
       ctx.clearRect(0, 0, W, H);
 
@@ -7695,28 +7766,32 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
         }
       }
 
-      // 10. Crisp Architectural Callout Annotations
-      ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
+      // 10. Crisp Architectural Callout Annotations (Collision-free across Desktop & 390px Mobile)
+      ctx.font = `700 ${isNarrow ? '7.2px' : '8px'} ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#00338D';
       ctx.textAlign = 'left';
-      ctx.fillText('WEST · LAKE ERIE →', 8, 14);
+      ctx.fillText('WEST · LAKE ERIE →', 8, 13);
       ctx.fillStyle = '#5A6B88';
       ctx.textAlign = 'right';
-      ctx.fillText('EAST · CLUBS & SUN', W - 8, 14);
+      ctx.fillText('EAST · CLUBS & SUN', W - 8, 13);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#00338D';
-      ctx.fillText('64% ASYMMETRICAL CANOPY', W * 0.25, westRoofOutY - 12);
+      ctx.fillText('64% ASYMMETRICAL CANOPY', Math.max(82, (westRoofOutX + westRoofInX) * 0.5), westRoofOutY - 12);
       ctx.fillStyle = '#9A7014';
-      ctx.fillText('WINTER SUN → GRASS', (westRoofInX + eastRoofInX) * 0.51, eastRoofInY + 14);
-      ctx.fillStyle = '#0F7B4D';
-      ctx.fillText('62°F HEATED BLUEGRASS + SUBAIR', (fieldL + fieldR) * 0.5, turfY + (subBot - turfY) * 0.52);
+      ctx.fillText('WINTER SUN → GRASS', (westRoofInX + eastRoofInX) * 0.50, eastRoofInY + 13);
 
+      // Emerald turf + SubAir label cleanly BELOW the sub-grade box (never overlapping orange coils!)
+      ctx.fillStyle = '#0F7B4D';
+      ctx.fillText('62°F HEATED BLUEGRASS + SUBAIR', W * 0.5, subBot + (H - subBot) * 0.52);
+
+      // Left-margin structural labels right-aligned to stop strictly clear of the West colonnade fin!
+      const leftStopX = westWallX - 13;
       ctx.fillStyle = '#5A6B88';
-      ctx.textAlign = 'left';
-      ctx.fillText('4,400 PERF.', 8, H * 0.55);
-      ctx.fillText('BRICK BASE', 8, turfY - 10);
+      ctx.textAlign = 'right';
+      ctx.fillText(isNarrow ? '4.4K PERF' : '4,400 PERF.', leftStopX, H * 0.52);
+      ctx.fillText(isNarrow ? 'BRICK' : 'BRICK BASE', leftStopX, turfY - 11);
     }
   };
 
