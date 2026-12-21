@@ -1,23 +1,21 @@
-# Buffalo Bills — Road to Super Bowl LXI Tracker & Playoff Bracket
+# Buffalo Bills — Road to Super Bowl LXI (Interactive Monograph)
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/anoojanv/bills-road-to-superbowl)
 
-An interactive, broadcast-grade, 100% self-contained single-file web application tracking the **2026 Buffalo Bills** through the inaugural season of New Highmark Stadium on the road to **Super Bowl LXI** (February 2027).
+A gallery-grade, **light-mode**, 100% self-contained single-file interactive monograph tracking the **2026 Buffalo Bills** (12–2, AFC East Champions) through the inaugural season of New Highmark Stadium on the road to **Super Bowl LXI** (SoFi Stadium, February 14, 2027).
 
-Built with zero external dependencies—pure semantic HTML, Vanilla CSS, custom inline vector SVGs, Canvas 2D atmospheric rendering, Web Audio API synthesized stadium audio, and a custom spring/scroll motion engine—so it works seamlessly offline, locally, or deployed to any static host.
+Built with zero external dependencies—pure Vanilla HTML/CSS/JS, custom 3D Canvas 2D rendering, dynamic Sankey SVG probability ribbons, 2D rigid-body physics, synthesized Web Audio micro-sounds, and a real in-browser Monte Carlo NFL simulation engine (`2,500` full 32-team seasons + re-seeded playoffs in `~12 ms`).
 
-## Feature Highlights
+## Signature Interactive Centerpieces
 
-- **Cinematic Broadcast Hero ("THE CHARGE TO LXI")**: Real-time Canvas 2D Orchard Park floodlight and Lake-Effect Snow atmosphere (toggleable between *Clear Night* and *Lake-Effect Blizzard*), inline SVG Charging Buffalo telemetry crest, animated Road-to-LXI progress arc, live Super Bowl LXI countdown timer, and instant clinch/seed HUD.
-- **Drillable 21-Week Field Highway & Film Room Drawer**: Interactive yard-line timeline spanning Weeks 1–18 plus Wild Card, Divisional, AFC Championship, and Super Bowl LXI. Click any week to open the slide-over **Film Room Game Drawer** with quarter-by-quarter splits, animated SVG win-probability curve, key leaders/notes, weather badge, and live **Simulate W/L** toggles for upcoming games that recalculate record, AFC East standings, and playoff seed in real time.
-- **Interactive 14-Team NFL Playoff Bracket (Authentic Re-Seeding)**: Complete AFC & NFC bracket to Super Bowl LXI with glowing animated SVG route paths and true NFL re-seeding rules (lowest remaining seed visits the #1 seed in the Divisional Round). Click teams to advance winners, inspect any matchup in the **Matchup Intelligence Drawer**, use the *Fast-Forward Bills Championship Run* preset, and unlock the **Lombardi Trophy & Bills Mafia Folding Table Celebration** when Buffalo wins Super Bowl LXI.
-- **AFC Playoff & #1 Seed Scenario Lab**: Flip remaining Buffalo and AFC rival outcomes to watch Buffalo's playoff seed, division clinch meter, and home-field advantage probability animate live.
-- **Bills Command Roster & Franchise Redemption Archive**: Filterable Offense / Defense / Special Teams tactical deck with drillable player dossiers, alongside an interactive franchise timeline from Super Bowls XXV–XXVIII and the Josh Allen era to New Highmark Stadium (2026) and Super Bowl LXI.
-- **Audio & Accessibility Controls**: Optional Web Audio API synthesized stadium horn and crowd swell (off by default), live Weather Mode toggle, keyboard navigation, and full `prefers-reduced-motion` support.
+1. **Interactive 3D Highmark Field Topography & Lake-Effect Wind Sculpture**: Pure Canvas 2D 3D perspective sculpture plotting Weeks 1–18 cumulative margin ridges + Brushed Gold `LXI` monument on bright architectural paper. Drag to orbit with inertia, deflect live Lake-Effect airflow streamlines with your pointer, scroll to elevate the camera, and click to launch a parabolic 3D spiral pass arc. Paired with a live **Next-Game Christmas Day Leverage Strip** (`@ DEN · ±53.7% #1 Seed swing`).
+2. **The Tactile Yard-Line Chronograph**: Precision linear vernier timeline across all 22 season & postseason milestones with cumulative margin sparkline, pointer-capture dragging, mechanical Web Audio detents, inline upcoming-game simulation switches, and a whisper-clean slide-over **Game Film Sheet**.
+3. **Live Monte Carlo Odds Lab & Dynamic Sankey Probability-Ribbon Playoff Bracket**: Hydrated from a verified **20,000-trial** baseline (Bills `#1 Seed 74.2%`, `Super Bowl LXI Win 23.1%`, Leave-One-Game-Out Brier `0.1752`) and wired to a live in-browser simulation engine. Flip remaining high-leverage games, tune Offense/Defense/Home-Field micro-faders, or toggle rival `COLD/BASE/HOT` pills to watch cubic-Bezier SVG ribbon widths resize live alongside authentic **FLIP-animated NFL Divisional re-seeding**, Matchup Scout sheets, and a collapsible Model Calibration & Methodology audit.
+4. **Orchard Park Archive & 2D Rigid-Body Bills Mafia Physics Sandbox**: A 3-tab editorial ledger (`2026 Roster`, `New Highmark Stadium`, `SoFi LXI & Legacy`) paired with a drafting-paper 2D rigid-body folding-table smash & blizzard wind-tunnel sandbox with slingshot parabola drag-to-launch, center-hinge fracture, bouncing legs, and flutter confetti.
 
 ## Local Preview
 
-Because `index.html` is 100% self-contained with zero build steps or external CDNs, you can preview it immediately:
+Because `index.html` is 100% self-contained with zero build steps or external CDNs, open or serve it directly:
 
 ```bash
 # Option 1: Open directly in your browser
@@ -43,4 +41,4 @@ netlify login
 netlify deploy --prod --dir=.
 ```
 
-`netlify.toml` is pre-configured with `publish = "."`, strict CSP/security headers tailored for the self-contained bundle, and instant revalidation caching for `index.html`.
+`netlify.toml` is pre-configured with `publish = "."`, strict zero-external-origin CSP & security headers, and instant revalidation caching for `index.html`.
