@@ -1997,6 +1997,8 @@ main {
   background: var(--paper);
   color: var(--royal);
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sandbox-canvas-wrap {
@@ -2383,8 +2385,11 @@ main {
   .mono-rail { padding: 0 12px; gap: 8px; }
   .rail-rec { display: none; }
   .rail-chip { height: 30px; padding: 0 8px; font-size: 0.62rem; }
-  .chrono-instrument { padding: 14px 12px; }
-  .tick-lbl { font-size: 0.48rem; }
+  .chrono-instrument { padding: 14px 10px; }
+  .chrono-ruler { gap: 1px; }
+  .tick-lbl { font-size: 0.42rem; letter-spacing: -0.04em; }
+  .sandbox-head { padding: 10px 12px; font-size: 0.61rem; gap: 6px; }
+  .sandbox-counter { padding: 3px 6px; font-size: 0.6rem; }
   .bracket-grid { grid-template-columns: 1fr; }
   .t-slot { min-height: 44px; }
   .seg-btn { min-height: 36px; padding: 0 9px; }
@@ -4303,6 +4308,9 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     renderChronograph(false);
     renderBracket(false);
     TopoSculpture.updateFromState();
+    if (STATE.sheet.open && STATE.sheet.type === 'week') {
+      openWeekSheet(STATE.sheet.key);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -4338,9 +4346,9 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     init() {
       if (!this.canvas || !this.wrap) return;
       this.ctx = this.canvas.getContext('2d');
-      this.resize();
       this.updateFromState();
       this.seedStreams();
+      this.resize();
 
       window.addEventListener('resize', () => this.resize(), { passive: true });
       window.addEventListener('scroll', () => {
@@ -4675,9 +4683,9 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       ctx.fillText(`LXI ${sbPct.toFixed(1)}%`, lxiLbl.x, lxiLbl.y);
 
       // 4. Live Lake-Effect Airflow Streamlines with Pointer Aerodynamic Vortex Deflection
-      if (STATE.windMode !== 'still') {
+      if (STATE.windMode !== 'still' && this.streams.length > 0) {
         const windMult = STATE.windMode === 'gust' ? 2.15 : 0.85;
-        const streamCount = STATE.windMode === 'gust' ? this.streams.length : 34;
+        const streamCount = Math.min(STATE.windMode === 'gust' ? this.streams.length : 34, this.streams.length);
         for (let i = 0; i < streamCount; i++) {
           const s = this.streams[i];
           if (dt > 0) {
@@ -6123,6 +6131,52 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           <p class="serif" style="font-style:italic;font-size:1.02rem;margin-top:8px;color:var(--ink);">${m.headline}</p>
           <p style="font-size:0.86rem;color:var(--ink-2);margin-top:6px;">${m.summary}</p>
         </div>`;
+
+      if (m.status === 'upcoming' && m.simId) {
+        const curOv = STATE.simOpts.overrides[m.simId] || 'auto';
+        const winVal = m.location === 'home' ? 'home' : 'away';
+        const lossVal = m.location === 'home' ? 'away' : 'home';
+        const mp = ENGINE.getMatchupWinProb('BUF', m.opponentAbbr, m.location === 'home' ? 'home' : 'away', {
+          offensePct: STATE.simOpts.offensePct,
+          defensePct: STATE.simOpts.defensePct,
+          hfaPts: STATE.simOpts.hfaPts,
+          rivalModes: STATE.simOpts.rivalModes
+        });
+        const lev = LEV_BY_ID[m.simId];
+        const winIf = lev ? (m.location === 'home' ? lev.ifHomeWins : lev.ifAwayWins) : null;
+        const lossIf = lev ? (m.location === 'home' ? lev.ifAwayWins : lev.ifHomeWins) : null;
+
+        body += `
+          <div class="sheet-sec">
+            <div class="sheet-sec-hd"><span>Live Model Win Probability</span><span>Spread: ${mp.spreadA > 0 ? `BUF -${mp.spreadA.toFixed(1)}` : `${m.opponentAbbr} -${Math.abs(mp.spreadA).toFixed(1)}`}</span></div>
+            <div class="bar-lbls tabular" style="margin-bottom:6px;">
+              <strong>BUF ${mp.winProbA.toFixed(1)}%</strong>
+              <strong>${mp.winProbB.toFixed(1)}% ${m.opponentAbbr}</strong>
+            </div>
+            <div style="display:flex;height:9px;gap:3px;border-radius:3px;overflow:hidden;">
+              <div style="width:${mp.winProbA}%;background:var(--royal-electric);"></div>
+              <div style="width:${mp.winProbB}%;background:${teamColor(m.opponentAbbr)};"></div>
+            </div>
+          </div>
+
+          ${lev ? `
+          <div class="sheet-sec">
+            <div class="sheet-sec-hd"><span>Verified CRN Season Leverage</span><span style="color:var(--red);">±${lev.swing.seed1DeltaPct.toFixed(1)}% #1 Seed</span></div>
+            <div class="calib-metrics tabular" style="margin-bottom:0;">
+              <div class="cm-box"><div class="cm-k">If Bills Win</div><div class="cm-v" style="color:var(--win);">${winIf.billsSeed1Pct.toFixed(1)}% #1</div><div class="mono" style="font-size:0.64rem;color:var(--ink-3);">${winIf.billsSbWinPct.toFixed(1)}% Win SB LXI</div></div>
+              <div class="cm-box"><div class="cm-k">If Bills Lose</div><div class="cm-v" style="color:var(--red);">${lossIf.billsSeed1Pct.toFixed(1)}% #1</div><div class="mono" style="font-size:0.64rem;color:var(--ink-3);">${lossIf.billsSbWinPct.toFixed(1)}% Win SB LXI</div></div>
+            </div>
+          </div>` : ''}
+
+          <div class="sheet-sec">
+            <div class="sheet-sec-hd"><span>Simulate Outcome Live</span><span>Syncs Entire Monograph</span></div>
+            <div class="seg-switch" style="width:100%;display:flex;">
+              <button type="button" class="seg-btn ${curOv === 'auto' ? 'active' : ''}" style="flex:1;" data-game-ov="${m.simId}" data-ov-val="auto">Auto</button>
+              <button type="button" class="seg-btn ${curOv === winVal ? 'active is-win' : ''}" style="flex:1;" data-game-ov="${m.simId}" data-ov-val="${winVal}">Bills Win</button>
+              <button type="button" class="seg-btn ${curOv === lossVal ? 'active is-loss' : ''}" style="flex:1;" data-game-ov="${m.simId}" data-ov-val="${lossVal}">Bills Loss</button>
+            </div>
+          </div>`;
+      }
 
       if (m.status === 'final') {
         const wp = buildWinProbSVG(m);
