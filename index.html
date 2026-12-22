@@ -10,45 +10,64 @@
   <title>Buffalo Bills — Road to Super Bowl LXI | Interactive Monograph</title>
   <style>
 /* ==========================================================================
-   BUFFALO BILLS — ROAD TO SUPER BOWL LXI (v2 LIGHT-MODE MONOGRAPH)
-   Gallery-Grade Alpine Snow-Paper · Swiss Editorial · Zero-CDN Precision UI
+   BUFFALO BILLS — ROAD TO SUPER BOWL LXI (v5 LIGHT-MODE MONOGRAPH)
+   Gallery-Grade Alpine Snow-Paper · Vivid Bills Semantic Color · Zero-CDN UI
    ========================================================================== */
 
 :root {
   /* Architectural Light Surfaces (Cool-Tinted toward Bills Royal) */
   --paper:          #F7F8FC;
   --sheet:          #FFFFFF;
-  --frost:          #EEF3FB;
-  --frost-deep:     #E2EBF8;
+  --frost:          #EDF3FC;
+  --frost-deep:     #DCE7F9;
 
   /* Obsidian Ink Hierarchy (WCAG AA/AAA on #F7F8FC & #FFFFFF) */
   --ink:            #0A0F1E;
-  --ink-2:          #41506B;
-  --ink-3:          #5A6B88;
+  --ink-2:          #3B4A66;
+  --ink-3:          #556684;
   --ink-disabled:   #9AA7BE;
 
-  /* Architectural Hairlines (No heavy borders, no drop-shadow card stacks) */
+  /* Architectural Hairlines */
   --rule:           rgba(10, 15, 30, 0.09);
   --rule-strong:    rgba(10, 15, 30, 0.18);
-  --crosshair:      rgba(0, 51, 141, 0.32);
+  --crosshair:      rgba(0, 76, 232, 0.36);
 
-  /* Authentic Buffalo Bills Surgical Accents */
+  /* Authentic Buffalo Bills High-Contrast Brand Accents (Zero Purple) */
   --royal:          #00338D;
-  --royal-electric: #0046C7;
-  --royal-tint:     rgba(0, 51, 141, 0.075);
-  --red:            #C60C30;
-  --red-tint:       rgba(198, 12, 48, 0.08);
+  --royal-electric: #004CE8;
+  --royal-tint:     rgba(0, 76, 232, 0.10);
+  --royal-border:   rgba(0, 76, 232, 0.32);
+
+  --red:            #D90429;
+  --red-deep:       #B50322;
+  --red-tint:       rgba(217, 4, 41, 0.10);
+  --red-border:     rgba(217, 4, 41, 0.32);
 
   /* Semantic & Championship Tokens */
-  --win:            #0F7B4D;
-  --win-tint:       rgba(15, 123, 77, 0.09);
-  --gold:           #9A7014;
-  --gold-bright:    #D4AF37;
-  --gold-tint:      rgba(184, 138, 30, 0.12);
+  --win:            #059669;
+  --win-deep:       #047857;
+  --win-tint:       rgba(5, 150, 105, 0.11);
+  --win-border:     rgba(5, 150, 105, 0.34);
+
+  --gold:           #9A6604;
+  --gold-bright:    #D99B00;
+  --gold-tint:      rgba(217, 155, 0, 0.14);
+  --gold-border:    rgba(186, 127, 6, 0.38);
+
+  /* Aerodynamics & Weather Semantic Accents */
+  --cyan:           #0284C7;
+  --cyan-deep:      #0369A1;
+  --cyan-tint:      rgba(2, 132, 199, 0.11);
+  --cyan-border:    rgba(2, 132, 199, 0.34);
+
+  --amber:          #EA580C;
+  --amber-deep:     #C2410C;
+  --amber-tint:     rgba(234, 88, 12, 0.11);
+  --amber-border:   rgba(234, 88, 12, 0.36);
 
   /* Physical Micro-Elevation (ONLY for floating sheet & vernier puck) */
-  --shadow-sheet:   0 1px 2px rgba(10, 15, 30, 0.04), 0 18px 44px -12px rgba(10, 15, 30, 0.14);
-  --shadow-puck:    0 1px 2px rgba(10, 15, 30, 0.12), 0 4px 12px rgba(0, 51, 141, 0.16);
+  --shadow-sheet:   0 1px 2px rgba(10, 15, 30, 0.04), 0 18px 44px -12px rgba(10, 15, 30, 0.15);
+  --shadow-puck:    0 1px 3px rgba(10, 15, 30, 0.14), 0 4px 12px rgba(0, 76, 232, 0.24);
 
   /* Zero-CDN Editorial Typography */
   --font-display:   'Helvetica Neue', 'SF Pro Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -120,7 +139,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
   right: 0;
   height: 52px;
   z-index: var(--z-rail);
-  background: rgba(247, 248, 252, 0.90);
+  background: rgba(247, 248, 252, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
@@ -133,8 +152,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 
 .mono-rail.scrolled {
-  background: rgba(255, 255, 255, 0.95);
-  border-bottom-color: var(--rule-strong);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--royal-border);
 }
 
 .rail-left {
@@ -156,7 +175,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .rail-brand {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -164,16 +183,18 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .rail-brand span { color: var(--gold); }
 
 .rail-rec {
-  padding-left: 10px;
-  border-left: 1px solid var(--rule-strong);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--royal-border);
+  background: var(--royal-tint);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
-  color: var(--ink-2);
+  color: var(--royal);
   white-space: nowrap;
 }
 
-.rail-rec strong { color: var(--royal); }
+.rail-rec strong { color: var(--royal-electric); font-weight: 800; }
 
 .rail-nav {
   display: flex;
@@ -183,26 +204,27 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 
 .rail-nav a {
   text-decoration: none;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 0.69rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 6px 10px;
-  border-radius: 4px;
+  border-radius: 5px;
   transition: color 160ms var(--ease-tactile), background 160ms var(--ease-tactile);
   white-space: nowrap;
 }
 
 .rail-nav a:hover {
-  color: var(--ink);
+  color: var(--royal);
   background: var(--frost);
 }
 
 .rail-nav a.active {
-  color: var(--royal);
-  background: var(--royal-tint);
-  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--royal);
+  font-weight: 700;
 }
 
 .rail-actions {
@@ -219,11 +241,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
   height: 30px;
   padding: 0 10px;
   border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--sheet);
   color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 0.67rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -231,17 +254,17 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 
 .rail-chip:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--royal-electric);
+  color: var(--royal);
 }
 
 .rail-chip:active { transform: scale(0.97); }
 
 .rail-chip[aria-pressed="true"], .rail-chip.is-active {
-  border-color: var(--royal-electric);
-  background: var(--royal-tint);
-  color: var(--royal);
-  font-weight: 600;
+  border-color: var(--cyan-border);
+  background: var(--cyan-tint);
+  color: var(--cyan-deep);
+  font-weight: 700;
 }
 
 .rail-chip svg {
@@ -257,13 +280,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
   left: clamp(14px, 3vw, 32px);
   z-index: var(--z-toast);
   background: var(--sheet);
-  border: 1px solid var(--rule-strong);
-  border-left: 3px solid var(--royal-electric);
+  border: 1px solid var(--royal-border);
+  border-left: 3.5px solid var(--royal-electric);
   box-shadow: var(--shadow-sheet);
   padding: 10px 15px;
-  border-radius: 4px;
+  border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 0.71rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ink);
   transform: translate3d(0, 140%, 0);
@@ -279,6 +303,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 
 .mono-toast.gold {
+  border-color: var(--gold-border);
   border-left-color: var(--gold-bright);
 }
 
@@ -299,11 +324,10 @@ main {
 
 .chapter-first {
   border-top: none;
-  padding-top: clamp(24px, 3vw, 40px);
+  padding-top: clamp(24px, 3vw, 38px);
   padding-bottom: clamp(32px, 4vw, 52px);
 }
 
-/* Tiny Swiss print registration crosshairs (+) */
 .reg-frame {
   position: relative;
 }
@@ -334,6 +358,7 @@ main {
   gap: 8px 16px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -341,8 +366,8 @@ main {
 }
 
 .chapter-eyebrow strong {
-  color: var(--royal);
-  font-weight: 700;
+  color: var(--royal-electric);
+  font-weight: 800;
 }
 
 .chapter-head {
@@ -364,7 +389,7 @@ main {
 }
 
 .chapter-title .accent-gold  { color: var(--gold); }
-.chapter-title .accent-royal { color: var(--royal); }
+.chapter-title .accent-royal { color: var(--royal-electric); }
 
 .chapter-desc {
   margin-top: 8px;
@@ -374,11 +399,11 @@ main {
 }
 
 /* ==========================================================================
-   CHAPTER 01: EDITORIAL HERO + 3D FIELD SCULPTURE + LEVERAGE STRIP
+   CHAPTER 01: EDITORIAL HERO + 3D NEW HIGHMARK STADIUM + LEVERAGE STRIP
    ========================================================================== */
 .hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.22fr);
   gap: clamp(20px, 3vw, 44px);
   align-items: center;
 }
@@ -387,17 +412,28 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 7px 10px;
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-bottom: 14px;
 }
 
 .hero-meta-row .dot-sep { color: var(--rule-strong); }
-.hero-meta-row .clinch-note { color: var(--win); font-weight: 700; }
+.hero-meta-row .clinch-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--win-tint);
+  border: 1px solid var(--win-border);
+  color: var(--win-deep);
+  font-weight: 800;
+}
 
 .hero-title {
   font-family: var(--font-display);
@@ -432,10 +468,10 @@ main {
 
 /* Two Monumental Live Quantitative Numerals */
 .hero-odds-pair {
-  margin-top: clamp(20px, 2.6vw, 30px);
-  padding: 18px 0;
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule);
+  margin-top: clamp(20px, 2.6vw, 28px);
+  padding: 16px 0;
+  border-top: 2px solid var(--royal);
+  border-bottom: 1px solid var(--rule-strong);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -449,15 +485,16 @@ main {
 
 .odds-col:first-child {
   padding-right: 16px;
-  border-right: 1px solid var(--rule);
+  border-right: 1px solid var(--rule-strong);
 }
 
 .odds-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .odds-num {
@@ -466,7 +503,7 @@ main {
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.96;
-  color: var(--royal);
+  color: var(--royal-electric);
 }
 
 .odds-num.gold { color: var(--gold); }
@@ -474,6 +511,7 @@ main {
 .odds-sub {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -502,14 +540,14 @@ main {
   gap: 8px;
   min-height: 42px;
   padding: 0 18px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: transform 100ms var(--ease-tactile), background 150ms, border-color 150ms, color 150ms;
+  transition: transform 100ms var(--ease-tactile), background 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
 }
 
 .btn-ink:active, .btn-outline:active, .btn-royal-solid:active {
@@ -520,22 +558,25 @@ main {
   background: var(--royal);
   border: 1px solid var(--royal);
   color: #FFFFFF;
+  box-shadow: 0 6px 18px -8px rgba(0, 51, 141, 0.55);
 }
 
 .btn-royal-solid:hover {
   background: var(--royal-electric);
   border-color: var(--royal-electric);
+  box-shadow: 0 8px 22px -6px rgba(0, 76, 232, 0.58);
 }
 
 .btn-outline {
   background: var(--sheet);
-  border: 1px solid var(--rule-strong);
-  color: var(--ink);
+  border: 1.5px solid var(--royal-border);
+  color: var(--royal);
 }
 
 .btn-outline:hover {
-  border-color: var(--ink);
-  background: var(--frost);
+  border-color: var(--royal-electric);
+  background: var(--royal-tint);
+  color: var(--royal-electric);
 }
 
 .btn-ink {
@@ -560,30 +601,227 @@ main {
 
 .hm-toolbar {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1.5px solid var(--rule);
+  transition: border-color 240ms ease;
+}
+
+.hm-toolbar[data-mode="arch"]     { border-bottom-color: var(--royal-border); }
+.hm-toolbar[data-mode="xray"]     { border-bottom-color: var(--gold-border); }
+.hm-toolbar[data-mode="aero"]     { border-bottom-color: var(--cyan-border); }
+.hm-toolbar[data-mode="gameday"]  { border-bottom-color: var(--red-border); }
+.hm-toolbar[data-mode="blizzard"] { border-bottom-color: var(--amber-border); }
+
+.hm-toolbar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.hm-lens-switch {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--frost);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.hm-lens-switch .seg-btn {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 31px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 90ms ease;
+}
+
+.hm-lens-switch .seg-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+}
+
+/* Distinct High-Contrast Mode Color Identity (Zero Purple!) */
+.hm-lens-switch .seg-btn.active[data-hm-lens="arch"] {
+  background: var(--royal);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(0, 51, 141, 0.45);
+}
+
+.hm-lens-switch .seg-btn.active[data-hm-lens="xray"] {
+  background: var(--gold);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(154, 102, 4, 0.42);
+}
+
+.hm-lens-switch .seg-btn.active[data-hm-lens="aero"] {
+  background: var(--cyan-deep);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(2, 132, 199, 0.45);
+}
+
+.hm-lens-switch .seg-btn.active[data-hm-lens="gameday"] {
+  background: var(--red);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(217, 4, 41, 0.48);
+}
+
+.hm-lens-switch .seg-btn.active[data-hm-lens="blizzard"] {
+  background: var(--amber-deep);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(194, 65, 12, 0.45);
+}
+
+/* Animated Bottom Progress Bar inside Active Lens Pill */
+.hm-lens-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.88);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.hm-lens-switch .seg-btn.active.is-cycling .hm-lens-progress {
+  opacity: 1;
+}
+
+/* Sleek AUTO / PAUSED Toggle Button in Lens Bar */
+.hm-auto-btn {
+  flex-shrink: 0;
+  min-height: 35px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 90ms ease;
+}
+
+.hm-auto-btn:hover {
+  border-color: var(--royal-electric);
+  color: var(--royal);
+}
+
+.hm-auto-btn:active { transform: scale(0.96); }
+
+.hm-auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-disabled);
+  flex-shrink: 0;
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.hm-auto-btn[aria-pressed="true"] {
+  border-color: var(--win-border);
+  background: var(--win-tint);
+  color: var(--win-deep);
+}
+
+.hm-auto-btn[aria-pressed="true"] .hm-auto-dot {
+  background: var(--win);
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+}
+
+.hm-auto-btn.is-hold[aria-pressed="true"] {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+
+.hm-auto-btn.is-hold[aria-pressed="true"] .hm-auto-dot {
+  background: var(--gold-bright);
+  box-shadow: none;
+}
+
+.hm-toolbar-meta {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
   flex-wrap: wrap;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--rule);
 }
 
-.hm-lens-switch {
-  background: rgba(238, 243, 251, 0.85);
-}
-
-.hm-lens-switch .seg-btn {
-  min-height: 29px;
-  padding: 0 10px;
-  font-size: 0.63rem;
+.hm-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 800;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--royal-border);
+  background: var(--royal-tint);
+  color: var(--royal);
+  white-space: nowrap;
+}
+
+.hm-toolbar[data-mode="xray"] .hm-mode-tag {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+
+.hm-toolbar[data-mode="aero"] .hm-mode-tag {
+  border-color: var(--cyan-border);
+  background: var(--cyan-tint);
+  color: var(--cyan-deep);
+}
+
+.hm-toolbar[data-mode="gameday"] .hm-mode-tag {
+  border-color: var(--red-border);
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.hm-toolbar[data-mode="blizzard"] .hm-mode-tag {
+  border-color: var(--amber-border);
+  background: var(--amber-tint);
+  color: var(--amber-deep);
 }
 
 .hm-telemetry {
   font-family: var(--font-mono);
   font-size: 0.63rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-2);
   white-space: nowrap;
@@ -594,17 +832,18 @@ main {
 
 .hm-telemetry strong {
   color: var(--royal);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-.hm-telemetry.is-aero strong {
-  color: var(--royal-electric);
-}
+.hm-telemetry.is-xray strong     { color: var(--gold); }
+.hm-telemetry.is-aero strong     { color: var(--cyan-deep); }
+.hm-telemetry.is-gameday strong  { color: var(--red); }
+.hm-telemetry.is-blizzard strong { color: var(--amber-deep); }
 
 .highmark-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 465px;
+  height: 455px;
   background: transparent;
   border: none;
   overflow: hidden;
@@ -629,17 +868,17 @@ main {
   height: 24px;
   margin: -12px 0 0 -12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1.5px solid var(--royal);
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.75px solid var(--royal-electric);
   color: var(--royal);
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(10, 15, 30, 0.14);
+  box-shadow: 0 2px 9px rgba(0, 51, 141, 0.22);
   z-index: 6;
   cursor: pointer;
   transition: background 140ms ease, color 140ms ease, border-color 140ms ease, opacity 160ms ease, box-shadow 140ms ease;
@@ -655,10 +894,10 @@ main {
 .hm-pin:hover,
 .hm-pin:focus-visible,
 .hm-pin.active {
-  background: var(--royal);
-  border-color: var(--royal);
+  background: var(--red);
+  border-color: var(--red);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 51, 141, 0.3);
+  box-shadow: 0 4px 14px rgba(217, 4, 41, 0.38);
   z-index: 9;
 }
 
@@ -677,11 +916,11 @@ main {
   width: 100%;
   margin: 4px 0 9px;
   background: var(--sheet);
-  border: 1px solid var(--rule-strong);
-  border-left: 3px solid var(--royal);
-  border-radius: 5px;
+  border: 1px solid var(--royal-border);
+  border-left: 3.5px solid var(--royal-electric);
+  border-radius: 6px;
   padding: 10px 14px;
-  box-shadow: 0 6px 18px rgba(10, 15, 30, 0.05);
+  box-shadow: 0 6px 18px rgba(10, 15, 30, 0.06);
   display: none;
 }
 
@@ -701,17 +940,17 @@ main {
 .hm-pc-kicker {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--royal);
+  color: var(--royal-electric);
 }
 
 .hm-pc-close {
   width: 22px;
   height: 22px;
-  border-radius: 3px;
-  border: 1px solid var(--rule);
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
   background: var(--paper);
   color: var(--ink-2);
   font-size: 0.72rem;
@@ -722,12 +961,13 @@ main {
 
 .hm-pc-close:hover {
   border-color: var(--red);
+  background: var(--red-tint);
   color: var(--red);
 }
 
 .hm-pc-title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -735,7 +975,7 @@ main {
 
 .hm-pc-body {
   margin-top: 4px;
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   line-height: 1.46;
   color: var(--ink-2);
 }
@@ -753,6 +993,7 @@ main {
 .hm-pc-spec {
   font-family: var(--font-mono);
   font-size: 0.59rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -765,10 +1006,10 @@ main {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--royal);
-  padding: 2px 6px;
-  border-radius: 3px;
-  border: 1px solid rgba(0, 51, 141, 0.22);
-  background: var(--frost);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--royal-border);
+  background: var(--royal-tint);
 }
 
 .hm-pc-link:hover {
@@ -776,7 +1017,7 @@ main {
   color: #FFFFFF;
 }
 
-/* Minimal Architectural Scale & Orbit Controls Hairline Footer */
+/* Minimal Clean Stadium Caption & Orbit Controls Footer */
 .hm-bottom-meta {
   display: flex;
   align-items: center;
@@ -787,24 +1028,15 @@ main {
   border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
   font-size: 0.6rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.hm-scale-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hm-scale-rule {
-  display: inline-block;
-  width: 34px;
-  height: 4px;
-  border-left: 1px solid var(--ink-3);
-  border-right: 1px solid var(--ink-3);
-  border-bottom: 1px solid var(--ink-3);
+.hm-venue-caption {
+  color: var(--royal);
+  font-weight: 700;
 }
 
 .hm-bottom-right {
@@ -814,10 +1046,10 @@ main {
 }
 
 .hm-reset-btn {
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--royal-border);
+  background: var(--royal-tint);
   color: var(--royal);
   font-family: var(--font-mono);
   font-size: 0.59rem;
@@ -838,31 +1070,32 @@ main {
   color: #FFFFFF;
 }
 
-/* Next-Game Christmas Day Leverage Strip (Inspired by jays-playoff-tracker, 10x cleaner) */
+/* Next-Game Christmas Day Leverage Strip */
 .leverage-strip {
-  margin-top: clamp(22px, 3vw, 32px);
+  margin-top: clamp(22px, 3vw, 30px);
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--red);
-  border-radius: 5px;
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--red);
+  border-radius: 6px;
   padding: 14px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px 22px;
+  box-shadow: 0 4px 16px -10px rgba(10, 15, 30, 0.12);
 }
 
 .lev-left {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .lev-kicker {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--red);
@@ -870,7 +1103,7 @@ main {
 
 .lev-match {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -880,22 +1113,38 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
+  gap: 8px 14px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--ink-2);
 }
 
-.lev-win  strong { color: var(--win); }
-.lev-loss strong { color: var(--red); }
+.lev-win {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--win-tint);
+  border: 1px solid var(--win-border);
+  color: var(--ink);
+}
+.lev-win strong { color: var(--win-deep); font-weight: 800; }
 
-.lev-swing-badge {
-  padding: 3px 8px;
+.lev-loss {
+  padding: 3px 9px;
   border-radius: 4px;
   background: var(--red-tint);
-  color: var(--red);
-  font-weight: 700;
+  border: 1px solid var(--red-border);
+  color: var(--ink);
+}
+.lev-loss strong { color: var(--red); font-weight: 800; }
+
+.lev-swing-badge {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-weight: 800;
   font-size: 0.72rem;
+  letter-spacing: 0.03em;
 }
 
 /* Tactile 3-State Physical Segmented Switch */
@@ -903,7 +1152,7 @@ main {
   display: inline-flex;
   background: var(--frost);
   border: 1px solid var(--rule-strong);
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 2px;
   gap: 2px;
 }
@@ -911,10 +1160,10 @@ main {
 .seg-btn {
   min-height: 32px;
   padding: 0 11px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -926,18 +1175,20 @@ main {
 
 .seg-btn.active {
   background: var(--sheet);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(10, 15, 30, 0.08);
+  color: var(--royal);
+  box-shadow: 0 1px 3px rgba(10, 15, 30, 0.12);
 }
 
 .seg-btn.active.is-win {
-  background: var(--royal);
+  background: var(--win);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(5, 150, 105, 0.45);
 }
 
 .seg-btn.active.is-loss {
   background: var(--red);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(217, 4, 41, 0.45);
 }
 
 /* ==========================================================================
@@ -1013,61 +1264,73 @@ main {
 .tick-btn:hover { background: var(--frost); }
 
 .tick-bar {
-  width: 4px;
-  border-radius: 2px;
-  background: var(--royal);
-  transition: transform 180ms var(--ease-tactile), background 180ms;
+  width: 5px;
+  border-radius: 2.5px;
+  background: var(--win);
+  transition: transform 180ms var(--ease-tactile), background 180ms, box-shadow 180ms;
 }
 
 .tick-btn.is-loss .tick-bar     { background: var(--red); }
-.tick-btn.is-bye .tick-bar      { width: 7px; height: 7px !important; border-radius: 1px; transform: rotate(45deg); background: transparent; border: 1.5px solid var(--ink-3); }
-.tick-btn.is-upcoming .tick-bar { background: transparent; border: 1.5px dashed var(--royal-electric); width: 6px; }
+.tick-btn.is-bye .tick-bar      { width: 7px; height: 7px !important; border-radius: 1.5px; transform: rotate(45deg); background: transparent; border: 1.5px solid var(--ink-3); }
+.tick-btn.is-upcoming .tick-bar { background: var(--royal-tint); border: 1.5px solid var(--royal-electric); width: 6px; }
 .tick-btn.is-sim-w .tick-bar    { background: var(--win); border: none; }
 .tick-btn.is-sim-l .tick-bar    { background: var(--red); border: none; }
 .tick-btn.is-post .tick-bar     { background: var(--gold-bright); }
 
 .tick-btn.is-active .tick-bar {
   transform: scaleX(1.65);
+  box-shadow: 0 0 0 2px rgba(0, 76, 232, 0.22);
+}
+
+.tick-btn.is-loss.is-active .tick-bar {
+  box-shadow: 0 0 0 2px rgba(217, 4, 41, 0.26);
+}
+
+.tick-btn.is-post.is-active .tick-bar {
+  box-shadow: 0 0 0 2px rgba(217, 155, 0, 0.30);
 }
 
 .tick-btn.is-bye.is-active .tick-bar {
   transform: rotate(45deg) scale(1.25);
-  border-color: var(--royal);
+  border-color: var(--royal-electric);
 }
 
 .tick-lbl {
   font-family: var(--font-mono);
   font-size: 0.58rem;
+  font-weight: 600;
   color: var(--ink-3);
   letter-spacing: 0.02em;
 }
 
 .tick-btn.is-active .tick-lbl {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 800;
 }
 
+.tick-btn.is-loss .tick-lbl { color: var(--red); }
+.tick-btn.is-upcoming .tick-lbl { color: var(--royal-electric); }
 .tick-btn.is-post .tick-lbl {
   color: var(--gold);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .tick-home-dot {
-  width: 7px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--royal);
-  opacity: 0.82;
+  width: 8px;
+  height: 2.5px;
+  border-radius: 1.5px;
+  background: var(--royal-electric);
+  opacity: 0.92;
   display: block;
 }
 
 .tick-btn.is-post .tick-home-dot {
-  background: var(--royal-electric);
+  background: var(--gold-bright);
 }
 
 .tick-home-spacer {
-  width: 7px;
-  height: 2px;
+  width: 8px;
+  height: 2.5px;
   display: block;
 }
 
@@ -1075,7 +1338,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--royal);
+  color: var(--royal-electric);
   font-weight: 700;
 }
 
@@ -1084,7 +1347,7 @@ main {
   width: 9px;
   height: 2.5px;
   border-radius: 1px;
-  background: var(--royal);
+  background: var(--royal-electric);
   display: inline-block;
 }
 
@@ -1110,11 +1373,11 @@ main {
   top: -5px;
   left: 50%;
   transform: translateX(-50%);
-  width: 14px;
-  height: 10px;
+  width: 15px;
+  height: 11px;
   border-radius: 3px;
-  background: var(--sheet);
-  border: 2px solid var(--royal-electric);
+  background: var(--royal-electric);
+  border: 2px solid #FFFFFF;
   box-shadow: var(--shadow-puck);
 }
 
@@ -1134,13 +1397,25 @@ main {
   justify-content: space-between;
   gap: 10px 16px;
   flex-wrap: wrap;
-  padding-bottom: 11px;
-  border-bottom: 1px solid var(--rule);
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
+}
+
+.chrono-venue-bar.is-home {
+  border-color: var(--royal-border);
+  background: var(--royal-tint);
+}
+
+.chrono-venue-bar.is-lxi {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
 }
 
 .cvb-left {
@@ -1158,8 +1433,8 @@ main {
 }
 
 .cvb-badge {
-  font-weight: 700;
-  color: var(--ink-2);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .chrono-venue-bar.is-home .cvb-badge {
@@ -1171,25 +1446,25 @@ main {
 }
 
 .cvb-tag {
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid rgba(0, 51, 141, 0.2);
-  background: var(--frost);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--royal-border);
+  background: var(--sheet);
   color: var(--royal);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .chrono-venue-bar.is-lxi .cvb-tag {
-  border-color: rgba(154, 112, 20, 0.28);
-  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--gold-border);
+  background: var(--sheet);
   color: var(--gold);
 }
 
 .cvb-jump {
   padding: 4px 10px;
   border-radius: 4px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--royal-border);
   background: var(--sheet);
   color: var(--royal);
   font-family: var(--font-mono);
@@ -1209,19 +1484,20 @@ main {
 .cs-meta {
   font-family: var(--font-mono);
   font-size: 0.69rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: 6px;
 }
 
-.cs-meta strong { color: var(--royal); }
+.cs-meta strong { color: var(--royal-electric); }
 
 .cs-headline-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 16px;
+  align-items: center;
+  gap: 10px 14px;
 }
 
 .cs-matchup {
@@ -1234,15 +1510,21 @@ main {
 }
 
 .cs-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--win);
+  font-size: 1.05rem;
+  font-weight: 800;
+  background: var(--win-tint);
+  border: 1px solid var(--win-border);
+  color: var(--win-deep);
 }
 
-.cs-score.loss { color: var(--red); }
-.cs-score.gold { color: var(--gold); }
-.cs-score.muted { color: var(--ink-3); }
+.cs-score.loss  { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+.cs-score.gold  { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold); }
+.cs-score.muted { background: var(--frost); border-color: var(--rule-strong); color: var(--ink-2); }
 
 .cs-story-title {
   margin-top: 8px;
@@ -1435,13 +1717,31 @@ main {
 }
 
 .lg-swing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
+  margin-top: 2px;
 }
 
-.lg-swing strong { color: var(--royal); }
-.lg-swing.hot strong { color: var(--red); }
+.lg-swing strong {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--royal-tint);
+  border: 1px solid var(--royal-border);
+  color: var(--royal-electric);
+  font-weight: 800;
+}
+
+.lg-swing.hot strong {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+  color: var(--red);
+}
 
 /* Precision Micro-Faders (Teenage Engineering Tactile Sliders) */
 .fader-list {
@@ -1464,7 +1764,7 @@ main {
   color: var(--ink-2);
 }
 
-.fader-head strong { color: var(--royal); }
+.fader-head strong { color: var(--royal-electric); font-weight: 800; }
 
 .fader-input {
   -webkit-appearance: none;
@@ -1476,38 +1776,38 @@ main {
 }
 
 .fader-input::-webkit-slider-runnable-track {
-  height: 3px;
-  background: var(--rule-strong);
+  height: 4px;
+  background: var(--frost-deep);
   border-radius: 2px;
 }
 
 .fader-input::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 3px;
-  background: var(--sheet);
-  border: 2px solid var(--royal-electric);
+  background: var(--royal-electric);
+  border: 2px solid #FFFFFF;
   box-shadow: var(--shadow-puck);
   margin-top: -5.5px;
   transition: transform 100ms;
 }
 
-.fader-input:active::-webkit-slider-thumb { transform: scale(1.12); }
+.fader-input:active::-webkit-slider-thumb { transform: scale(1.14); }
 
 .fader-input::-moz-range-track {
-  height: 3px;
-  background: var(--rule-strong);
+  height: 4px;
+  background: var(--frost-deep);
   border-radius: 2px;
 }
 
 .fader-input::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 3px;
-  background: var(--sheet);
-  border: 2px solid var(--royal-electric);
+  background: var(--royal-electric);
+  border: 2px solid #FFFFFF;
   box-shadow: var(--shadow-puck);
 }
 
@@ -1531,28 +1831,28 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink);
 }
 
 .rival-odds {
   font-size: 0.64rem;
   color: var(--ink-3);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .rival-seg {
   display: inline-flex;
   border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+  border-radius: 5px;
   overflow: hidden;
 }
 
 .rival-pill {
-  padding: 4px 7px;
+  padding: 4px 8px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--ink-3);
   background: var(--sheet);
@@ -1562,9 +1862,9 @@ main {
 
 .rival-pill:last-child { border-right: none; }
 .rival-pill:hover { color: var(--ink); background: var(--frost); }
-.rival-pill.active.is-cold { background: var(--royal-tint); color: var(--royal); }
+.rival-pill.active.is-cold { background: var(--cyan); color: #FFFFFF; }
 .rival-pill.active.is-base { background: var(--frost-deep); color: var(--ink); }
-.rival-pill.active.is-hot  { background: var(--red-tint); color: var(--red); }
+.rival-pill.active.is-hot  { background: var(--red); color: #FFFFFF; }
 
 /* Sankey Probability-Ribbon Playoff Bracket Stage */
 .bracket-controls-bar {
@@ -1586,27 +1886,27 @@ main {
   min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--sheet);
   color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: border-color 140ms, background 140ms, color 140ms, transform 90ms;
 }
 
 .chip-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-  background: var(--frost);
+  border-color: var(--royal-electric);
+  color: var(--royal);
+  background: var(--royal-tint);
 }
 
 .chip-btn:active { transform: scale(0.97); }
 
 .chip-btn.gold {
-  border-color: var(--gold);
+  border-color: var(--gold-bright);
   background: var(--gold-tint);
   color: var(--gold);
 }
@@ -1623,7 +1923,7 @@ main {
   min-height: 20px;
 }
 
-.bracket-hover-bar strong { color: var(--royal); }
+.bracket-hover-bar strong { color: var(--royal-electric); }
 
 /* Mobile Conference Tabs */
 .bracket-tabs {
@@ -1661,9 +1961,9 @@ main {
 /* Road Through Orchard Park — Live New Highmark Postseason Strip */
 .hm-bracket-strip {
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--royal);
-  border-radius: 5px;
+  border: 1px solid var(--royal-border);
+  border-left: 4px solid var(--royal-electric);
+  border-radius: 6px;
   padding: 12px 16px;
   margin-bottom: 12px;
   display: flex;
@@ -1683,10 +1983,10 @@ main {
 .hm-bs-kicker {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--royal);
+  color: var(--royal-electric);
 }
 
 .hm-bs-head {
@@ -1704,14 +2004,14 @@ main {
 .hm-bs-hfa {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid rgba(0, 51, 141, 0.22);
-  background: var(--frost);
-  color: var(--royal);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--win-border);
+  background: var(--win-tint);
+  color: var(--win-deep);
   font-family: var(--font-mono);
   font-size: 0.61rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1736,7 +2036,7 @@ main {
   gap: 3px;
   min-width: 78px;
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
   border: 1px solid var(--rule);
   background: var(--paper);
   text-align: center;
@@ -1744,29 +2044,29 @@ main {
 }
 
 .hm-bs-node.is-home {
-  background: var(--frost);
-  border-color: rgba(0, 51, 141, 0.34);
+  background: var(--royal-tint);
+  border-color: var(--royal-border);
 }
 
 .hm-bs-node.is-bye {
-  background: rgba(212, 175, 55, 0.09);
-  border-color: rgba(154, 112, 20, 0.32);
+  background: var(--gold-tint);
+  border-color: var(--gold-border);
 }
 
 .hm-bs-node.is-lxi {
-  background: rgba(212, 175, 55, 0.11);
-  border-color: rgba(154, 112, 20, 0.42);
+  background: var(--gold-tint);
+  border-color: var(--gold-bright);
 }
 
 .hm-bs-rnd {
   font-size: 0.56rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.hm-bs-node.is-home .hm-bs-rnd { color: var(--royal); }
+.hm-bs-node.is-home .hm-bs-rnd { color: var(--royal-electric); }
 .hm-bs-node.is-bye .hm-bs-rnd,
 .hm-bs-node.is-lxi .hm-bs-rnd { color: var(--gold); }
 
@@ -1790,15 +2090,15 @@ main {
 
 .hm-bs-conn {
   width: 10px;
-  height: 1px;
-  background: var(--rule-strong);
+  height: 1.5px;
+  background: var(--royal-border);
   flex-shrink: 0;
 }
 
 .bracket-stage {
   position: relative;
   background: var(--sheet);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   border-radius: 6px;
   padding: 20px 12px 24px;
   overflow: hidden;
@@ -1840,20 +2140,20 @@ main {
 .b-col-head {
   font-family: var(--font-mono);
   font-size: 0.61rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-align: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.b-col-head.afc { color: var(--royal); }
-.b-col-head.sb  { color: var(--gold); }
+.b-col-head.afc { color: var(--royal-electric); border-bottom-color: var(--royal-border); }
+.b-col-head.sb  { color: var(--gold); border-bottom-color: var(--gold-bright); }
 
 .b-pods {
   flex: 1;
@@ -1865,30 +2165,36 @@ main {
 }
 
 .bye-banner {
-  border: 1px dashed var(--gold);
+  border: 1.5px dashed var(--gold-bright);
   background: var(--gold-tint);
-  border-radius: 4px;
+  border-radius: 5px;
   padding: 6px;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--gold);
   line-height: 1.3;
 }
 
-/* Matchup Pod (Clean Light Drafting Surface) */
+/* Matchup Pod (Clean Light Drafting Surface with High-Contrast Semantic Framing) */
 .pod {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid var(--rule-strong);
-  border-radius: 5px;
+  border-radius: 6px;
   min-width: 0;
-  transition: border-color 160ms;
+  transition: border-color 160ms, box-shadow 160ms;
 }
 
-.pod:hover { border-color: var(--ink-2); }
-.pod.has-bills { border-color: rgba(0, 70, 199, 0.42); }
-.pod.sb-pod { border-color: var(--gold); }
+.pod:hover { border-color: var(--royal-electric); }
+.pod.has-bills {
+  border-color: var(--royal-electric);
+  box-shadow: 0 3px 12px -6px rgba(0, 76, 232, 0.34);
+}
+.pod.sb-pod {
+  border-color: var(--gold-bright);
+  box-shadow: 0 3px 14px -6px rgba(217, 155, 0, 0.38);
+}
 
 .pod-top {
   display: flex;
@@ -1898,12 +2204,23 @@ main {
   padding: 4px 6px;
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
-  border-radius: 5px 5px 0 0;
+  border-radius: 6px 6px 0 0;
   font-family: var(--font-mono);
   font-size: 0.55rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
+}
+
+.pod.has-bills .pod-top {
+  background: var(--royal-tint);
+  color: var(--royal);
+}
+
+.pod.sb-pod .pod-top {
+  background: var(--gold-tint);
+  color: var(--gold);
 }
 
 .pod-top > span {
@@ -1914,19 +2231,19 @@ main {
 }
 
 .pod-top .reseed-tag {
-  color: var(--royal);
-  font-weight: 700;
+  color: var(--red);
+  font-weight: 800;
 }
 
 .scout-trigger {
-  padding: 2px 5px;
-  border: 1px solid var(--rule-strong);
+  padding: 2px 6px;
+  border: 1px solid var(--royal-border);
   border-radius: 3px;
   background: var(--sheet);
-  color: var(--ink-2);
+  color: var(--royal);
   font-family: var(--font-mono);
   font-size: 0.54rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   flex-shrink: 0;
   transition: border-color 140ms, color 140ms, background 140ms;
@@ -1934,11 +2251,11 @@ main {
 
 .scout-trigger:hover:not(:disabled) {
   border-color: var(--royal-electric);
-  color: var(--royal);
-  background: var(--royal-tint);
+  color: #FFFFFF;
+  background: var(--royal-electric);
 }
 
-.scout-trigger:disabled { color: var(--ink-disabled); cursor: not-allowed; }
+.scout-trigger:disabled { color: var(--ink-disabled); border-color: var(--rule); cursor: not-allowed; }
 
 .t-slot {
   width: 100%;
@@ -1955,7 +2272,7 @@ main {
   transition: background 140ms, color 140ms;
 }
 
-.t-slot:last-child { border-bottom: none; border-radius: 0 0 5px 5px; }
+.t-slot:last-child { border-bottom: none; border-radius: 0 0 6px 6px; }
 .t-slot:hover:not(:disabled) { background: var(--frost); }
 .t-slot:disabled { color: var(--ink-disabled); cursor: default; }
 
@@ -1969,7 +2286,7 @@ main {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 3.5px;
   background: var(--royal-electric);
 }
 
@@ -2027,8 +2344,8 @@ main {
 .t-prob {
   font-family: var(--font-mono);
   font-size: 0.61rem;
-  font-weight: 600;
-  color: var(--royal);
+  font-weight: 700;
+  color: var(--royal-electric);
   flex-shrink: 0;
 }
 
@@ -2229,31 +2546,40 @@ main {
 
 .tab-strip {
   position: relative;
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  border-bottom: 1px solid var(--rule);
+  gap: 5px;
+  padding: 4px;
+  background: var(--frost);
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
   width: 100%;
   margin-bottom: 16px;
 }
 
 .tab-btn {
-  padding: 9px 14px;
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink-3);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 140ms, border-color 140ms;
+  color: var(--ink-2);
+  text-align: center;
+  transition: color 140ms, background 140ms, box-shadow 140ms;
 }
 
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active {
+.tab-btn:hover:not(.active) {
   color: var(--royal);
-  border-bottom-color: var(--royal);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.tab-btn.active {
+  background: var(--royal);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(0, 51, 141, 0.45);
 }
 
 .unit-pills {
@@ -2264,20 +2590,26 @@ main {
 }
 
 .unit-pill {
-  padding: 5px 10px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+  padding: 5px 11px;
+  border: 1px solid var(--royal-border);
+  border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  color: var(--ink-2);
-  background: var(--paper);
+  color: var(--royal);
+  background: var(--royal-tint);
+  transition: background 140ms, color 140ms, border-color 140ms;
+}
+
+.unit-pill:hover:not(.active) {
+  border-color: var(--royal-electric);
+  background: rgba(0, 76, 232, 0.16);
 }
 
 .unit-pill.active {
-  border-color: var(--royal);
-  background: var(--royal);
+  border-color: var(--royal-electric);
+  background: var(--royal-electric);
   color: #FFFFFF;
 }
 
@@ -2305,8 +2637,8 @@ main {
 .r-num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--royal);
+  font-weight: 800;
+  color: var(--royal-electric);
 }
 
 .r-name {
@@ -2336,7 +2668,7 @@ main {
   text-align: right;
 }
 
-.r-row:hover .r-arrow { color: var(--royal); }
+.r-row:hover .r-arrow { color: var(--royal-electric); }
 
 /* Stadium & Legacy Tab Views */
 .spec-grid {
@@ -2394,7 +2726,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-left: 2px solid var(--rule-strong);
+  border-left: 2px solid var(--royal-border);
   padding-left: 16px;
   margin-top: 12px;
 }
@@ -2409,8 +2741,8 @@ main {
 .legacy-yr {
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--royal);
+  font-weight: 800;
+  color: var(--royal-electric);
 }
 
 .legacy-yr.gold { color: var(--gold); }
@@ -2432,8 +2764,8 @@ main {
 /* Chapter 04: Interactive West->East New Highmark Architectural Section Cutaway */
 .hm-section-box {
   background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 5px;
+  border: 1px solid var(--royal-border);
+  border-radius: 6px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2455,7 +2787,7 @@ main {
   color: var(--ink-3);
 }
 
-.hm-sec-head strong { color: var(--royal); }
+.hm-sec-head strong { color: var(--royal-electric); }
 
 .hm-sec-pills {
   display: flex;
@@ -2465,25 +2797,25 @@ main {
 }
 
 .hm-sec-pill {
-  padding: 2px 6px;
-  border-radius: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink-2);
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hm-sec-pill.is-warm {
-  border-color: rgba(224, 109, 27, 0.35);
-  background: rgba(224, 109, 27, 0.09);
-  color: #B45309;
+  border-color: var(--amber-border);
+  background: var(--amber-tint);
+  color: var(--amber-deep);
 }
 
 .hm-sec-pill.is-active {
-  border-color: rgba(0, 51, 141, 0.28);
-  background: var(--frost);
-  color: var(--royal);
+  border-color: var(--cyan-border);
+  background: var(--cyan-tint);
+  color: var(--cyan-deep);
 }
 
 .hm-sec-canvas-wrap {
@@ -2524,6 +2856,7 @@ main {
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -2531,11 +2864,11 @@ main {
 .hm-sec-slider-grp input[type="range"] {
   flex: 1;
   min-width: 90px;
-  accent-color: var(--royal);
+  accent-color: var(--cyan-deep);
 }
 
 .hm-sec-slider-grp strong {
-  color: var(--royal);
+  color: var(--cyan-deep);
   min-width: 76px;
   text-align: right;
 }
@@ -2543,21 +2876,21 @@ main {
 .hm-sec-snow-btn {
   min-height: 30px;
   padding: 0 10px;
-  border-radius: 4px;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper);
-  color: var(--ink-2);
+  border-radius: 5px;
+  border: 1px solid var(--cyan-border);
+  background: var(--cyan-tint);
+  color: var(--cyan-deep);
   font-family: var(--font-mono);
   font-size: 0.61rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: background 140ms, border-color 140ms, color 140ms;
 }
 
 .hm-sec-snow-btn[aria-pressed="true"] {
-  background: var(--royal);
-  border-color: var(--royal);
+  background: var(--amber-deep);
+  border-color: var(--amber-deep);
   color: #FFFFFF;
 }
 
@@ -2571,7 +2904,7 @@ main {
 /* Centerpiece #4: Orchard Park Drafting-Paper Physics Sandbox */
 .sandbox-panel {
   background: var(--sheet);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -2589,15 +2922,15 @@ main {
   color: var(--ink-2);
 }
 
-.sandbox-head strong { color: var(--ink); }
+.sandbox-head strong { color: var(--royal); }
 
 .sandbox-counter {
-  padding: 3px 8px;
-  border: 1px solid var(--rule-strong);
+  padding: 3px 9px;
+  border: 1px solid var(--red-border);
   border-radius: 4px;
-  background: var(--paper);
-  color: var(--royal);
-  font-weight: 700;
+  background: var(--red-tint);
+  color: var(--red);
+  font-weight: 800;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -2608,8 +2941,8 @@ main {
   height: 360px;
   background-color: #FFFFFF;
   background-image:
-    linear-gradient(to right, rgba(10, 15, 30, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 15, 30, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 76, 232, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 76, 232, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
   cursor: crosshair;
   touch-action: none;
@@ -2622,12 +2955,13 @@ main {
   height: 100%;
 }
 
-.sandbox-coord {
+.sandbox-hint {
   position: absolute;
   top: 10px;
   left: 12px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
+  font-weight: 700;
   letter-spacing: 0.07em;
   color: var(--ink-3);
   pointer-events: none;
@@ -2645,19 +2979,20 @@ main {
 
 .btn-smash {
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: 4px;
+  padding: 0 15px;
+  border-radius: 5px;
   background: var(--red);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.69rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  box-shadow: 0 4px 12px -4px rgba(217, 4, 41, 0.45);
   transition: background 140ms, transform 90ms;
 }
 
-.btn-smash:hover { background: #A50A28; }
+.btn-smash:hover { background: var(--red-deep); }
 .btn-smash:active { transform: scale(0.96); }
 
 /* ==========================================================================
@@ -2853,7 +3188,7 @@ main {
 .bar-lbls strong { color: var(--ink); }
 
 .bar-rail {
-  height: 5px;
+  height: 6px;
   background: var(--frost);
   border-radius: 3px;
   overflow: hidden;
@@ -2872,6 +3207,7 @@ main {
   transition: transform 460ms var(--ease-expo);
 }
 
+.bar-fill.win  { background: var(--win); }
 .bar-fill.red  { background: var(--red); }
 .bar-fill.gold { background: var(--gold-bright); }
 .bar-fill.ready { transform: scaleX(1); }
@@ -2886,7 +3222,7 @@ main {
 }
 
 .bf-rail {
-  height: 5px;
+  height: 6px;
   background: var(--frost);
   border-radius: 3px;
   position: relative;
@@ -2933,7 +3269,7 @@ main {
 }
 
 /* ==========================================================================
-   YOUTUBE FILM VAULT & ARCHITECTURAL CLICK-TO-PLAY BROADCAST SLATES (v4)
+   YOUTUBE FILM VAULT & ARCHITECTURAL CLICK-TO-PLAY BROADCAST SLATES (v5)
    Zero Third-Party Requests on Cold Load · Privacy-Enhanced youtube-nocookie
    ========================================================================== */
 .cvb-actions {
@@ -2947,43 +3283,44 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid rgba(198, 12, 48, 0.25);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--red-border);
   background: var(--red-tint);
   color: var(--red);
   font-family: var(--font-mono);
   font-size: 0.59rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .cvb-film-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--red);
   display: inline-block;
 }
 
 .cvb-watch-btn {
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 4px;
-  border: 1px solid var(--royal);
-  background: var(--royal);
+  border: 1px solid var(--red);
+  background: var(--red);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  box-shadow: 0 3px 10px -4px rgba(217, 4, 41, 0.50);
   transition: background 140ms, border-color 140ms, transform 140ms;
 }
 
 .cvb-watch-btn:hover {
-  background: var(--royal-electric);
-  border-color: var(--royal-electric);
+  background: var(--red-deep);
+  border-color: var(--red-deep);
 }
 
 .film-theater {
@@ -2998,7 +3335,7 @@ main {
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--royal-border);
   background: var(--paper);
 }
 
@@ -3021,7 +3358,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   background:
-    linear-gradient(155deg, #FFFFFF 0%, #F4F7FD 58%, #EBF1FA 100%);
+    linear-gradient(155deg, #FFFFFF 0%, #F1F6FE 56%, #E3EEFC 100%);
   overflow: hidden;
 }
 
@@ -3031,18 +3368,18 @@ main {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--royal) 0%, var(--royal-electric) 72%, var(--red) 72%, var(--red) 100%);
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--royal) 0%, var(--royal-electric) 70%, var(--red) 70%, var(--red) 100%);
   z-index: 2;
 }
 
 .film-slate.is-external {
   background:
-    linear-gradient(155deg, #FFFFFF 0%, #F7F6F2 60%, #EFECE3 100%);
+    linear-gradient(155deg, #FFFFFF 0%, #FBF8F0 60%, #F3ECD9 100%);
 }
 
 .film-slate.is-external::before {
-  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 72%, var(--gold-bright) 72%, var(--gold-bright) 100%);
+  background: linear-gradient(90deg, var(--royal) 0%, var(--royal) 68%, var(--gold-bright) 68%, var(--gold-bright) 100%);
 }
 
 .film-slate-bg {
@@ -3081,38 +3418,38 @@ main {
   align-items: center;
   gap: 5px;
   padding: 2px 7px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--rule-strong);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   font-family: var(--font-mono);
   font-size: 0.59rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
 
 .film-pill.royal {
-  border-color: rgba(0, 51, 141, 0.28);
-  background: rgba(0, 51, 141, 0.08);
+  border-color: var(--royal-border);
+  background: var(--royal-tint);
   color: var(--royal);
 }
 
 .film-pill.red {
-  border-color: rgba(198, 12, 48, 0.28);
+  border-color: var(--red-border);
   background: var(--red-tint);
   color: var(--red);
 }
 
 .film-pill.gold {
-  border-color: rgba(154, 112, 20, 0.3);
+  border-color: var(--gold-border);
   background: var(--gold-tint);
   color: var(--gold);
 }
 
 .film-pill.ext {
   border-color: rgba(10, 15, 30, 0.22);
-  background: rgba(10, 15, 30, 0.06);
+  background: rgba(10, 15, 30, 0.07);
   color: var(--ink);
 }
 
@@ -3129,31 +3466,32 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 18px 10px 13px;
+  padding: 10px 20px 10px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 51, 141, 0.28);
-  background: var(--royal);
+  border: 1px solid var(--red);
+  background: var(--red);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 8px 22px -8px rgba(0, 51, 141, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(217, 4, 41, 0.56);
   transition: transform 160ms var(--ease-tactile), background 140ms, box-shadow 160ms;
 }
 
 .film-play-btn:hover {
-  background: var(--royal-electric);
+  background: var(--red-deep);
+  border-color: var(--red-deep);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px -8px rgba(0, 70, 199, 0.52);
+  box-shadow: 0 14px 28px -8px rgba(181, 3, 34, 0.62);
 }
 
 .film-play-tri {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3166,21 +3504,22 @@ main {
   gap: 8px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
+  border: 1px solid var(--royal);
+  background: var(--royal);
   color: #FFFFFF;
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  box-shadow: 0 8px 20px -8px rgba(0, 51, 141, 0.5);
   transition: background 140ms, border-color 140ms, transform 140ms;
 }
 
 .film-ext-cta:hover {
-  background: var(--royal);
-  border-color: var(--royal);
+  background: var(--red);
+  border-color: var(--red);
   transform: translateY(-1px);
 }
 
@@ -3243,34 +3582,34 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: 6px 11px;
+  border-radius: 5px;
   border: 1px solid var(--rule-strong);
   background: var(--sheet);
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: background 140ms, border-color 140ms, color 140ms;
 }
 
 .film-btn:hover {
-  border-color: var(--royal);
-  color: var(--royal);
+  border-color: var(--royal-electric);
+  color: var(--royal-electric);
 }
 
 .film-btn.primary {
-  border-color: var(--royal);
-  background: var(--royal);
+  border-color: var(--red);
+  background: var(--red);
   color: #FFFFFF;
 }
 
 .film-btn.primary:hover {
-  border-color: var(--royal-electric);
-  background: var(--royal-electric);
+  border-color: var(--red-deep);
+  background: var(--red-deep);
   color: #FFFFFF;
 }
 
@@ -3337,12 +3676,16 @@ main {
 }
 
 .vault-meta-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--win-tint);
+  border: 1px solid var(--win-border);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
-  font-weight: 700;
+  font-size: 0.6rem;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--win-deep);
 }
 
 .vault-caption {
@@ -3382,7 +3725,7 @@ main {
   gap: 10px;
   padding: 9px 8px;
   border-bottom: 1px solid var(--rule);
-  border-left: 2px solid transparent;
+  border-left: 3px solid transparent;
   text-align: left;
   transition: background 120ms, border-color 120ms;
 }
@@ -3393,14 +3736,14 @@ main {
 
 .vault-row.active {
   background: var(--royal-tint);
-  border-left-color: var(--royal);
+  border-left-color: var(--royal-electric);
 }
 
 .vault-idx {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--royal);
+  font-weight: 800;
+  color: var(--royal-electric);
 }
 
 .vault-idx.loss {
@@ -3434,25 +3777,26 @@ main {
 .vault-tag {
   font-family: var(--font-mono);
   font-size: 0.59rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 3px;
-  border: 1px solid rgba(0, 51, 141, 0.22);
-  background: var(--sheet);
-  color: var(--royal);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--red-border);
+  background: var(--red-tint);
+  color: var(--red);
   white-space: nowrap;
 }
 
 .vault-tag.ext {
-  border-color: rgba(154, 112, 20, 0.3);
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
   color: var(--gold);
 }
 
 .vault-row.active .vault-tag {
-  background: var(--royal);
-  border-color: var(--royal);
+  background: var(--red);
+  border-color: var(--red);
   color: #FFFFFF;
 }
 
@@ -3476,8 +3820,20 @@ main {
 .mono-footer strong { color: var(--ink); }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (1440px Desktop -> 390px Mobile)
+   RESPONSIVE BREAKPOINTS (1440px Desktop -> 1220px Laptop -> 390px Mobile)
    ========================================================================== */
+@media (max-width: 1280px) {
+  .hm-lens-switch .seg-btn {
+    padding: 0 5px;
+    font-size: 0.57rem;
+    letter-spacing: 0.02em;
+  }
+  .hm-auto-btn {
+    padding: 0 8px;
+    font-size: 0.57rem;
+  }
+}
+
 @media (max-width: 1080px) {
   .rail-nav { display: none; }
   .lab-columns { grid-template-columns: 1fr; }
@@ -3499,7 +3855,7 @@ main {
 
 @media (max-width: 960px) {
   .hero-split { grid-template-columns: 1fr; }
-  .highmark-canvas-wrap { height: 370px; }
+  .highmark-canvas-wrap { height: 375px; }
   .chrono-stage { grid-template-columns: 1fr; }
   .cs-right { padding-left: 0; border-left: none; padding-top: 16px; border-top: 1px solid var(--rule); }
   .studio-split { grid-template-columns: 1fr; }
@@ -3511,8 +3867,33 @@ main {
   .rail-rec { display: none; }
   .rail-chip { height: 30px; padding: 0 8px; font-size: 0.62rem; }
   .highmark-canvas-wrap { height: 335px; }
-  .hm-lens-switch { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hm-lens-switch .seg-btn { min-height: 32px; padding: 0 4px; font-size: 0.56rem; text-align: center; justify-content: center; }
+  .hm-toolbar-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--frost);
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    padding: 3px;
+  }
+  .hm-lens-switch {
+    display: contents;
+  }
+  .hm-lens-switch .seg-btn {
+    min-height: 32px;
+    padding: 0 3px;
+    font-size: 0.54rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+    justify-content: center;
+  }
+  .hm-auto-btn {
+    min-height: 32px;
+    padding: 0 4px;
+    font-size: 0.55rem;
+    border-radius: 4px;
+    width: 100%;
+  }
   .hm-pin-card {
     position: static;
     width: 100%;
@@ -3534,8 +3915,8 @@ main {
   .tick-lbl { font-size: 0.42rem; letter-spacing: -0.04em; }
   .tick-home-dot { width: 5px; }
   .ledger-panel { padding: 16px 14px; }
-  .tab-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-  .tab-btn { padding: 8px 6px; font-size: 0.64rem; letter-spacing: 0.04em; text-align: center; border-bottom: 2px solid var(--rule); margin-bottom: 0; }
+  .tab-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .tab-btn { padding: 8px 6px; font-size: 0.64rem; letter-spacing: 0.04em; text-align: center; }
   .film-hide-sm { display: none; }
   .film-slate { padding: 10px 11px; }
   .film-slate-title { font-size: 0.78rem; -webkit-line-clamp: 1; }
@@ -3579,7 +3960,7 @@ main {
     <a href="#field" class="rail-left" aria-label="Buffalo Bills Road to Super Bowl LXI Home">
       <svg class="rail-mark" viewBox="0 0 42 26" fill="none" aria-hidden="true">
         <path d="M5 20L8 11L14 7L23 6L31 8L37 12L34 17L28 16L25 21H20L18 16H13L10 21H5V20Z" fill="#00338D"/>
-        <path d="M2 13L40 8" stroke="#C60C30" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M2 13L40 8" stroke="#D90429" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
       <span class="rail-brand">BUF <span>// LXI</span></span>
       <span class="rail-rec tabular"><strong id="rail-rec-txt">12–2</strong> · <span id="rail-seed-txt">#1 AFC</span></span>
@@ -3613,16 +3994,15 @@ main {
 
   <main>
     <!-- ==================================================================
-         CHAPTER 01 — EDITORIAL HERO & 3D HIGHMARK FIELD TOPOGRAPHY SCULPTURE
+         CHAPTER 01 — EDITORIAL HERO & 3D NEW HIGHMARK STADIUM SHOWCASE
          ================================================================== -->
     <section class="chapter chapter-first" id="field">
       <div class="hero-split">
         <div class="hero-reveal">
           <div class="hero-meta-row">
-            <span>42.7738° N, 78.7870° W</span>
+            <span>ORCHARD PARK, NY</span>
             <span class="dot-sep">·</span>
-            <span>NEW HIGHMARK STADIUM</span>
-            <span class="dot-sep">·</span>
+            <span>NEW HIGHMARK STADIUM · 2026</span>
             <span class="clinch-note">AFC EAST CLINCHED (12–2)</span>
           </div>
 
@@ -3661,19 +4041,30 @@ main {
           </div>
         </div>
 
-        <!-- CENTERPIECE #1: Frameless Interactive 3D Architectural New Highmark Stadium -->
+        <!-- CENTERPIECE #1: Frameless Auto-Cycling Interactive 3D New Highmark Stadium -->
         <div class="highmark-stage" id="highmark-stage">
-          <div class="hm-toolbar">
-            <div class="seg-switch hm-lens-switch" id="hm-lens-switch" role="tablist" aria-label="New Highmark Stadium 3D Architectural Lenses">
-              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-hm-lens="arch">Architectural</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="xray">X-Ray Bowl</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="aero">Aerodynamics</button>
+          <div class="hm-toolbar" id="hm-toolbar" data-mode="arch">
+            <div class="hm-toolbar-controls">
+              <div class="hm-lens-switch" id="hm-lens-switch" role="tablist" aria-label="New Highmark Stadium 3D Modes">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-hm-lens="arch"><span>Architectural</span><span class="hm-lens-progress" aria-hidden="true"></span></button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="xray"><span>X-Ray Bowl</span><span class="hm-lens-progress" aria-hidden="true"></span></button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="aero"><span>Aerodynamics</span><span class="hm-lens-progress" aria-hidden="true"></span></button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="gameday"><span>Gameday Pulse</span><span class="hm-lens-progress" aria-hidden="true"></span></button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hm-lens="blizzard"><span>Snow Blizzard</span><span class="hm-lens-progress" aria-hidden="true"></span></button>
+              </div>
+              <button type="button" class="hm-auto-btn" id="hm-auto-toggle" aria-pressed="true" aria-label="Toggle automatic cycling across 3D stadium modes">
+                <span class="hm-auto-dot" aria-hidden="true"></span>
+                <span id="hm-auto-label">AUTO</span>
+              </button>
             </div>
-            <span class="hm-telemetry tabular" id="hm-telemetry"><strong>60,108</strong> SEATS · 64% CANOPY · 6–1 HOME</span>
+            <div class="hm-toolbar-meta tabular">
+              <span class="hm-mode-tag" id="hm-mode-tag">01/05 · ARCHITECTURAL</span>
+              <span class="hm-telemetry" id="hm-telemetry"><strong>60,108</strong> SEATS · 64% CANOPY · <strong>6–1</strong> HOME</span>
+            </div>
           </div>
 
           <div class="highmark-canvas-wrap" id="topo-wrap">
-            <canvas id="topo-canvas" aria-label="Interactive 3D architectural model of New Highmark Stadium with 64 percent cantilevered canopy, heated Kentucky bluegrass field, and Lake Erie aerodynamics"></canvas>
+            <canvas id="topo-canvas" aria-label="Interactive 3D model of New Highmark Stadium with 5 live modes: Architectural, X-Ray Bowl, Aerodynamics, Gameday Pulse, and Snow Blizzard"></canvas>
             <button type="button" class="hm-pin" data-hm-pin="1" aria-label="Pin 01: 64% Asymmetrical Wind Canopy">01</button>
             <button type="button" class="hm-pin" data-hm-pin="2" aria-label="Pin 02: Heated Natural Kentucky Bluegrass">02</button>
             <button type="button" class="hm-pin" data-hm-pin="3" aria-label="Pin 03: World's Largest Snow-Melt Roof">03</button>
@@ -3684,11 +4075,7 @@ main {
           <div class="hm-pin-card" id="hm-pin-card" role="region" aria-label="New Highmark Stadium architectural callout"></div>
 
           <div class="hm-bottom-meta tabular">
-            <span class="hm-scale-bar">
-              <span>0</span>
-              <span class="hm-scale-rule" aria-hidden="true"></span>
-              <span>100 FT · ORCHARD PARK 42.77°N</span>
-            </span>
+            <span class="hm-venue-caption">NEW HIGHMARK STADIUM · ORCHARD PARK, NY</span>
             <span class="hm-bottom-right">
               <span>DRAG 360° · CLICK PIN OR FIELD</span>
               <button type="button" class="hm-reset-btn" id="hm-reset-btn">Reset View</button>
@@ -3990,13 +4377,13 @@ main {
           <span class="reg-mark reg-br" aria-hidden="true">+</span>
 
           <div class="sandbox-head">
-            <span>FIG. 04 — <strong>BILLS MAFIA RIGID-BODY LAB</strong></span>
+            <span>ORCHARD PARK · <strong>BILLS MAFIA TABLE LAB</strong></span>
             <span class="sandbox-counter tabular" id="table-counter">TABLES SMASHED: 00</span>
           </div>
 
           <div class="sandbox-canvas-wrap" id="sandbox-wrap">
             <canvas id="physics-canvas" aria-label="Interactive 2D rigid-body Bills Mafia folding table smash and lake-effect wind sandbox"></canvas>
-            <span class="sandbox-coord">42.77°N 78.79°W · DRAG BALL TO SLINGSHOT OR CLICK SMASH</span>
+            <span class="sandbox-hint">DRAG BALL TO SLINGSHOT OR CLICK SMASH</span>
           </div>
 
           <div class="sandbox-controls">
@@ -5209,6 +5596,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
   let REDUCED_MOTION = motionMQ.matches;
   motionMQ.addEventListener('change', (e) => {
     REDUCED_MOTION = e.matches;
+    if (REDUCED_MOTION) Highmark3D.autoCycleEnabled = false;
+    Highmark3D.syncAutoUI?.();
     Highmark3D.syncMotion();
     if (typeof HighmarkSection !== 'undefined') HighmarkSection.syncMotion();
   });
@@ -5465,18 +5854,18 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
   });
 
   function teamColor(abbr) {
-    if (abbr === 'BUF') return '#0046C7';
-    if (abbr === 'MIN') return '#9A7014'; // zero purple on page
-    if (abbr === 'SF') return '#AA0000';
-    if (abbr === 'KC') return '#C60C30';
-    if (abbr === 'DEN') return '#D9460F';
-    if (abbr === 'JAX') return '#006778';
+    if (abbr === 'BUF') return '#004CE8';
+    if (abbr === 'MIN') return '#9A6604'; // zero purple on page
+    if (abbr === 'SF') return '#B8001F';
+    if (abbr === 'KC') return '#D90429';
+    if (abbr === 'DEN') return '#EA580C';
+    if (abbr === 'JAX') return '#027A8B';
     if (abbr === 'CIN') return '#E04D12';
-    if (abbr === 'PIT') return '#B88A1E';
+    if (abbr === 'PIT') return '#C2850A';
     if (abbr === 'CHI') return '#0B162A';
-    if (abbr === 'DET') return '#0076B6';
-    if (abbr === 'SEA') return '#0F7B4D';
-    return TEAM_META_MAP[abbr]?.primaryColor || '#41506B';
+    if (abbr === 'DET') return '#0284C7';
+    if (abbr === 'SEA') return '#059669';
+    return TEAM_META_MAP[abbr]?.primaryColor || '#3B4A66';
   }
 
   function teamNickname(abbr, fallbackName) {
@@ -5773,18 +6162,43 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     }
   ];
 
+  const LENS_ORDER = ['arch', 'xray', 'aero', 'gameday', 'blizzard'];
+  const LENS_ALIAS = {
+    architectural: 'arch',
+    'x-ray': 'xray',
+    aerodynamics: 'aero',
+    gameday_pulse: 'gameday',
+    'gameday-pulse': 'gameday',
+    snow_blizzard: 'blizzard',
+    'snow-blizzard': 'blizzard',
+    snow: 'blizzard'
+  };
+  const LENS_META = {
+    arch:     { num: '01/05', title: 'ARCHITECTURAL' },
+    xray:     { num: '02/05', title: 'X-RAY BOWL' },
+    aero:     { num: '03/05', title: 'AERODYNAMICS' },
+    gameday:  { num: '04/05', title: 'GAMEDAY PULSE' },
+    blizzard: { num: '05/05', title: 'SNOW BLIZZARD' }
+  };
   const LENS_POSES = {
-    arch: { yaw: -0.58, pitch: 0.58 },
-    xray: { yaw: -0.46, pitch: 0.64 },
-    aero: { yaw: -0.78, pitch: 0.52 }
+    arch:     { yaw: -0.58, pitch: 0.58 },
+    xray:     { yaw: -0.46, pitch: 0.64 },
+    aero:     { yaw: -0.78, pitch: 0.52 },
+    gameday:  { yaw: -0.94, pitch: 0.56 },
+    blizzard: { yaw: -0.68, pitch: 0.55 }
   };
 
   const Highmark3D = {
     canvas: document.getElementById('topo-canvas'),
     wrap: document.getElementById('topo-wrap'),
+    toolbarEl: document.getElementById('hm-toolbar'),
+    modeTagEl: document.getElementById('hm-mode-tag'),
     telemetryEl: document.getElementById('hm-telemetry'),
+    autoBtnEl: document.getElementById('hm-auto-toggle'),
+    autoLblEl: document.getElementById('hm-auto-label'),
     pinCardEl: document.getElementById('hm-pin-card'),
     resetBtn: document.getElementById('hm-reset-btn'),
+    lensBtns: [],
     pinEls: [],
     ctx: null,
     w: 0,
@@ -5804,6 +6218,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     pointer: { x: -999, y: -999, active: false },
     xrayMix: 0,
     aeroMix: 0,
+    gamedayMix: 0,
+    blizzardMix: 0,
+    cycleDuration: 6.0,
+    autoCycleEnabled: true,
+    autoCycleElapsed: 0,
+    gamedayPassTimer: 0,
+    gamedaySteamTimer: 0,
+    blizzardMeltTimer: 0,
     time: 0,
     tdPulse: 0,
     activeMilestone: null,
@@ -5812,6 +6234,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     ringSegs: 48,
     ring: [],
     streams: [],
+    blizzFlakes: [],
+    blizzSwirls: [],
+    meltSparks: [],
     passes: [],
     ripples: [],
     steam: [],
@@ -5822,6 +6247,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       if (!this.canvas || !this.wrap) return;
       this.ctx = this.canvas.getContext('2d');
       this.pinEls = Array.from(this.wrap.querySelectorAll('.hm-pin'));
+      this.lensBtns = Array.from(document.querySelectorAll('#hm-lens-switch [data-hm-lens]'));
+      this.autoCycleEnabled = !REDUCED_MOTION;
+      this.autoCycleElapsed = 0;
       this.buildRingTable();
       this.seedStreams();
       this.updateFromState();
@@ -5842,6 +6270,12 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         this.lastPtr = { x: e.clientX, y: e.clientY };
         this.velYaw = 0;
         this.wrap.setPointerCapture?.(e.pointerId);
+        this.syncAutoUI();
+      });
+
+      this.wrap.addEventListener('pointerenter', () => {
+        this.pointer.active = true;
+        this.syncAutoUI();
       });
 
       this.wrap.addEventListener('pointermove', (e) => {
@@ -5872,21 +6306,29 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const wasClick = !this.dragMoved;
         this.dragging = false;
         this.wrap.releasePointerCapture?.(e.pointerId);
+        this.syncAutoUI();
         if (wasClick && !e.target.closest('.hm-pin')) {
-          this.launchSpiralPass();
+          this.launchSpiralPass(false);
         }
       });
 
       this.wrap.addEventListener('pointerleave', () => {
         this.pointer.active = false;
+        this.syncAutoUI();
       });
 
-      // Architectural Lens Switcher
+      // 5-Mode Stadium Lens Switcher (manual click pauses auto-cycle immediately)
       document.getElementById('hm-lens-switch')?.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-hm-lens]');
         if (!btn) return;
         SoundEngine.switchClick();
-        this.setLens(btn.dataset.hmLens, !STATE.activeStadiumPin);
+        this.setLens(btn.dataset.hmLens, !STATE.activeStadiumPin, { manual: true });
+      });
+
+      // Sleek AUTO / PAUSED Toggle Button
+      this.autoBtnEl?.addEventListener('click', () => {
+        SoundEngine.switchClick();
+        this.toggleAutoCycle();
       });
 
       // 5 Clickable Architectural Pins
@@ -5899,7 +6341,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         });
       });
 
-      // Floating Micro-Card internal close & jump buttons
+      // Docked Pin Micro-Card internal close & jump buttons
       this.pinCardEl?.addEventListener('click', (e) => {
         if (e.target.closest('.hm-pc-close')) {
           SoundEngine.switchClick();
@@ -5920,13 +6362,79 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
           this.visible = entries[0].isIntersecting;
+          this.syncAutoUI();
           this.syncMotion();
         }, { threshold: 0.05 }).observe(this.wrap);
       }
 
       // Guarantee crisp cold-boot first frame regardless of motion setting
+      this.syncAutoUI();
+      this.updateTelemetry();
       this.draw(0);
       this.syncMotion();
+    },
+
+    isAutoCyclePaused() {
+      return (
+        !this.autoCycleEnabled ||
+        REDUCED_MOTION ||
+        !this.visible ||
+        document.hidden ||
+        this.dragging ||
+        this.pointer.active ||
+        STATE.activeStadiumPin !== null ||
+        STATE.sheet.open
+      );
+    },
+
+    setAutoCycle(enabled) {
+      this.autoCycleEnabled = Boolean(enabled) && !REDUCED_MOTION;
+      if (this.autoCycleEnabled) {
+        this.autoCycleElapsed = 0;
+      }
+      this.syncAutoUI();
+      this.syncMotion();
+    },
+
+    toggleAutoCycle() {
+      if (REDUCED_MOTION) {
+        this.autoCycleEnabled = false;
+        this.syncAutoUI();
+        showToast('Reduced motion active — select any 3D stadium mode manually');
+        return;
+      }
+      this.setAutoCycle(!this.autoCycleEnabled);
+      showToast(this.autoCycleEnabled ? '3D Stadium auto-cycle resumed (5 modes)' : '3D Stadium auto-cycle paused');
+    },
+
+    syncAutoUI() {
+      const enabled = this.autoCycleEnabled && !REDUCED_MOTION;
+      const holding = enabled && this.isAutoCyclePaused();
+      if (this.autoBtnEl) {
+        this.autoBtnEl.setAttribute('aria-pressed', String(enabled));
+        this.autoBtnEl.classList.toggle('is-hold', holding);
+        this.autoBtnEl.title = !enabled
+          ? 'Auto-cycle paused — click to resume cycling all 5 stadium modes'
+          : (holding ? 'Auto-cycle holding while inspecting — resumes automatically' : 'Auto-cycling every 6s — click to pause');
+      }
+      if (this.autoLblEl) {
+        this.autoLblEl.textContent = enabled ? 'AUTO' : 'PAUSED';
+      }
+      this.updateProgressBar();
+    },
+
+    updateProgressBar() {
+      const enabled = this.autoCycleEnabled && !REDUCED_MOTION;
+      const pct = enabled ? Math.max(0, Math.min(1, this.autoCycleElapsed / this.cycleDuration)) : 0;
+      for (let i = 0; i < this.lensBtns.length; i++) {
+        const b = this.lensBtns[i];
+        const act = b.dataset.hmLens === STATE.stadiumLens;
+        b.classList.toggle('is-cycling', act && enabled);
+        const bar = b.querySelector('.hm-lens-progress');
+        if (bar) {
+          bar.style.transform = `scaleX(${act && enabled ? pct.toFixed(4) : '0'})`;
+        }
+      }
     },
 
     buildRingTable() {
@@ -5971,31 +6479,55 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     },
 
     updateResetBtn() {
-      const show = this.userMoved || STATE.activeStadiumPin !== null || STATE.stadiumLens !== 'arch';
+      const show = this.userMoved || STATE.activeStadiumPin !== null || !this.autoCycleEnabled;
       this.resetBtn?.classList.toggle('visible', show);
     },
 
-    setLens(lens, moveCamera = true) {
-      if (!LENS_POSES[lens]) lens = 'arch';
-      STATE.stadiumLens = lens;
-      document.querySelectorAll('#hm-lens-switch [data-hm-lens]').forEach((b) => {
-        const act = b.dataset.hmLens === lens;
+    setLens(lens, moveCamera = true, opts = {}) {
+      const norm = LENS_ALIAS[String(lens || '').toLowerCase()] || lens;
+      const key = LENS_POSES[norm] ? norm : 'arch';
+      const isFromAuto = typeof opts === 'boolean' ? opts : Boolean(opts?.fromAuto);
+      const isManual = Boolean(opts?.manual) || (!isFromAuto && !opts?.preserveAuto);
+
+      if (isManual) {
+        this.autoCycleEnabled = false;
+      }
+      this.autoCycleElapsed = 0;
+
+      STATE.stadiumLens = key;
+      if (this.toolbarEl) this.toolbarEl.dataset.mode = key;
+      if (this.modeTagEl && LENS_META[key]) {
+        this.modeTagEl.textContent = `${LENS_META[key].num} · ${LENS_META[key].title}`;
+      }
+      this.lensBtns.forEach((b) => {
+        const act = b.dataset.hmLens === key;
         b.classList.toggle('active', act);
         b.setAttribute('aria-selected', String(act));
       });
-      if (moveCamera && LENS_POSES[lens]) {
-        this.targetYaw = LENS_POSES[lens].yaw;
-        this.targetPitch = LENS_POSES[lens].pitch;
+
+      if (moveCamera && LENS_POSES[key]) {
+        this.targetYaw = LENS_POSES[key].yaw;
+        this.targetPitch = LENS_POSES[key].pitch;
         this.velYaw = 0;
       }
+
+      if (key === 'gameday') {
+        this.gamedayPassTimer = 1.45; // Launch a deep spiral TD arc shortly after entering Gameday Pulse!
+        this.gamedaySteamTimer = 0.25;
+        this.spawnBisonSteam(true);
+      }
+
       if (REDUCED_MOTION) {
-        this.xrayMix = lens === 'xray' ? 1 : 0;
-        this.aeroMix = lens === 'aero' ? 1 : 0;
+        this.xrayMix = key === 'xray' ? 1 : 0;
+        this.aeroMix = key === 'aero' ? 1 : 0;
+        this.gamedayMix = key === 'gameday' ? 1 : 0;
+        this.blizzardMix = key === 'blizzard' ? 1 : 0;
         if (moveCamera) {
           this.yaw = this.targetYaw;
           this.pitch = this.targetPitch;
         }
       }
+      this.syncAutoUI();
       this.updateTelemetry();
       this.updateResetBtn();
       this.draw(0);
@@ -6008,13 +6540,15 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       });
       if (!pinId) {
         this.pinCardEl?.classList.remove('visible');
+        this.syncAutoUI();
         this.updateResetBtn();
         if (REDUCED_MOTION) this.draw(0);
         return;
       }
       const pin = STADIUM_PINS.find((p) => p.id === pinId);
       if (!pin) return;
-      this.setLens(pin.lens, false);
+      // Preserve user's auto-cycle preference: opening a pin smart-pauses via activeStadiumPin !== null
+      this.setLens(pin.lens, false, { preserveAuto: true });
       this.targetYaw = pin.yaw;
       this.targetPitch = pin.pitch;
       this.velYaw = 0;
@@ -6036,6 +6570,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           </div>`;
         this.pinCardEl.classList.add('visible');
       }
+      this.syncAutoUI();
       this.updateResetBtn();
       if (REDUCED_MOTION) this.draw(0);
     },
@@ -6044,7 +6579,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       this.userMoved = false;
       this.velYaw = 0;
       this.selectPin(null);
-      this.setLens('arch', true);
+      this.autoCycleEnabled = !REDUCED_MOTION;
+      this.autoCycleElapsed = 0;
+      this.setLens('arch', true, { preserveAuto: true });
       this.targetYaw = LENS_POSES.arch.yaw;
       this.targetPitch = LENS_POSES.arch.pitch;
       if (REDUCED_MOTION) {
@@ -6052,8 +6589,11 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         this.pitch = this.targetPitch;
         this.xrayMix = 0;
         this.aeroMix = 0;
+        this.gamedayMix = 0;
+        this.blizzardMix = 0;
         this.draw(0);
       }
+      this.syncAutoUI();
       this.updateResetBtn();
     },
 
@@ -6096,7 +6636,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       if (!this.telemetryEl) return;
       const lens = STATE.stadiumLens;
       const b = STATE.simResult.bills;
-      this.telemetryEl.classList.toggle('is-aero', lens === 'aero');
+      this.telemetryEl.classList.remove('is-xray', 'is-aero', 'is-gameday', 'is-blizzard');
+      if (lens !== 'arch') this.telemetryEl.classList.add(`is-${lens}`);
+
       if (lens === 'aero') {
         const m = this.getAeroMetrics();
         this.telemetryEl.innerHTML = m.windMph === 0
@@ -6106,6 +6648,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       }
       if (lens === 'xray') {
         this.telemetryEl.innerHTML = `<strong>12 FT</strong> PROXIMITY · 3 TIERS · <strong>${b.sbWinPct.toFixed(1)}%</strong> LXI ARC`;
+        return;
+      }
+      if (lens === 'gameday') {
+        this.telemetryEl.innerHTML = `<strong>60,644 FANS</strong> · CROWD WAVE · BISON STEAM · TD ARCS`;
+        return;
+      }
+      if (lens === 'blizzard') {
+        this.telemetryEl.innerHTML = `<strong>LAKE-EFFECT</strong> · 95+ IN/YR MELT RING · <strong>62°F</strong> CLEAR TURF`;
         return;
       }
       const m = this.activeMilestone;
@@ -6124,20 +6674,20 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       // 3D season & playoff drive arcs rendered inside the exposed bowl in X-Ray mode
       this.driveArcs = [
         { sx: -0.46, sz: -0.14, ex: 0.42, ez: 0.10, peak: 0.24, color: '#00338D', dashed: false, label: 'WK2 DET' },
-        { sx: -0.40, sz: 0.14, ex: 0.45, ez: -0.06, peak: 0.28, color: '#0046C7', dashed: false, label: 'WK8 BAL' },
-        { sx: -0.32, sz: -0.05, ex: 0.50, ez: 0.02, peak: 0.30, color: '#0F7B4D', dashed: false, label: 'WK12 KC 57YD' },
-        { sx: -0.48, sz: 0.08, ex: 0.52, ez: -0.12, peak: 0.34, color: '#C60C30', dashed: false, label: 'WK15 CHI' },
+        { sx: -0.40, sz: 0.14, ex: 0.45, ez: -0.06, peak: 0.28, color: '#004CE8', dashed: false, label: 'WK8 BAL' },
+        { sx: -0.32, sz: -0.05, ex: 0.50, ez: 0.02, peak: 0.30, color: '#059669', dashed: false, label: 'WK12 KC 57YD' },
+        { sx: -0.48, sz: 0.08, ex: 0.52, ez: -0.12, peak: 0.34, color: '#D90429', dashed: false, label: 'WK15 CHI' },
         {
           sx: -0.42, sz: -0.10, ex: 0.46, ez: 0.14,
           peak: ov.wk16_BUF_DEN === 'home' ? 0.18 : 0.32,
-          color: ov.wk16_BUF_DEN === 'away' ? '#0F7B4D' : ov.wk16_BUF_DEN === 'home' ? '#C60C30' : '#0046C7',
+          color: ov.wk16_BUF_DEN === 'away' ? '#059669' : ov.wk16_BUF_DEN === 'home' ? '#D90429' : '#004CE8',
           dashed: !ov.wk16_BUF_DEN,
           label: 'WK16-18'
         },
         {
           sx: -0.18, sz: 0.0, ex: 0.55, ez: 0.0,
           peak: 0.36 + (STATE.simResult.bills.sbWinPct / 45) * 0.36,
-          color: '#D4AF37',
+          color: '#D99B00',
           dashed: false,
           isLombardi: true,
           label: `LXI ${STATE.simResult.bills.sbWinPct.toFixed(1)}%`
@@ -6156,19 +6706,44 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           yBase: 0.08 + Math.random() * 0.46,
           len: 0.20 + Math.random() * 0.24,
           spd: 0.55 + Math.random() * 0.48,
-          alpha: 0.18 + Math.random() * 0.32,
+          alpha: 0.22 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      // Snow Blizzard diagonal streaks & Lake-Effect gust swirls
+      this.blizzFlakes = [];
+      for (let i = 0; i < 96; i++) {
+        this.blizzFlakes.push({
+          x: -1.35 + Math.random() * 2.75,
+          y: 0.10 + Math.random() * 0.85,
+          z: -1.55 + Math.random() * 3.10,
+          spd: 1.05 + Math.random() * 0.78,
+          len: 0.12 + Math.random() * 0.14,
+          r: 1.25 + Math.random() * 1.45,
+          alpha: 0.42 + Math.random() * 0.44,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      this.blizzSwirls = [];
+      for (let i = 0; i < 18; i++) {
+        this.blizzSwirls.push({
+          x: -1.15 + Math.random() * 2.35,
+          z: -1.35 + Math.random() * 2.60,
+          y: 0.36 + Math.random() * 0.42,
+          spd: 0.72 + Math.random() * 0.45,
+          amp: 0.05 + Math.random() * 0.06,
           phase: Math.random() * Math.PI * 2
         });
       }
     },
 
-    launchSpiralPass() {
-      SoundEngine.passWhoosh();
+    launchSpiralPass(silent = false) {
+      if (!silent) SoundEngine.passWhoosh();
       const targets = [
-        { ex: 0.53, ez: -0.10 },
-        { ex: 0.54, ez: 0.11 },
-        { ex: 0.44, ez: 0.02 },
-        { ex: 0.52, ez: 0.0 }
+        { ex: 0.54, ez: -0.11 },
+        { ex: 0.54, ez: 0.12 },
+        { ex: 0.46, ez: 0.02 },
+        { ex: 0.53, ez: 0.0 }
       ];
       const t = targets[Math.floor(Math.random() * targets.length)];
       this.passes.push({
@@ -6177,27 +6752,38 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         sz: (Math.random() - 0.5) * 0.10,
         ex: t.ex,
         ez: t.ez,
-        peak: 0.30 + Math.random() * 0.10
+        peak: 0.42 + Math.random() * 0.10
       });
       if (REDUCED_MOTION) {
-        this.ripples.push({ x: t.ex, z: t.ez, r: 0.11, alpha: 0.78 });
+        this.ripples.push({ x: t.ex, z: t.ez, r: 0.11, alpha: 0.82 });
         this.tdPulse = 0.85;
         this.draw(0);
       }
     },
 
-    spawnBisonSteam() {
-      for (let i = 0; i < 10; i++) {
-        this.steam.push({
-          x: 1.21 + (Math.random() - 0.5) * 0.10,
-          y: 0.09 + Math.random() * 0.04,
-          z: (Math.random() - 0.5) * 0.12,
-          vy: 0.08 + Math.random() * 0.07,
-          vx: 0.03 + Math.random() * 0.04,
-          r: 2.5 + Math.random() * 3.5,
-          alpha: 0.65
-        });
-      }
+    spawnBisonSteam(allThree = false) {
+      const sources = allThree
+        ? [
+            { x: 1.22, z: 0.0, y: 0.10 },
+            { x: 1.16, z: -0.085, y: 0.075 },
+            { x: 1.16, z: 0.085, y: 0.075 }
+          ]
+        : [{ x: 1.21, z: 0.0, y: 0.095 }];
+      const count = allThree ? 3 : 10;
+      sources.forEach((src) => {
+        for (let i = 0; i < count; i++) {
+          if (this.steam.length > 42) break;
+          this.steam.push({
+            x: src.x + (Math.random() - 0.5) * 0.05,
+            y: src.y + Math.random() * 0.03,
+            z: src.z + (Math.random() - 0.5) * 0.05,
+            vy: 0.09 + Math.random() * 0.07,
+            vx: 0.025 + Math.random() * 0.035,
+            r: 2.6 + Math.random() * 3.4,
+            alpha: 0.78
+          });
+        }
+      });
     },
 
     // Exact right-handed 3D camera projection (+X North, +Z East, +Y Up; +zCam away from viewer)
@@ -6225,12 +6811,12 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     shadeRGB(rgb, nx, ny, nz, alpha = 1) {
       const L = this.sun;
       const dot = nx * L.x + ny * L.y + nz * L.z;
-      const lit = 0.68 + 0.34 * Math.max(0, Math.min(1, dot * 0.58 + 0.42));
-      // Blend cool snow-paper sky bounce on shadowed faces so model stays architectural & bright
-      const shadowMix = Math.max(0, 1 - lit) * 0.35;
-      const r = Math.min(255, Math.round(rgb[0] * lit + 188 * shadowMix));
+      const lit = 0.66 + 0.36 * Math.max(0, Math.min(1, dot * 0.58 + 0.42));
+      // Blend crisp cool snow-paper sky bounce on shadowed faces for vivid daylight architectural contrast
+      const shadowMix = Math.max(0, 1 - lit) * 0.32;
+      const r = Math.min(255, Math.round(rgb[0] * lit + 186 * shadowMix));
       const g = Math.min(255, Math.round(rgb[1] * lit + 206 * shadowMix));
-      const b = Math.min(255, Math.round(rgb[2] * lit + 232 * shadowMix));
+      const b = Math.min(255, Math.round(rgb[2] * lit + 236 * shadowMix));
       return alpha >= 0.995 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
     },
 
@@ -6269,7 +6855,21 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       this.time += dt;
       if (this.tdPulse > 0) this.tdPulse = Math.max(0, this.tdPulse - dt * 1.15);
 
-      // Smooth camera inertia & lens transition interpolation
+      // Auto-Cycle Choreography (6s smooth progression; smart pauses on hover/drag/pin/reduced-motion)
+      if (dt > 0) {
+        if (!this.isAutoCyclePaused()) {
+          this.autoCycleElapsed += dt;
+          if (this.autoCycleElapsed >= this.cycleDuration) {
+            this.autoCycleElapsed = 0;
+            const curIdx = LENS_ORDER.indexOf(STATE.stadiumLens);
+            const nextLens = LENS_ORDER[(curIdx + 1) % LENS_ORDER.length];
+            this.setLens(nextLens, !this.userMoved, { fromAuto: true });
+          }
+        }
+        this.updateProgressBar();
+      }
+
+      // Smooth camera inertia & 5-mode transition interpolation
       const lerp = REDUCED_MOTION ? 1 : Math.min((dt || 0.016) * 7.2, 1);
       if (!this.dragging && dt > 0) {
         this.targetYaw += this.velYaw * dt;
@@ -6285,30 +6885,66 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
 
       const tXray = STATE.stadiumLens === 'xray' ? 1 : 0;
       const tAero = STATE.stadiumLens === 'aero' ? 1 : 0;
-      const lensLerp = REDUCED_MOTION ? 1 : Math.min((dt || 0.016) * 5.8, 1);
+      const tGame = STATE.stadiumLens === 'gameday' ? 1 : 0;
+      const tBliz = STATE.stadiumLens === 'blizzard' ? 1 : 0;
+      const lensLerp = REDUCED_MOTION ? 1 : Math.min((dt || 0.016) * 5.6, 1);
       this.xrayMix += (tXray - this.xrayMix) * lensLerp;
       this.aeroMix += (tAero - this.aeroMix) * lensLerp;
+      this.gamedayMix += (tGame - this.gamedayMix) * lensLerp;
+      this.blizzardMix += (tBliz - this.blizzardMix) * lensLerp;
+
+      // Gameday Pulse periodic live triggers: bison steam + Josh Allen deep spiral TD arcs
+      if (this.gamedayMix > 0.4 && dt > 0) {
+        this.gamedaySteamTimer += dt;
+        if (this.gamedaySteamTimer >= 0.36) {
+          this.gamedaySteamTimer = 0;
+          this.spawnBisonSteam(true);
+        }
+        this.gamedayPassTimer += dt;
+        if (this.gamedayPassTimer >= 2.05 && this.passes.length < 2) {
+          this.gamedayPassTimer = 0;
+          this.launchSpiralPass(true);
+        }
+      }
+
+      // Blizzard roof melt spark triggers along canopy valley
+      if (this.blizzardMix > 0.4 && dt > 0) {
+        this.blizzardMeltTimer += dt;
+        if (this.blizzardMeltTimer >= 0.22 && this.meltSparks.length < 18) {
+          this.blizzardMeltTimer = 0;
+          const segIdx = Math.floor(Math.random() * this.ringSegs);
+          this.meltSparks.push({ idx: segIdx, r: 1.5, alpha: 0.92 });
+        }
+      }
 
       ctx.clearRect(0, 0, this.w, this.h);
 
       /* ================================================================
-         PASS 1: GROUND SHADOW, DRAFTING COMPASS, PLAZA PAD & HEATED TURF
+         PASS 1: GROUND SHADOW, COMPASS, PLAZA PAD & VIVID HEATED TURF
          ================================================================ */
       const N = this.ringSegs;
       const ring = this.ring;
+      const gm = this.gamedayMix;
+      const bm = this.blizzardMix;
+      const thermalMix = Math.max(this.aeroMix, bm);
 
-      // 1a. Soft multi-layer ambient contact shadow directly on #F7F8FC paper
+      // 1a. Soft multi-layer ambient contact shadow directly on #F7F8FC paper (mode-tinted halo!)
       const shadowOuter = ring.map((r) => this.project(r.sx * 1.24 + 0.04, 0, r.sz * 0.92 + 0.03));
       const shadowInner = ring.map((r) => this.project(r.sx * 1.10 + 0.02, 0, r.sz * 0.79 + 0.01));
-      this.drawPoly(ctx, shadowOuter, 'rgba(0, 51, 141, 0.045)');
-      this.drawPoly(ctx, shadowInner, 'rgba(10, 15, 30, 0.082)');
+      const outerShadowCol = gm > 0.25
+        ? `rgba(217, 4, 41, ${(0.045 + 0.035 * gm).toFixed(3)})`
+        : bm > 0.25
+          ? `rgba(2, 132, 199, ${(0.055 + 0.035 * bm).toFixed(3)})`
+          : 'rgba(0, 76, 232, 0.055)';
+      this.drawPoly(ctx, shadowOuter, outerShadowCol);
+      this.drawPoly(ctx, shadowInner, 'rgba(10, 15, 30, 0.092)');
 
-      // 1b. Architectural drafting compass hairlines & Lake Erie wind vector
+      // 1b. Subtle orientation axes & Lake Erie WSW wind vector
       const axisPts = [
         [this.project(-1.38, 0, 0), this.project(1.44, 0, 0)],
         [this.project(0, 0, -1.06), this.project(0, 0, 1.04)]
       ];
-      ctx.strokeStyle = 'rgba(10, 15, 30, 0.09)';
+      ctx.strokeStyle = bm > 0.25 ? 'rgba(2, 132, 199, 0.16)' : 'rgba(10, 15, 30, 0.09)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       axisPts.forEach(([a, b]) => {
@@ -6317,7 +6953,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       ctx.setLineDash([]);
 
       ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillStyle = 'rgba(10, 15, 30, 0.34)';
+      ctx.fillStyle = 'rgba(10, 15, 30, 0.36)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const clampX = (v, pad = 14) => Math.max(pad, Math.min(this.w - pad, v));
@@ -6331,8 +6967,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
 
       // Prevailing Lake Erie WSW arrow on ground plane
       const wA = this.project(-0.34, 0.01, -1.04), wB = this.project(-0.14, 0.01, -0.88);
-      ctx.strokeStyle = this.aeroMix > 0.2 ? 'rgba(0, 70, 199, 0.55)' : 'rgba(0, 51, 141, 0.26)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = thermalMix > 0.2 ? 'rgba(2, 132, 199, 0.72)' : 'rgba(0, 51, 141, 0.28)';
+      ctx.lineWidth = thermalMix > 0.2 ? 1.55 : 1.2;
       ctx.beginPath(); ctx.moveTo(wA.x, wA.y); ctx.lineTo(wB.x, wB.y); ctx.stroke();
       const wAng = Math.atan2(wB.y - wA.y, wB.x - wA.x);
       ctx.beginPath();
@@ -6342,37 +6978,38 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       ctx.lineTo(wB.x - Math.cos(wAng + 0.5) * 6, wB.y - Math.sin(wAng + 0.5) * 6);
       ctx.stroke();
       const wLbl = this.project(-0.36, 0.01, -1.09);
-      const wLblX = Math.max(48, Math.min(this.w - 48, wLbl.x));
-      ctx.fillStyle = this.aeroMix > 0.2 ? 'rgba(0, 70, 199, 0.78)' : 'rgba(10, 15, 30, 0.34)';
+      const wLblX = Math.max(52, Math.min(this.w - 52, wLbl.x));
+      ctx.fillStyle = thermalMix > 0.2 ? 'rgba(3, 105, 161, 0.88)' : 'rgba(10, 15, 30, 0.36)';
       ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillText('LAKE ERIE WSW', wLblX, wLbl.y);
+      ctx.fillText(bm > 0.35 ? 'LAKE-EFFECT WSW' : 'LAKE ERIE WSW', wLblX, wLbl.y);
 
-      // 1c. Family Circle North Granite Plaza Pad
+      // 1c. Family Circle North Granite Plaza Pad (icy frost tint in Blizzard, Royal glow in Gameday)
       const plazaPts = [];
       for (let i = 0; i < 20; i++) {
         const a = (i / 20) * Math.PI * 2;
         plazaPts.push(this.project(1.20 + Math.cos(a) * 0.18, 0.004, Math.sin(a) * 0.19));
       }
-      this.drawPoly(ctx, plazaPts, '#EEF3FB', 'rgba(10, 15, 30, 0.18)', 0.9);
+      const plazaFill = bm > 0.35 ? '#E1F0FC' : gm > 0.35 ? '#E6EEFD' : '#EEF3FB';
+      const plazaEdge = gm > 0.35 ? 'rgba(217, 4, 41, 0.42)' : bm > 0.35 ? 'rgba(2, 132, 199, 0.45)' : 'rgba(10, 15, 30, 0.20)';
+      this.drawPoly(ctx, plazaPts, plazaFill, plazaEdge, 1.0);
       const plazaInner = [];
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * Math.PI * 2;
         plazaInner.push(this.project(1.20 + Math.cos(a) * 0.11, 0.005, Math.sin(a) * 0.11));
       }
-      this.drawPoly(ctx, plazaInner, 'rgba(0, 51, 141, 0.06)', 'rgba(0, 51, 141, 0.22)', 0.8);
+      this.drawPoly(ctx, plazaInner, gm > 0.35 ? 'rgba(217, 4, 41, 0.12)' : 'rgba(0, 76, 232, 0.09)', 'rgba(0, 51, 141, 0.28)', 0.9);
 
-      // 1d. Heated Natural Kentucky Bluegrass Playing Field
+      // 1d. Vivid Heated Natural Kentucky Bluegrass Playing Field (Always lush emerald — even in Snow Blizzard!)
       const fieldY = 0.008;
-      // Outer turf apron
       const apron = [
         this.project(-0.67, fieldY - 0.002, -0.34),
         this.project(0.67, fieldY - 0.002, -0.34),
         this.project(0.67, fieldY - 0.002, 0.34),
         this.project(-0.67, fieldY - 0.002, 0.34)
       ];
-      this.drawPoly(ctx, apron, '#266A43');
+      this.drawPoly(ctx, apron, '#0F6E3E');
 
-      // 10 Alternating 10-yard mowed emerald grass stripes
+      // 10 Alternating 10-yard vivid mowed emerald bluegrass stripes
       for (let k = 0; k < 10; k++) {
         const x0 = -0.50 + k * 0.10;
         const x1 = x0 + 0.10;
@@ -6382,10 +7019,10 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           this.project(x1, fieldY, 0.27),
           this.project(x0, fieldY, 0.27)
         ];
-        this.drawPoly(ctx, band, k % 2 === 0 ? '#2E7D50' : '#39905E');
+        this.drawPoly(ctx, band, k % 2 === 0 ? '#148F52' : '#1DAA63');
       }
 
-      // Bills Royal Endzones (South: BUFFALO, North: BILLS)
+      // Punchy Bills Royal Endzones (South: BUFFALO, North: BILLS) with Charging Red trim
       const ezSouth = [
         this.project(-0.60, fieldY, -0.27),
         this.project(-0.50, fieldY, -0.27),
@@ -6398,25 +7035,25 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         this.project(0.60, fieldY, 0.27),
         this.project(0.50, fieldY, 0.27)
       ];
-      this.drawPoly(ctx, ezSouth, '#00338D', 'rgba(255,255,255,0.6)', 0.9);
-      this.drawPoly(ctx, ezNorth, '#00338D', 'rgba(255,255,255,0.6)', 0.9);
+      const ezColor = (this.tdPulse > 0.25 && gm > 0.3) ? '#D90429' : '#0038A8';
+      this.drawPoly(ctx, ezSouth, ezColor, 'rgba(255,255,255,0.82)', 1.0);
+      this.drawPoly(ctx, ezNorth, ezColor, 'rgba(255,255,255,0.82)', 1.0);
 
-      // Yard lines + hash marks + outer field boundary
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.80)';
+      // Yard lines + hash marks + crisp outer boundary
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
       for (let k = 0; k <= 10; k++) {
         const gx = -0.50 + k * 0.10;
         const a = this.project(gx, fieldY + 0.001, -0.27);
         const b = this.project(gx, fieldY + 0.001, 0.27);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-        ctx.lineWidth = k === 5 ? 1.5 : 0.85;
+        ctx.lineWidth = k === 5 ? 1.7 : 0.9;
         ctx.stroke();
         if (k < 10) {
-          // Hash ticks
           [-0.08, 0.08].forEach((hz) => {
             const h1 = this.project(gx + 0.05, fieldY + 0.001, hz - 0.015);
             const h2 = this.project(gx + 0.05, fieldY + 0.001, hz + 0.015);
             ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y);
-            ctx.lineWidth = 0.7;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           });
         }
@@ -6427,9 +7064,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         this.project(0.60, fieldY + 0.001, 0.27),
         this.project(-0.60, fieldY + 0.001, 0.27)
       ];
-      this.drawPoly(ctx, fieldOutline, null, 'rgba(255, 255, 255, 0.88)', 1.25);
+      this.drawPoly(ctx, fieldOutline, null, 'rgba(255, 255, 255, 0.94)', 1.35);
 
-      // Endzone projected stencil labels (oriented along endzone axis)
+      // Endzone projected stencil labels
       const drawEzText = (cx, text) => {
         const pC = this.project(cx, fieldY + 0.002, 0);
         const pU = this.project(cx, fieldY + 0.002, 0.12);
@@ -6437,8 +7074,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         ctx.save();
         ctx.translate(pC.x, pC.y);
         ctx.rotate(ang);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
-        ctx.font = `800 ${Math.max(6, Math.round(pC.scale * 0.044))}px system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.max(6, Math.round(pC.scale * 0.045))}px system-ui, -apple-system, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(text, 0, 0);
@@ -6453,21 +7090,21 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         [0.095, -0.015], [0.075, 0.045], [0.035, 0.04], [0.02, 0.075],
         [-0.015, 0.042], [-0.045, 0.072]
       ].map(([bx, bz]) => this.project(bx, fieldY + 0.003, bz));
-      this.drawPoly(ctx, buffPoly, '#00338D', 'rgba(255,255,255,0.9)', 1.0);
+      this.drawPoly(ctx, buffPoly, '#00338D', '#FFFFFF', 1.15);
       const swA = this.project(-0.095, fieldY + 0.004, 0.015);
       const swB = this.project(0.105, fieldY + 0.004, -0.025);
       ctx.beginPath(); ctx.moveTo(swA.x, swA.y); ctx.lineTo(swB.x, swB.y);
-      ctx.strokeStyle = '#C60C30';
-      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = '#D90429';
+      ctx.lineWidth = 2.3;
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // Aerodynamics Lens: Glowing Sub-Turf Hydronic Heating Coils
-      if (this.aeroMix > 0.03) {
-        const pulse = 0.78 + 0.22 * Math.sin(this.time * 3.2);
+      // Aerodynamics & Snow Blizzard: Glowing 62°F Sub-Turf Hydronic Heating Coils + Warm Shimmer
+      if (thermalMix > 0.03) {
+        const pulse = 0.78 + 0.22 * Math.sin(this.time * 3.4);
         ctx.save();
-        ctx.strokeStyle = `rgba(232, 106, 23, ${(0.58 * this.aeroMix * pulse).toFixed(3)})`;
-        ctx.lineWidth = 1.35;
+        ctx.strokeStyle = `rgba(234, 88, 12, ${(0.68 * thermalMix * pulse).toFixed(3)})`;
+        ctx.lineWidth = bm > 0.25 ? 1.75 : 1.4;
         ctx.beginPath();
         for (let i = 0; i <= 10; i++) {
           const x = -0.46 + (i / 10) * 0.92;
@@ -6478,10 +7115,27 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           ctx.lineTo(pB.x, pB.y);
         }
         ctx.stroke();
+
+        // Subtle warm thermal wisps rising off clear 62°F grass in Blizzard mode
+        if (bm > 0.2) {
+          ctx.strokeStyle = `rgba(245, 158, 11, ${(0.42 * bm).toFixed(2)})`;
+          ctx.lineWidth = 1.25;
+          for (let w = 0; w < 6; w++) {
+            const wx = -0.35 + w * 0.14;
+            const wz = Math.sin(w * 2.1) * 0.11;
+            const base = this.project(wx, fieldY + 0.01, wz);
+            const mid = this.project(wx + Math.sin(this.time * 3 + w) * 0.025, fieldY + 0.06, wz + 0.02);
+            const top = this.project(wx - Math.sin(this.time * 3 + w) * 0.02, fieldY + 0.11, wz + 0.04);
+            ctx.beginPath();
+            ctx.moveTo(base.x, base.y);
+            ctx.quadraticCurveTo(mid.x, mid.y, top.x, top.y);
+            ctx.stroke();
+          }
+        }
         ctx.restore();
       }
 
-      // Crisp 3D Yellow Goalposts at both endzones
+      // Crisp 3D Lombardi Gold Goalposts at both endzones
       [-0.59, 0.59].forEach((gx) => {
         const base = this.project(gx, fieldY, 0);
         const mid = this.project(gx, fieldY + 0.038, 0);
@@ -6489,8 +7143,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const cbR = this.project(gx, fieldY + 0.038, 0.055);
         const upL = this.project(gx, fieldY + 0.135, -0.055);
         const upR = this.project(gx, fieldY + 0.135, 0.055);
-        ctx.strokeStyle = '#E6B800';
-        ctx.lineWidth = 1.85;
+        ctx.strokeStyle = '#F5B800';
+        ctx.lineWidth = 2.0;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(base.x, base.y); ctx.lineTo(mid.x, mid.y);
@@ -6511,14 +7165,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const cp = this.project(rp.x, fieldY + 0.005, rp.z);
         ctx.beginPath();
         ctx.ellipse(cp.x, cp.y, rp.r * cp.scale, rp.r * cp.scale * 0.44, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(198, 12, 48, ${rp.alpha.toFixed(2)})`;
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(217, 4, 41, ${rp.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.9;
         ctx.stroke();
       }
 
       /* ================================================================
-         PASS 2: DEPTH-SORTED 3-TIER BOWL, EXTERIOR SHELL, COLONNADE FINS,
-                 VIDEO BOARDS & FAMILY CIRCLE POLYGONAL BISON TRIO
+         PASS 2: DEPTH-SORTED 3-TIER BOWL (WITH 3D CROWD WAVE), EXTERIOR SHELL,
+                 UPLIT COLONNADE FINS, VIDEO BOARDS & POLYGONAL BISON TRIO
          ================================================================ */
       const prims = [];
       const facadeAlpha = 1 - 0.76 * this.xrayMix;
@@ -6534,10 +7188,15 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       for (let i = 0; i < N; i++) {
         const r0 = ring[i];
         const r1 = ring[(i + 1) % N];
-        const mS = (r0.s + r1.s) * 0.5;
-        const mC = (r0.c + r1.c) * 0.5;
         const mNx = (r0.nx + r1.nx) * 0.5;
         const mNz = (r0.nz + r1.nz) * 0.5;
+
+        // Gameday Pulse: Live 3D Stadium Crowd Wave rippling around all 3 tiers!
+        const waveSin0 = Math.max(0, Math.sin((i / N) * Math.PI * 2 - this.time * 4.2));
+        const waveSin1 = Math.max(0, Math.sin(((i + 1) / N) * Math.PI * 2 - this.time * 4.2));
+        const wave0 = waveSin0 * waveSin0 * gm;
+        const wave1 = waveSin1 * waveSin1 * gm;
+        const waveAvg = (wave0 + wave1) * 0.5;
 
         // --- A. INTERIOR 3-TIER STACKED BOWL ---
         // Field padded wall (y: 0.008 -> 0.034)
@@ -6545,47 +7204,65 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const fw1 = [r1.sx * 0.68, 0.008, r1.sz * 0.35];
         const fw2 = [r1.sx * 0.69, 0.034, r1.sz * 0.36];
         const fw3 = [r0.sx * 0.69, 0.034, r0.sz * 0.36];
-        pushQuad(fw0, fw1, fw2, fw3, this.shadeRGB([0, 56, 152], -mNx, 0.2, -mNz), 'rgba(255,255,255,0.28)', 0.55);
+        pushQuad(fw0, fw1, fw2, fw3, this.shadeRGB([0, 62, 178], -mNx, 0.2, -mNz), 'rgba(255,255,255,0.34)', 0.6);
 
-        // 100-Level Lower Bowl (y: 0.034 -> 0.145)
+        // 100-Level Lower Bowl (y: 0.034 -> 0.145 + crowd wave lift!)
         const l0 = fw3, l1 = fw2;
-        const l2 = [r1.sx * 0.84, 0.145, r1.sz * 0.52];
-        const l3 = [r0.sx * 0.84, 0.145, r0.sz * 0.52];
+        const l2 = [r1.sx * 0.84, 0.145 + 0.016 * wave1, r1.sz * 0.52];
+        const l3 = [r0.sx * 0.84, 0.145 + 0.016 * wave0, r0.sz * 0.52];
         const isAisle = (i % 4 === 0);
-        const lCol = isAisle ? [32, 82, 174] : [45, 96, 186];
-        pushQuad(l0, l1, l2, l3, this.shadeRGB(lCol, -mNx * 0.65, 0.76, -mNz * 0.65), 'rgba(10, 26, 63, 0.24)', 0.55);
+        let lCol = isAisle ? [24, 78, 186] : [36, 94, 206];
+        if (waveAvg > 0.08) {
+          // Crowd wave sweeps vivid Royal -> Charging Red -> bright white Bills Mafia rally crest!
+          const redCrest = waveAvg > 0.58;
+          lCol = redCrest
+            ? [Math.round(36 + 190 * waveAvg), Math.round(94 - 64 * waveAvg), Math.round(206 - 148 * waveAvg)]
+            : [Math.round(36 + 120 * waveAvg), Math.round(94 + 100 * waveAvg), Math.round(206 + 49 * waveAvg)];
+        }
+        pushQuad(l0, l1, l2, l3, this.shadeRGB(lCol, -mNx * 0.65, 0.76, -mNz * 0.65), waveAvg > 0.52 ? 'rgba(255, 255, 255, 0.72)' : 'rgba(10, 26, 63, 0.24)', waveAvg > 0.52 ? 0.9 : 0.55);
 
-        // 200-Level Club / Suite Fascia & Live 360-deg LED Telemetry Ribbon (y: 0.145 -> 0.188)
+        // 200-Level Club / Suite Fascia & Live 360-deg LED Touchdown Telemetry Ribbon
         const c0 = l3, c1 = l2;
-        const c2 = [r1.sx * 0.85, 0.188, r1.sz * 0.53];
-        const c3 = [r0.sx * 0.85, 0.188, r0.sz * 0.53];
-        if (r0.isWestSuite) {
-          // Stacked West Suite Tower glazing
-          pushQuad(c0, c1, c2, c3, this.shadeRGB([212, 229, 252], -mNx, 0.18, -mNz, 0.96), 'rgba(0, 51, 141, 0.38)', 0.65);
+        const c2 = [r1.sx * 0.85, 0.188 + 0.010 * wave1, r1.sz * 0.53];
+        const c3 = [r0.sx * 0.85, 0.188 + 0.010 * wave0, r0.sz * 0.53];
+        if (r0.isWestSuite && gm < 0.5) {
+          pushQuad(c0, c1, c2, c3, this.shadeRGB([212, 232, 255], -mNx, 0.18, -mNz, 0.96), 'rgba(0, 76, 232, 0.42)', 0.65);
         } else {
-          // Animated 360-deg Bills Royal / Charging Red LED Telemetry Ribbon
-          const ledWave = Math.sin(i * 0.52 - this.time * 4.0);
+          // High-energy animated Bills Royal / Charging Red / White touchdown ribbon chase
+          const speed = gm > 0.25 ? 8.2 : 4.2;
+          const ledWave = Math.sin(i * 0.65 - this.time * speed);
           const tdGlow = this.tdPulse > 0.15;
-          const ribRGB = tdGlow
-            ? [214, 24, 58]
-            : (ledWave > 0.62 ? [198, 12, 48] : ledWave > -0.15 ? [0, 70, 199] : [16, 39, 92]);
-          pushQuad(c0, c1, c2, c3, `rgb(${ribRGB[0]},${ribRGB[1]},${ribRGB[2]})`, 'rgba(255,255,255,0.22)', 0.5);
+          let ribRGB;
+          if (tdGlow) {
+            ribRGB = (i % 2 === 0) ? [217, 4, 41] : [255, 255, 255];
+          } else if (gm > 0.25) {
+            ribRGB = ledWave > 0.55 ? [217, 4, 41] : ledWave > 0.05 ? [255, 255, 255] : [0, 76, 232];
+          } else {
+            ribRGB = ledWave > 0.58 ? [217, 4, 41] : ledWave > -0.15 ? [0, 76, 232] : [16, 42, 102];
+          }
+          pushQuad(c0, c1, c2, c3, `rgb(${ribRGB[0]},${ribRGB[1]},${ribRGB[2]})`, 'rgba(255,255,255,0.30)', 0.55);
         }
 
-        // 300-Level Steep Stacked Cantilevered Upper Bowl (follows undulating canopy profile!)
-        const u0 = [r0.sx * 0.835, 0.188, r0.sz * 0.515];
-        const u1 = [r1.sx * 0.835, 0.188, r1.sz * 0.515];
-        const uTop0 = r0.canopyH - 0.058;
-        const uTop1 = r1.canopyH - 0.058;
+        // 300-Level Steep Stacked Cantilevered Upper Bowl (follows undulating canopy + upper crowd wave!)
+        const u0 = [r0.sx * 0.835, 0.188 + 0.008 * wave0, r0.sz * 0.515];
+        const u1 = [r1.sx * 0.835, 0.188 + 0.008 * wave1, r1.sz * 0.515];
+        const uTop0 = r0.canopyH - 0.058 + 0.020 * wave0;
+        const uTop1 = r1.canopyH - 0.058 + 0.020 * wave1;
         const u2 = [r1.sx * 1.015, uTop1, r1.sz * 0.705];
         const u3 = [r0.sx * 1.015, uTop0, r0.sz * 0.705];
-        const uCol = (i % 4 === 0) ? [36, 82, 168] : [50, 99, 188];
-        pushQuad(u0, u1, u2, u3, this.shadeRGB(uCol, -mNx * 0.55, 0.82, -mNz * 0.55), 'rgba(255,255,255,0.20)', 0.55);
+        let uCol = (i % 4 === 0) ? [28, 78, 178] : [44, 100, 204];
+        if (waveAvg > 0.08) {
+          // Slight phase lag on upper deck for authentic stadium crowd wave ripple!
+          const uWave = Math.pow(Math.max(0, Math.sin((i / N) * Math.PI * 2 - this.time * 4.2 + 0.45)), 2) * gm;
+          uCol = uWave > 0.48
+            ? [Math.round(44 + 178 * uWave), Math.round(100 - 74 * uWave), Math.round(204 - 142 * uWave)]
+            : [Math.round(44 + 140 * uWave), Math.round(100 + 110 * uWave), Math.round(204 + 51 * uWave)];
+        }
+        pushQuad(u0, u1, u2, u3, this.shadeRGB(uCol, -mNx * 0.55, 0.82, -mNz * 0.55), waveAvg > 0.48 ? 'rgba(255, 255, 255, 0.65)' : 'rgba(255,255,255,0.22)', 0.55);
 
         // --- B. EXTERIOR ARCHITECTURAL SHELL (Iron-Spot Brick + 4,400 Perforated Steel Panels) ---
         const rx0 = 1.055 - r0.audIndent, rz0 = 0.745 - r0.audIndent;
         const rx1 = 1.055 - r1.audIndent, rz1 = 0.745 - r1.audIndent;
-        // Rises seamlessly to meet Populous's undulating canopy outer cornice (zero gap!)
         const hWall0 = r0.canopyH - 0.002;
         const hWall1 = r1.canopyH - 0.002;
 
@@ -6595,31 +7272,58 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const b2 = [r1.sx * rx1, 0.084, r1.sz * rz1];
         const b3 = [r0.sx * rx0, 0.084, r0.sz * rz0];
         if (r0.isNorthPortal) {
-          pushQuad(b0, b1, b2, b3, this.shadeRGB([194, 219, 250], mNx, 0.15, mNz, Math.max(0.38, facadeAlpha)), '#00338D', 1.0);
+          const portalRGB = gm > 0.35 ? [140, 195, 255] : [188, 218, 252];
+          pushQuad(b0, b1, b2, b3, this.shadeRGB(portalRGB, mNx, 0.15, mNz, Math.max(0.38, facadeAlpha)), '#004CE8', 1.15);
         } else {
-          pushQuad(b0, b1, b2, b3, this.shadeRGB([140, 110, 99], mNx, 0.15, mNz, facadeAlpha), `rgba(74, 55, 48, ${(0.34 * facadeAlpha).toFixed(2)})`, 0.55);
+          pushQuad(b0, b1, b2, b3, this.shadeRGB([148, 108, 94], mNx, 0.15, mNz, facadeAlpha), `rgba(74, 52, 44, ${(0.38 * facadeAlpha).toFixed(2)})`, 0.55);
         }
 
         // Upper Perforated Wind-Screen Steel Cladding (y: 0.084 -> undulating canopy cornice)
         const s0 = b3, s1 = b2;
         const s2 = [r1.sx * (rx1 + 0.022), hWall1, r1.sz * (rz1 + 0.022)];
         const s3 = [r0.sx * (rx0 + 0.022), hWall0, r0.sz * (rz0 + 0.022)];
-        const steelFill = r0.isNorthPortal
-          ? this.shadeRGB([206, 226, 252], mNx, 0.20, mNz, Math.max(0.30, facadeAlpha * 0.92))
-          : this.shadeRGB([230, 238, 250], mNx, 0.22, mNz, facadeAlpha);
+        let steelBase = r0.isNorthPortal ? [200, 224, 254] : [232, 240, 252];
+        if (gm > 0.25 && !r0.isNorthPortal) {
+          // Subtle architectural Royal/Red uplight wash across the perforated facade!
+          const upPulse = Math.sin(i * 0.55 - this.time * 4.5);
+          if (upPulse > 0.2) {
+            const k = upPulse * gm * 0.38;
+            steelBase = [Math.round(232 - 190 * k), Math.round(240 - 140 * k), 255];
+          } else if (upPulse < -0.35) {
+            const k = (-upPulse - 0.35) * gm * 0.42;
+            steelBase = [255, Math.round(240 - 150 * k), Math.round(252 - 140 * k)];
+          }
+        } else if (bm > 0.25 && !r0.isNorthPortal) {
+          steelBase = [220, 236, 254];
+        }
+        const steelFill = this.shadeRGB(steelBase, mNx, 0.22, mNz, r0.isNorthPortal ? Math.max(0.32, facadeAlpha * 0.94) : facadeAlpha);
         const steelStroke = this.xrayMix > 0.35
-          ? `rgba(0, 51, 141, ${(0.22 + 0.28 * this.xrayMix).toFixed(2)})`
-          : `rgba(10, 15, 30, ${(0.11 * facadeAlpha).toFixed(2)})`;
+          ? `rgba(0, 76, 232, ${(0.24 + 0.30 * this.xrayMix).toFixed(2)})`
+          : `rgba(10, 15, 30, ${(0.12 * facadeAlpha).toFixed(2)})`;
         const showPerf = !r0.isNorthPortal && facadeAlpha > 0.55 && (i % 2 === 0);
         pushQuad(s0, s1, s2, s3, steelFill, steelStroke, 0.6, 0, showPerf ? 'perf' : null);
 
-        // --- C. 48 KLEINHANS-INSPIRED SLEEK CHARCOAL EXTERIOR COLONNADE FINS ---
+        // --- C. 48 KLEINHANS-INSPIRED EXTERIOR COLONNADE FINS (With Gameday Royal & Red Uplighting!) ---
         const fIn0 = [r0.sx * (rx0 + 0.004), 0.012, r0.sz * (rz0 + 0.004)];
         const fOut0 = [r0.sx * (rx0 + 0.026), 0.012, r0.sz * (rz0 + 0.026)];
         const fOut1 = [r0.sx * (rx0 + 0.042), hWall0, r0.sz * (rz0 + 0.042)];
         const fIn1 = [r0.sx * (rx0 + 0.022), hWall0, r0.sz * (rz0 + 0.022)];
-        const finCol = this.shadeRGB([46, 62, 92], mNx * 0.8 + 0.2, 0.25, mNz * 0.8, Math.max(0.32, facadeAlpha));
-        pushQuad(fIn0, fOut0, fOut1, fIn1, finCol, `rgba(10, 15, 30, ${(0.26 * Math.max(0.4, facadeAlpha)).toFixed(2)})`, 0.45, -0.006);
+        let finRGB = [40, 56, 86];
+        let finStroke = `rgba(10, 15, 30, ${(0.28 * Math.max(0.4, facadeAlpha)).toFixed(2)})`;
+        if (gm > 0.2) {
+          const uplight = Math.sin(i * 0.52 - this.time * 5.2);
+          const isRedFin = uplight > 0.28;
+          const isRoyalFin = !isRedFin && uplight > -0.45;
+          if (isRedFin) {
+            finRGB = [Math.round(40 + 185 * gm), Math.round(56 - 46 * gm), Math.round(86 - 42 * gm)];
+            finStroke = `rgba(217, 4, 41, ${(0.75 * gm).toFixed(2)})`;
+          } else if (isRoyalFin) {
+            finRGB = [Math.round(40 - 38 * gm), Math.round(56 + 34 * gm), Math.round(86 + 152 * gm)];
+            finStroke = `rgba(0, 76, 232, ${(0.72 * gm).toFixed(2)})`;
+          }
+        }
+        const finCol = this.shadeRGB(finRGB, mNx * 0.8 + 0.2, 0.25, mNz * 0.8, Math.max(0.32, facadeAlpha));
+        pushQuad(fIn0, fOut0, fOut1, fIn1, finCol, finStroke, gm > 0.25 ? 0.72 : 0.45, -0.006);
       }
 
       // --- D. TWIN ENDZONE HD VIDEO BOARDS ---
@@ -6629,7 +7333,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const p1 = [bx, 0.226, 0.178];
         const p2 = [bx, 0.308, 0.178];
         const p3 = [bx, 0.308, -0.178];
-        pushQuad(p0, p1, p2, p3, '#0A0F1E', '#00338D', 1.1, 0, { type: 'board', sgn, bx });
+        pushQuad(p0, p1, p2, p3, '#0A0F1E', gm > 0.35 ? '#D90429' : '#004CE8', 1.25, 0, { type: 'board', sgn, bx });
       });
 
       // --- E. FAMILY CIRCLE 3 MONUMENTAL POLYGONAL BISON SCULPTURES (North Plaza) ---
@@ -6655,9 +7359,9 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         prims.push({
           pts: body,
           z: pz - 0.01,
-          fill: this.shadeRGB([48, 66, 98], 0.4, 0.8, -0.2),
-          stroke: 'rgba(10, 15, 30, 0.45)',
-          lw: 0.85,
+          fill: this.shadeRGB(gm > 0.35 ? [0, 51, 141] : [42, 62, 98], 0.4, 0.8, -0.2),
+          stroke: 'rgba(10, 15, 30, 0.52)',
+          lw: 0.9,
           extra: {
             type: 'bison',
             swA: this.project(...rot(-0.042 * sc, 0.048 * sc, 0.005)),
@@ -6672,77 +7376,84 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const pr = prims[i];
         this.drawPoly(ctx, pr.pts, pr.fill, pr.stroke, pr.lw);
 
-        // Delicate Buffalo micro-perforation architectural texture on sunlit front panels
         if (pr.extra === 'perf' && pr.z < 0.05) {
           const cx = (pr.pts[0].x + pr.pts[1].x + pr.pts[2].x + pr.pts[3].x) * 0.25;
           const cy = (pr.pts[0].y + pr.pts[1].y + pr.pts[2].y + pr.pts[3].y) * 0.25;
-          ctx.fillStyle = 'rgba(0, 51, 141, 0.22)';
+          ctx.fillStyle = gm > 0.35 ? 'rgba(0, 76, 232, 0.32)' : 'rgba(0, 51, 141, 0.24)';
           ctx.fillRect(cx - 1.5, cy - 3.5, 1.3, 1.3);
           ctx.fillRect(cx + 1.2, cy - 0.5, 1.3, 1.3);
           ctx.fillRect(cx - 1.5, cy + 2.5, 1.3, 1.3);
         } else if (pr.extra && pr.extra.type === 'board') {
-          // Inner glowing Bills Royal screen inside video board bezel (upright & clipped!)
           const cx = (pr.pts[0].x + pr.pts[1].x + pr.pts[2].x + pr.pts[3].x) * 0.25;
           const cy = (pr.pts[0].y + pr.pts[1].y + pr.pts[2].y + pr.pts[3].y) * 0.25;
           const dx = pr.pts[1].x - pr.pts[0].x;
           const dy = pr.pts[1].y - pr.pts[0].y;
           const bw = Math.hypot(dx, dy);
           const bh = Math.hypot(pr.pts[3].x - pr.pts[0].x, pr.pts[3].y - pr.pts[0].y);
-            if (bw > 18 && bh > 6) {
-              const inner = pr.pts.map((p) => ({ x: cx + (p.x - cx) * 0.86, y: cy + (p.y - cy) * 0.76 }));
-              this.drawPoly(ctx, inner, this.tdPulse > 0.15 ? '#C60C30' : '#00338D');
-              let ang = Math.atan2(dy, dx);
-              if (ang > Math.PI * 0.5) ang -= Math.PI;
-              else if (ang < -Math.PI * 0.5) ang += Math.PI;
-              if (bw > 48 && bh > 11 && Math.abs(ang) < 0.52) {
-                const txt = this.tdPulse > 0.15 ? 'TD BILLS!' : `BUF ${getLiveBillsRecord().str}`;
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(inner[0].x, inner[0].y);
-                for (let j = 1; j < inner.length; j++) ctx.lineTo(inner[j].x, inner[j].y);
-                ctx.closePath();
-                ctx.clip();
-                ctx.translate(cx, cy);
-                ctx.rotate(ang);
-                const fSize = Math.max(5.5, Math.min(7.4, bw * 0.115, bh * 0.44));
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(txt, 0, 0.2, bw * 0.64);
-                ctx.restore();
-              }
+          if (bw > 18 && bh > 6) {
+            const inner = pr.pts.map((p) => ({ x: cx + (p.x - cx) * 0.86, y: cy + (p.y - cy) * 0.76 }));
+            const flashRed = this.tdPulse > 0.15 || (gm > 0.4 && Math.sin(this.time * 5.0) > 0.35);
+            this.drawPoly(ctx, inner, flashRed ? '#D90429' : '#0038A8');
+            let ang = Math.atan2(dy, dx);
+            if (ang > Math.PI * 0.5) ang -= Math.PI;
+            else if (ang < -Math.PI * 0.5) ang += Math.PI;
+            if (bw > 48 && bh > 11 && Math.abs(ang) < 0.52) {
+              const txt = this.tdPulse > 0.15
+                ? 'TD BILLS!'
+                : (gm > 0.4 ? 'GO BILLS!' : `BUF ${getLiveBillsRecord().str}`);
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(inner[0].x, inner[0].y);
+              for (let j = 1; j < inner.length; j++) ctx.lineTo(inner[j].x, inner[j].y);
+              ctx.closePath();
+              ctx.clip();
+              ctx.translate(cx, cy);
+              ctx.rotate(ang);
+              const fSize = Math.max(5.5, Math.min(7.5, bw * 0.118, bh * 0.45));
+              ctx.fillStyle = '#FFFFFF';
+              ctx.font = `800 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(txt, 0, 0.2, bw * 0.68);
+              ctx.restore();
             }
+          }
         } else if (pr.extra && pr.extra.type === 'bison') {
           ctx.beginPath();
           ctx.moveTo(pr.extra.swA.x, pr.extra.swA.y);
           ctx.lineTo(pr.extra.swB.x, pr.extra.swB.y);
-          ctx.strokeStyle = this.tdPulse > 0.15 ? '#FF2A4B' : '#C60C30';
-          ctx.lineWidth = this.tdPulse > 0.15 ? 2.6 : 1.7;
+          ctx.strokeStyle = (this.tdPulse > 0.15 || gm > 0.35) ? '#FF1F45' : '#D90429';
+          ctx.lineWidth = (this.tdPulse > 0.15 || gm > 0.35) ? 2.7 : 1.9;
           ctx.lineCap = 'round';
           ctx.stroke();
         }
       }
 
-      // Rising white steam puffs from polygonal bison after spiral-pass TD
+      // Rising steam puffs from the 3 polygonal plaza bison (crisp cobalt-halo mist on light paper!)
+      if (REDUCED_MOTION && gm > 0.4 && this.steam.length === 0) {
+        this.spawnBisonSteam(true);
+      }
       for (let i = this.steam.length - 1; i >= 0; i--) {
         const st = this.steam[i];
         if (dt > 0) {
           st.y += st.vy * dt;
           st.x += st.vx * dt;
-          st.r += dt * 4.5;
-          st.alpha -= dt * 0.75;
+          st.r += dt * 4.8;
+          st.alpha -= dt * 0.72;
           if (st.alpha <= 0.02) { this.steam.splice(i, 1); continue; }
         }
         const sp = this.project(st.x, st.y, st.z);
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${(st.alpha * 0.92).toFixed(2)})`;
         ctx.fill();
+        ctx.strokeStyle = `rgba(0, 76, 232, ${(st.alpha * 0.34).toFixed(2)})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
       }
 
       /* ================================================================
-         PASS 2.5: X-RAY 3D SEASON DRIVE ARCS + LIVE 3D SPIRAL PASS ARCS
+         PASS 2.5: X-RAY 3D SEASON DRIVE ARCS + LIVE JOSH ALLEN SPIRAL TD ARCS
          ================================================================ */
       if (this.xrayMix > 0.04) {
         const xm = this.xrayMix;
@@ -6761,34 +7472,33 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
             else ctx.lineTo(sp.x, sp.y);
             if (s === 9) peakPt = sp;
           }
-          ctx.globalAlpha = (arc.isLombardi ? 0.96 : 0.76) * xm;
+          ctx.globalAlpha = (arc.isLombardi ? 0.98 : 0.82) * xm;
           ctx.strokeStyle = arc.color;
-          ctx.lineWidth = arc.isLombardi ? 2.6 : 1.75;
+          ctx.lineWidth = arc.isLombardi ? 2.9 : 1.9;
           ctx.setLineDash(arc.dashed ? [4, 4] : []);
           ctx.stroke();
           ctx.setLineDash([]);
           if (arc.isLombardi && peakPt && xm > 0.45) {
             ctx.beginPath();
-            ctx.arc(peakPt.x, peakPt.y, 4.0, 0, Math.PI * 2);
-            ctx.fillStyle = '#D4AF37';
+            ctx.arc(peakPt.x, peakPt.y, 4.4, 0, Math.PI * 2);
+            ctx.fillStyle = '#D99B00';
             ctx.fill();
             ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 1.2;
+            ctx.lineWidth = 1.4;
             ctx.stroke();
 
-            // High-contrast frosted snow-paper pill behind Lombardi LXI label
-            ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.font = '800 9px ui-monospace, SFMono-Regular, Menlo, monospace';
             const tw = ctx.measureText(arc.label).width + 12;
             const lx = Math.max(tw * 0.5 + 8, Math.min(this.w - tw * 0.5 - 8, peakPt.x));
             const ly = Math.max(14, peakPt.y - 14);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-            ctx.strokeStyle = 'rgba(154, 112, 20, 0.52)';
-            ctx.lineWidth = 1.0;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+            ctx.strokeStyle = 'rgba(186, 127, 6, 0.62)';
+            ctx.lineWidth = 1.1;
             ctx.beginPath();
-            ctx.roundRect(lx - tw * 0.5, ly - 8.5, tw, 17, 3);
+            ctx.roundRect(lx - tw * 0.5, ly - 8.5, tw, 17, 4);
             ctx.fill();
             ctx.stroke();
-            ctx.fillStyle = '#855E0B';
+            ctx.fillStyle = '#9A6604';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(arc.label, lx, ly + 0.2);
@@ -6797,65 +7507,20 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         });
       }
 
-      // Live 3D Spiral Passes (launched on canvas click)
-      for (let i = this.passes.length - 1; i >= 0; i--) {
-        const ps = this.passes[i];
-        if (dt > 0) ps.t += dt * 1.38;
-        if (ps.t >= 1.0) {
-          this.ripples.push({ x: ps.ex, z: ps.ez, r: 0.025, alpha: 0.88 });
-          this.tdPulse = 1.0;
-          this.spawnBisonSteam();
-          this.passes.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        const steps = 16;
-        for (let k = 0; k <= steps; k++) {
-          const u = Math.max(0, ps.t - (k / steps) * 0.36);
-          const px = ps.sx + (ps.ex - ps.sx) * u;
-          const pz = ps.sz + (ps.ez - ps.sz) * u;
-          const py = 0.06 + 4 * ps.peak * u * (1 - u);
-          const sp = this.project(px, py, pz);
-          if (k === 0) ctx.moveTo(sp.x, sp.y);
-          else ctx.lineTo(sp.x, sp.y);
-        }
-        ctx.strokeStyle = '#C60C30';
-        ctx.lineWidth = 2.4;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        // Football marker
-        const hx = ps.sx + (ps.ex - ps.sx) * ps.t;
-        const hz = ps.sz + (ps.ez - ps.sz) * ps.t;
-        const hy = 0.06 + 4 * ps.peak * ps.t * (1 - ps.t);
-        const hp = this.project(hx, hy, hz);
-        ctx.save();
-        ctx.translate(hp.x, hp.y);
-        ctx.rotate(ps.t * 8);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 5.2, 3.1, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#6B3A1E';
-        ctx.fill();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.1;
-        ctx.beginPath(); ctx.moveTo(-2, 0); ctx.lineTo(2, 0); ctx.stroke();
-        ctx.restore();
-      }
-
       /* ================================================================
          PASS 3: POPULOUS UNDULATING ASYMMETRICAL 64% CANTILEVERED CANOPY
-                 + SNOW-MELT VALLEY RING + LIVE CFD LAKE ERIE STREAMLINES
+                 + WARM SNOW-MELT VALLEY RING + GAMEDAY RIBS + CFD / BLIZZARD
          ================================================================ */
       const yLift = 0.23 * this.xrayMix;
       const rxOut = 1.09, rzOut = 0.78;
       const rxIn = 0.72, rzIn = 0.405;
-      const eastOffset = 0.048; // Populous asymmetrical East oculus offset (deeper West windward overhang!)
+      const eastOffset = 0.048;
 
-      // Vertical axonometric drop-lines in X-Ray mode connecting lifted canopy to bowl columns
+      // Vertical axonometric drop-lines in X-Ray mode
       if (this.xrayMix > 0.08) {
         ctx.save();
-        ctx.strokeStyle = `rgba(0, 70, 199, ${(0.30 * this.xrayMix).toFixed(2)})`;
-        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = `rgba(0, 76, 232, ${(0.34 * this.xrayMix).toFixed(2)})`;
+        ctx.lineWidth = 0.9;
         ctx.setLineDash([3, 3]);
         for (let i = 0; i < N; i += 4) {
           const r = ring[i];
@@ -6869,12 +7534,13 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
 
       // Build depth-sorted canopy panels (48 segments)
       const canopyPrims = [];
+      const mvByIdx = new Array(N);
       for (let i = 0; i < N; i++) {
         const r0 = ring[i];
         const r1 = ring[(i + 1) % N];
         const hOut0 = r0.canopyH + yLift;
         const hOut1 = r1.canopyH + yLift;
-        const hIn0 = hOut0 - 0.048; // Gutter-free valley funnel taper toward oculus
+        const hIn0 = hOut0 - 0.048;
         const hIn1 = hOut1 - 0.048;
 
         const o0 = [r0.sx * rxOut, hOut0, r0.sz * rzOut];
@@ -6889,17 +7555,21 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const zAvg = (po0.z + po1.z + pi1.z + pi0.z) * 0.25;
 
         const norm = this.quadNormal(o0, o1, i0);
-        // Ensure upward-pointing normal for daylight top skin
         const ny = Math.abs(norm[1]);
         const nx = norm[1] < 0 ? -norm[0] : norm[0];
         const nz = norm[1] < 0 ? -norm[2] : norm[2];
 
-        const skinAlpha = Math.max(0.06, 0.94 - 0.87 * this.xrayMix - 0.22 * this.aeroMix);
+        const skinAlpha = Math.max(0.06, 0.95 - 0.87 * this.xrayMix - 0.20 * this.aeroMix - 0.08 * bm);
+        let roofRGB = bm > 0.25 ? [232, 244, 255] : [248, 251, 255];
+        if (gm > 0.25) {
+          const ribGlow = Math.sin(i * 0.42 - this.time * 4.8);
+          if (ribGlow > 0.35) roofRGB = [226, 238, 255];
+          else if (ribGlow < -0.45) roofRGB = [255, 234, 238];
+        }
         const panelFill = this.xrayMix > 0.55
-          ? `rgba(0, 70, 199, ${(0.06 + 0.04 * (1 - this.xrayMix)).toFixed(3)})`
-          : this.shadeRGB([246, 250, 255], nx * 0.45, Math.max(0.75, ny), nz * 0.45, skinAlpha);
+          ? `rgba(0, 76, 232, ${(0.07 + 0.04 * (1 - this.xrayMix)).toFixed(3)})`
+          : this.shadeRGB(roofRGB, nx * 0.45, Math.max(0.75, ny), nz * 0.45, skinAlpha);
 
-        // Mid-valley snow-melt hydronic pipe coordinates
         const mv0 = this.project(
           (o0[0] * 0.44 + i0[0] * 0.56),
           (hOut0 * 0.44 + hIn0 * 0.56) + 0.004,
@@ -6910,6 +7580,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           (hOut1 * 0.44 + hIn1 * 0.56) + 0.004,
           (o1[2] * 0.44 + i1[2] * 0.56)
         );
+        mvByIdx[i] = mv0;
 
         canopyPrims.push({
           idx: i,
@@ -6929,57 +7600,105 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         // Canopy panel fill
         this.drawPoly(ctx, cp.pts, cp.fill);
 
-        // Radial structural steel truss rib
+        // Radial structural steel truss rib (Illuminated Bills Royal & Charging Red in Gameday Pulse!)
         ctx.beginPath();
         ctx.moveTo(po0.x, po0.y);
         ctx.lineTo(pi0.x, pi0.y);
-        ctx.strokeStyle = this.xrayMix > 0.35
-          ? `rgba(0, 70, 199, ${(0.42 + 0.36 * this.xrayMix).toFixed(2)})`
-          : 'rgba(10, 15, 30, 0.18)';
-        ctx.lineWidth = this.xrayMix > 0.35 ? 1.05 : 0.8;
+        if (gm > 0.25) {
+          const ribWave = Math.sin(cp.idx * 0.48 - this.time * 5.6);
+          const isRedRib = ribWave > 0.15;
+          ctx.strokeStyle = isRedRib
+            ? `rgba(217, 4, 41, ${(0.52 + 0.44 * gm).toFixed(2)})`
+            : `rgba(0, 76, 232, ${(0.52 + 0.44 * gm).toFixed(2)})`;
+          ctx.lineWidth = 1.45 + 0.65 * Math.abs(ribWave) * gm;
+        } else if (this.xrayMix > 0.35) {
+          ctx.strokeStyle = `rgba(0, 76, 232, ${(0.45 + 0.38 * this.xrayMix).toFixed(2)})`;
+          ctx.lineWidth = 1.1;
+        } else {
+          ctx.strokeStyle = bm > 0.3 ? 'rgba(2, 132, 199, 0.26)' : 'rgba(10, 15, 30, 0.20)';
+          ctx.lineWidth = 0.85;
+        }
         ctx.stroke();
 
-        // Outer Bills Royal cornice fascia trim
+        // Outer Bills Royal cornice fascia trim (animated Royal/Red chase in Gameday, icy cyan-royal in Blizzard)
         ctx.beginPath();
         ctx.moveTo(po0.x, po0.y);
         ctx.lineTo(po1.x, po1.y);
-        ctx.strokeStyle = this.xrayMix > 0.4 ? '#0046C7' : '#00338D';
-        ctx.lineWidth = this.xrayMix > 0.4 ? 1.55 : 2.1;
+        if (gm > 0.35) {
+          const chase = Math.sin(cp.idx * 0.55 - this.time * 7.2);
+          ctx.strokeStyle = chase > 0.2 ? '#D90429' : '#004CE8';
+          ctx.lineWidth = 2.6;
+        } else if (bm > 0.35) {
+          ctx.strokeStyle = '#0369A1';
+          ctx.lineWidth = 2.3;
+        } else {
+          ctx.strokeStyle = this.xrayMix > 0.4 ? '#004CE8' : '#00338D';
+          ctx.lineWidth = this.xrayMix > 0.4 ? 1.65 : 2.3;
+        }
         ctx.stroke();
 
-        // Inner Charging Red oculus tension ring
+        // Inner Charging Red oculus tension ring (crisper visual pop!)
         ctx.beginPath();
         ctx.moveTo(pi0.x, pi0.y);
         ctx.lineTo(pi1.x, pi1.y);
-        ctx.strokeStyle = '#C60C30';
-        ctx.lineWidth = 1.9;
+        ctx.strokeStyle = '#D90429';
+        ctx.lineWidth = gm > 0.3 ? 2.6 : 2.2;
         ctx.stroke();
 
-        // Aerodynamics Lens: Glowing Hydronic Snow-Melt Valley Ring + Moisture Sensors
-        if (this.aeroMix > 0.05) {
-          const meltPulse = 0.72 + 0.28 * Math.sin(this.time * 3.8 + cp.idx * 0.35);
+        // Aerodynamics & Snow Blizzard: Glowing Warm Amber Hydronic Snow-Melt Valley Ring
+        if (thermalMix > 0.05) {
+          const meltPulse = 0.76 + 0.24 * Math.sin(this.time * 4.2 + cp.idx * 0.35);
+          if (bm > 0.2) {
+            // Soft warm thermal glow halo along roof snow-melt ring in Blizzard mode
+            ctx.beginPath();
+            ctx.moveTo(cp.mv0.x, cp.mv0.y);
+            ctx.lineTo(cp.mv1.x, cp.mv1.y);
+            ctx.strokeStyle = `rgba(249, 115, 22, ${(0.34 * bm * meltPulse).toFixed(2)})`;
+            ctx.lineWidth = 6.0;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
           ctx.beginPath();
           ctx.moveTo(cp.mv0.x, cp.mv0.y);
           ctx.lineTo(cp.mv1.x, cp.mv1.y);
-          ctx.strokeStyle = `rgba(224, 109, 27, ${(0.88 * this.aeroMix * meltPulse).toFixed(2)})`;
-          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = `rgba(234, 88, 12, ${(0.94 * thermalMix * meltPulse).toFixed(2)})`;
+          ctx.lineWidth = bm > 0.25 ? 2.8 : 2.5;
           ctx.stroke();
 
           if (cp.idx % 3 === 0) {
             ctx.beginPath();
-            ctx.arc(cp.mv0.x, cp.mv0.y, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(212, 175, 55, ${(0.95 * this.aeroMix).toFixed(2)})`;
+            ctx.arc(cp.mv0.x, cp.mv0.y, bm > 0.25 ? 3.1 : 2.6, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(245, 158, 11, ${(0.98 * thermalMix).toFixed(2)})`;
             ctx.fill();
           }
         }
       }
 
+      // Snow-melt vapor rings popping along canopy valley during Blizzard
+      for (let i = this.meltSparks.length - 1; i >= 0; i--) {
+        const ms = this.meltSparks[i];
+        if (dt > 0) {
+          ms.r += dt * 11;
+          ms.alpha -= dt * 1.85;
+          if (ms.alpha <= 0.02) { this.meltSparks.splice(i, 1); continue; }
+        }
+        const pt = mvByIdx[ms.idx];
+        if (pt && bm > 0.15) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, ms.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(234, 88, 12, ${(ms.alpha * bm * 0.85).toFixed(2)})`;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+      }
+
       // Live CFD-Style Lake Erie Airflow Streamlines (Subtle in Architectural, Vivid Deflection in Aerodynamics!)
-      const showWind = STATE.windMode !== 'still' || this.aeroMix > 0.1;
+      const showWind = (STATE.windMode !== 'still' || this.aeroMix > 0.1) && bm < 0.85;
       if (showWind && this.streams.length > 0) {
         const isAero = this.aeroMix > 0.15;
         const windMult = STATE.windMode === 'gust' ? 1.85 : (STATE.windMode === 'still' ? 0.65 : 1.0);
-        const count = isAero ? this.streams.length : (STATE.windMode === 'gust' ? 38 : 22);
+        const count = isAero ? this.streams.length : (STATE.windMode === 'gust' ? 38 : 20);
+        const windFade = 1 - bm * 0.7;
 
         for (let i = 0; i < count; i++) {
           const s = this.streams[i];
@@ -6990,7 +7709,6 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
               s.x = (Math.random() - 0.5) * 2.1;
             }
           }
-          // Authentic aerodynamic deflection: streamlines sweeping from -Z (Lake Erie) curve steeply UP and OVER West canopy lip!
           const inFootprintX = Math.exp(-Math.pow(s.x / 1.05, 4));
           const aeroDeflect = (zPos) => {
             const crest = Math.exp(-Math.pow((zPos + 0.36) / 0.58, 2));
@@ -7010,20 +7728,165 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
             else ctx.lineTo(pt.x, pt.y);
           }
           const crestBoost = Math.exp(-Math.pow((s.z + 0.35) / 0.55, 2));
-          const aBase = isAero
-            ? Math.min(0.85, (s.alpha + 0.25 * crestBoost) * (0.45 + 0.65 * this.aeroMix))
-            : Math.min(0.32, s.alpha * (0.45 + this.weatherBoost) * (STATE.windMode === 'gust' ? 1.4 : 0.72));
+          const aBase = (isAero
+            ? Math.min(0.88, (s.alpha + 0.28 * crestBoost) * (0.48 + 0.62 * this.aeroMix))
+            : Math.min(0.32, s.alpha * (0.45 + this.weatherBoost) * (STATE.windMode === 'gust' ? 1.4 : 0.72))) * windFade;
           ctx.strokeStyle = isAero
-            ? (crestBoost > 0.45 ? `rgba(45, 140, 255, ${aBase.toFixed(2)})` : `rgba(0, 70, 199, ${aBase.toFixed(2)})`)
-            : `rgba(0, 70, 199, ${aBase.toFixed(2)})`;
-          ctx.lineWidth = isAero ? (1.25 + crestBoost * 0.9) : 1.0;
+            ? (crestBoost > 0.42 ? `rgba(2, 132, 199, ${aBase.toFixed(2)})` : `rgba(0, 76, 232, ${aBase.toFixed(2)})`)
+            : `rgba(0, 76, 232, ${aBase.toFixed(2)})`;
+          ctx.lineWidth = isAero ? (1.4 + crestBoost * 0.95) : 1.0;
           ctx.lineCap = 'round';
           ctx.stroke();
         }
       }
 
+      // SNOW BLIZZARD MODE: Crisp Cobalt-Silver Diagonal Snow Streaks & Lake-Effect Gust Swirls
+      if (bm > 0.04) {
+        // 1. Swirling high-altitude Lake-Effect gust vortex arcs whipping over the canopy
+        this.blizzSwirls.forEach((sw) => {
+          if (dt > 0) {
+            sw.z += sw.spd * 1.45 * dt;
+            sw.x += sw.spd * 0.28 * dt;
+            if (sw.z > 1.50 || sw.x > 1.45) {
+              sw.z = -1.45 - Math.random() * 0.25;
+              sw.x = -1.25 + Math.random() * 2.35;
+            }
+          }
+          ctx.beginPath();
+          for (let k = 0; k <= 8; k++) {
+            const u = k / 8;
+            const zz = sw.z + u * 0.48;
+            const xx = sw.x + u * 0.14 + Math.sin(u * Math.PI * 2 + this.time * 4.5 + sw.phase) * sw.amp;
+            const crest = Math.exp(-Math.pow((zz + 0.28) / 0.60, 2)) * 0.24;
+            const yy = sw.y + crest + Math.cos(u * Math.PI * 2 + sw.phase) * 0.035;
+            const pt = this.project(xx, yy, zz);
+            if (k === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = `rgba(3, 105, 161, ${(0.34 * bm).toFixed(2)})`;
+          ctx.lineWidth = 1.45;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        });
+
+        // 2. Crisp diagonal cobalt-silver snow streaks whipping across canopy (clear over 62°F turf!)
+        this.blizzFlakes.forEach((f) => {
+          if (dt > 0) {
+            f.z += f.spd * 1.38 * dt;
+            f.x += f.spd * 0.34 * dt;
+            f.y -= f.spd * 0.42 * dt;
+            if (f.z > 1.55 || f.y < 0.04 || f.x > 1.55) {
+              f.z = -1.55 + Math.random() * 1.95;
+              f.x = -1.40 + Math.random() * 2.50;
+              f.y = 0.56 + Math.random() * 0.46;
+            }
+          }
+          // Keep interior heated turf zone inside the oculus completely snow-free!
+          const overOpenTurf = Math.abs(f.x) < 0.62 && Math.abs(f.z - 0.04) < 0.34 && f.y < 0.38;
+          if (overOpenTurf) return;
+
+          const head = this.project(f.x, f.y, f.z);
+          const tail = this.project(f.x - f.len * 0.38, f.y + f.len * 0.64, f.z - f.len * 0.92);
+          const a = f.alpha * bm;
+          ctx.beginPath();
+          ctx.moveTo(tail.x, tail.y);
+          ctx.lineTo(head.x, head.y);
+          ctx.strokeStyle = f.phase > 3.1
+            ? `rgba(14, 92, 184, ${(a * 0.80).toFixed(2)})`
+            : `rgba(82, 142, 212, ${(a * 0.86).toFixed(2)})`;
+          ctx.lineWidth = f.r * 0.95;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Crisp snow-crystal tip bead
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, f.r * 0.75, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(Math.min(1, a + 0.20)).toFixed(2)})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(2, 132, 199, ${(a * 0.72).toFixed(2)})`;
+          ctx.lineWidth = 0.65;
+          ctx.stroke();
+        });
+      }
+
       /* ================================================================
-         PASS 4: PROJECT 5 CLICKABLE HTML ARCHITECTURAL PINS
+         PASS 3.5: SOARING 3D JOSH ALLEN DEEP SPIRAL TD ARCS (ABOVE OCULUS)
+         ================================================================ */
+      if (REDUCED_MOTION && gm > 0.5 && this.passes.length === 0) {
+        ctx.save();
+        ctx.beginPath();
+        const steps = 18;
+        for (let k = 0; k <= steps; k++) {
+          const u = k / steps;
+          const sp = this.project(-0.36 + 0.90 * u, 0.08 + 4 * 0.44 * u * (1 - u), 0.04 - 0.14 * u);
+          if (k === 0) ctx.moveTo(sp.x, sp.y);
+          else ctx.lineTo(sp.x, sp.y);
+        }
+        ctx.strokeStyle = 'rgba(0, 76, 232, 0.30)';
+        ctx.lineWidth = 5.4;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = '#D90429';
+        ctx.lineWidth = 2.7;
+        ctx.stroke();
+        const hp = this.project(-0.36 + 0.90 * 0.76, 0.08 + 4 * 0.44 * 0.76 * 0.24, 0.04 - 0.14 * 0.76);
+        ctx.beginPath();
+        ctx.ellipse(hp.x, hp.y, 5.6, 3.3, -0.35, 0, Math.PI * 2);
+        ctx.fillStyle = '#6B3A1E';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = this.passes.length - 1; i >= 0; i--) {
+        const ps = this.passes[i];
+        if (dt > 0) ps.t += dt * 1.26;
+        if (ps.t >= 1.0) {
+          this.ripples.push({ x: ps.ex, z: ps.ez, r: 0.028, alpha: 0.92 });
+          this.tdPulse = 1.0;
+          this.spawnBisonSteam(gm > 0.3);
+          this.passes.splice(i, 1);
+          continue;
+        }
+        const steps = 16;
+        const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          const u = Math.max(0, ps.t - (k / steps) * 0.46);
+          const px = ps.sx + (ps.ex - ps.sx) * u;
+          const pz = ps.sz + (ps.ez - ps.sz) * u;
+          const py = 0.08 + 4 * ps.peak * u * (1 - u);
+          pts.push(this.project(px, py, pz));
+        }
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+        ctx.strokeStyle = 'rgba(0, 76, 232, 0.34)';
+        ctx.lineWidth = 5.6;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = '#D90429';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+        ctx.restore();
+
+        const hp = pts[0];
+        ctx.save();
+        ctx.translate(hp.x, hp.y);
+        ctx.rotate(ps.t * 8);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 5.6, 3.3, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#6B3A1E';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(-2.3, 0); ctx.lineTo(2.3, 0); ctx.stroke();
+        ctx.restore();
+      }
+
+      /* ================================================================
+         PASS 4: PROJECT 5 CLICKABLE HTML ARCHITECTURAL PINS + SAFE CALLOUTS
          ================================================================ */
       const pinCoords = [];
       STADIUM_PINS.forEach((pin, idx) => {
@@ -7039,60 +7902,69 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         }
       });
 
-      // Crisp architectural flow annotations in Aerodynamics Lens (synced to live metrics, clamped & pin-safe!)
+      const drawSafeCallout = (placedRects, alphaVal, wx, wy, wz, text, color, borderCol, prefDir = -1) => {
+        const p = this.project(wx, wy, wz);
+        const isNarrow = this.w < 460;
+        ctx.save();
+        ctx.globalAlpha = Number(alphaVal);
+        ctx.font = `800 ${isNarrow ? '7.5px' : '8.5px'} ui-monospace, SFMono-Regular, Menlo, monospace`;
+        const tw = ctx.measureText(text).width + 12;
+        const th = 17;
+        let tx = Math.max(tw * 0.5 + 8, Math.min(this.w - tw * 0.5 - 8, p.x));
+        let ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, p.y));
+
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const hitsPin = pinCoords.some((pc) => (
+            pc.x > tx - tw * 0.5 - 15 && pc.x < tx + tw * 0.5 + 15 &&
+            pc.y > ty - th * 0.5 - 15 && pc.y < ty + th * 0.5 + 15
+          ));
+          const hitsPill = placedRects.some((rc) => (
+            Math.abs(rc.x - tx) < (rc.w + tw) * 0.5 + 4 &&
+            Math.abs(rc.y - ty) < (rc.h + th) * 0.5 + 4
+          ));
+          if (!hitsPin && !hitsPill) break;
+          ty += prefDir * 22;
+          ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, ty));
+        }
+        placedRects.push({ x: tx, y: ty, w: tw, h: th });
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        ctx.roundRect(tx - tw * 0.5, ty - th * 0.5, tw, th, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, tx, ty + 0.2);
+        ctx.restore();
+      };
+
+      // Aerodynamics Mode Callouts
       if (showWind && this.aeroMix > 0.45) {
         const tagAlpha = ((this.aeroMix - 0.45) / 0.55).toFixed(2);
         const aeroM = this.getAeroMetrics();
         const isNarrow = this.w < 460;
-        const placedRects = [];
-
-        const drawTag = (wx, wy, wz, text, color, prefDir = -1) => {
-          const p = this.project(wx, wy, wz);
-          ctx.save();
-          ctx.globalAlpha = Number(tagAlpha);
-          ctx.font = `700 ${isNarrow ? '7.5px' : '8.5px'} ui-monospace, SFMono-Regular, Menlo, monospace`;
-          const tw = ctx.measureText(text).width + 10;
-          const th = 16;
-          let tx = Math.max(tw * 0.5 + 8, Math.min(this.w - tw * 0.5 - 8, p.x));
-          let ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, p.y));
-
-          // Avoid colliding with any of the 5 projected pins or earlier Aero pills
-          for (let attempt = 0; attempt < 6; attempt++) {
-            const hitsPin = pinCoords.some((pc) => (
-              pc.x > tx - tw * 0.5 - 15 && pc.x < tx + tw * 0.5 + 15 &&
-              pc.y > ty - th * 0.5 - 15 && pc.y < ty + th * 0.5 + 15
-            ));
-            const hitsPill = placedRects.some((rc) => (
-              Math.abs(rc.x - tx) < (rc.w + tw) * 0.5 + 4 &&
-              Math.abs(rc.y - ty) < (rc.h + th) * 0.5 + 4
-            ));
-            if (!hitsPin && !hitsPill) break;
-            ty += prefDir * 22;
-            ty = Math.max(th * 0.5 + 8, Math.min(this.h - th * 0.5 - 8, ty));
-          }
-          placedRects.push({ x: tx, y: ty, w: tw, h: th });
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          ctx.strokeStyle = 'rgba(0, 51, 141, 0.30)';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.roundRect(tx - tw * 0.5, ty - th * 0.5, tw, th, 3);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = color;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(text, tx, ty + 0.2);
-          ctx.restore();
-        };
-
+        const placed = [];
         const gustTxt = aeroM.windMph === 0 ? 'CALM AIR · 0 MPH' : `WSW ${aeroM.windMph} MPH →`;
         const bowlTxt = aeroM.windMph === 0
           ? 'CALM BOWL · 62°F TURF'
           : (isNarrow ? `CALM -${aeroM.pct}% · 62°F TURF` : `CALM BOWL -${aeroM.pct}% WIND · 62°F TURF`);
-        drawTag(isNarrow ? -0.18 : -0.35, isNarrow ? 0.70 : 0.58, -0.88, gustTxt, '#0046C7', -1);
-        drawTag(0.14, 0.78, -0.18, isNarrow ? '64% CANOPY DEFLECT' : 'DEFLECTED OVER 64% CANOPY', '#00338D', -1);
-        drawTag(isNarrow ? 0.14 : 0.04, 0.14, isNarrow ? 0.18 : 0.08, bowlTxt, '#B45309', 1);
+        drawSafeCallout(placed, tagAlpha, isNarrow ? -0.18 : -0.35, isNarrow ? 0.70 : 0.58, -0.88, gustTxt, '#0369A1', 'rgba(2, 132, 199, 0.42)', -1);
+        drawSafeCallout(placed, tagAlpha, 0.14, 0.78, -0.18, isNarrow ? '64% CANOPY DEFLECT' : 'DEFLECTED OVER 64% CANOPY', '#00338D', 'rgba(0, 76, 232, 0.38)', -1);
+        drawSafeCallout(placed, tagAlpha, isNarrow ? 0.14 : 0.04, 0.14, isNarrow ? 0.18 : 0.08, bowlTxt, '#C2410C', 'rgba(234, 88, 12, 0.42)', 1);
+      }
+
+      // Snow Blizzard Mode Callouts
+      if (bm > 0.45) {
+        const tagAlpha = ((bm - 0.45) / 0.55).toFixed(2);
+        const isNarrow = this.w < 460;
+        const placed = [];
+        drawSafeCallout(placed, tagAlpha, isNarrow ? -0.15 : -0.32, 0.74, -0.78, isNarrow ? 'LAKE-EFFECT SNOW' : 'LAKE-EFFECT BLIZZARD →', '#0369A1', 'rgba(2, 132, 199, 0.46)', -1);
+        drawSafeCallout(placed, tagAlpha, 0.20, 0.62, -0.22, 'WARM MELT RING', '#C2410C', 'rgba(234, 88, 12, 0.48)', -1);
+        drawSafeCallout(placed, tagAlpha, 0.04, 0.12, 0.10, '62°F CLEAR TURF', '#047857', 'rgba(5, 150, 105, 0.48)', 1);
       }
     }
   };
@@ -7187,15 +8059,31 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         pts.push({ x: +x.toFixed(1), y: +y.toFixed(1) });
       });
 
-      const solidD = pts.slice(0, 15).map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const solidPts = pts.slice(0, 15);
+      const solidD = solidPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const areaD = `${solidD} L ${solidPts[solidPts.length - 1].x} 66 L ${solidPts[0].x} 66 Z`;
       const dashD = pts.slice(14).map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
       const ap = pts[activeIdx];
+      const dotCol = activeIdx >= 18
+        ? '#D99B00'
+        : (item.result === 'L' || item.simLoss)
+          ? '#D90429'
+          : (item.status === 'upcoming' && !item.simWin)
+            ? '#004CE8'
+            : '#059669';
 
       svg.innerHTML = `
-        <line x1="0" y1="66" x2="1100" y2="66" stroke="rgba(10,15,30,0.08)" stroke-dasharray="3 4"/>
-        <path d="${solidD}" fill="none" stroke="#00338D" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="${dashD}" fill="none" stroke="#0046C7" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <circle cx="${ap.x}" cy="${ap.y}" r="4.5" fill="${activeIdx >= 18 ? '#D4AF37' : '#C60C30'}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        <defs>
+          <linearGradient id="chronoAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#004CE8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#004CE8" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="66" x2="1100" y2="66" stroke="rgba(10,15,30,0.10)" stroke-dasharray="3 4"/>
+        <path d="${areaD}" fill="url(#chronoAreaGrad)"/>
+        <path d="${solidD}" fill="none" stroke="#00338D" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="${dashD}" fill="none" stroke="#004CE8" stroke-width="2.0" stroke-dasharray="5 4"/>
+        <circle cx="${ap.x}" cy="${ap.y}" r="5.2" fill="${dotCol}" stroke="#FFFFFF" stroke-width="1.8"/>`;
     }
 
     // 2. Render 22-Tick Precision Vernier Scale (with New Highmark home micro-markers)
@@ -7889,8 +8777,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     let markup = `
       <defs>
         <linearGradient id="billsGoldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0046C7"/>
-          <stop offset="100%" stop-color="#D4AF37"/>
+          <stop offset="0%" stop-color="#004CE8"/>
+          <stop offset="100%" stop-color="#D99B00"/>
         </linearGradient>
       </defs>`;
 
@@ -7903,30 +8791,30 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       const isChamp = champAbbr && ab === champAbbr;
       const isBills = ab === 'BUF';
 
-      // Ribbon width directly reflects live Monte Carlo round probability (1.8px..12.5px)!
-      const width = e.locked ? 7.5 : Math.max(1.8, Math.min(12.5, 1.8 + (e.prob / 100) * 11.2));
-      let stroke = 'rgba(100, 116, 145, 0.34)';
-      let opacity = 0.42;
+      // Ribbon width directly reflects live Monte Carlo round probability (2.0px..13.0px)!
+      const width = e.locked ? 8.2 : Math.max(2.0, Math.min(13.0, 2.0 + (e.prob / 100) * 11.4));
+      let stroke = 'rgba(100, 116, 145, 0.36)';
+      let opacity = 0.44;
 
       if (isChamp) {
-        stroke = '#D4AF37';
-        opacity = 0.92;
+        stroke = '#D99B00';
+        opacity = 0.96;
       } else if (isBills && e.toSB) {
         stroke = 'url(#billsGoldRibbon)';
-        opacity = 0.85;
+        opacity = 0.92;
       } else if (isBills) {
-        stroke = '#0046C7';
-        opacity = e.locked ? 0.85 : 0.62;
+        stroke = '#004CE8';
+        opacity = e.locked ? 0.92 : 0.78;
       } else if (e.conf === 'afc') {
         stroke = '#00338D';
-        opacity = e.locked ? 0.62 : 0.24;
+        opacity = e.locked ? 0.72 : 0.30;
       } else {
-        stroke = '#647491';
-        opacity = e.locked ? 0.58 : 0.24;
+        stroke = '#475569';
+        opacity = e.locked ? 0.66 : 0.28;
       }
 
       if (hov) {
-        opacity = (ab === hov) ? 0.94 : 0.11;
+        opacity = (ab === hov) ? 0.96 : 0.11;
       }
 
       markup += `<path class="ribbon-path" d="${d}" stroke="${stroke}" stroke-width="${width.toFixed(1)}" style="opacity:${opacity}"/>`;
@@ -8639,7 +9527,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       host.innerHTML = `
         <div class="hm-section-box">
           <div class="hm-sec-head tabular">
-            <span>SECTION A–A · <strong>WEST (LAKE ERIE) → EAST CUTAWAY</strong></span>
+            <span>WIND TUNNEL · <strong>WEST (LAKE ERIE) → EAST CUTAWAY</strong></span>
             <div class="hm-sec-pills">
               <span class="hm-sec-pill is-active" id="hm-sec-pill-wind">${wMph === 0 ? 'FIELD WIND: CALM' : `FIELD WIND: ${fieldW} MPH (-60%)`}</span>
               <span class="hm-sec-pill is-warm">TURF: 62°F</span>
@@ -8663,7 +9551,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
             <div class="hm-sec-row">
               <span class="mono" style="font-size:0.59rem;color:var(--ink-3);text-transform:uppercase;">POPULOUS WIND-MITIGATION &amp; HYDRONIC SNOW-MELT STUDY</span>
               <div class="hm-sec-jumps">
-                <button type="button" class="cvb-jump" data-jump-stadium="aero">Inspect in 3D Aero ↑</button>
+                <button type="button" class="cvb-jump" data-jump-stadium="aero">3D Aero ↑</button>
+                <button type="button" class="cvb-jump" data-jump-stadium="blizzard">3D Blizzard ↑</button>
                 <button type="button" class="cvb-jump" data-jump-stadium="xray">X-Ray Bowl ↑</button>
               </div>
             </div>
@@ -9185,6 +10074,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       this.backdrop.setAttribute('aria-hidden', 'false');
       this.panel.classList.add('open');
       this.panel.setAttribute('aria-hidden', 'false');
+      Highmark3D.syncAutoUI?.();
 
       requestAnimationFrame(() => {
         this.body.querySelectorAll('.bar-fill, .bf-l, .bf-r').forEach((el, idx) => {
@@ -9208,6 +10098,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       this.backdrop.setAttribute('aria-hidden', 'true');
       this.panel.classList.remove('open');
       this.panel.setAttribute('aria-hidden', 'true');
+      Highmark3D.syncAutoUI?.();
     }
   };
 
@@ -9261,17 +10152,17 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     const w = 420, h = 104, stepX = w / (pts.length - 1);
     const coords = pts.map((p, i) => [+(i * stepX).toFixed(1), +(h - (p / 100) * (h - 14) - 7).toFixed(1)]);
     const d = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c[0]} ${c[1]}`).join(' ');
-    const stroke = isWin ? '#0046C7' : '#C60C30';
+    const stroke = isWin ? '#004CE8' : '#D90429';
     return {
       isEst,
       svg: `
         <svg class="wp-chart" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="Game win probability flow">
           <line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="rgba(10,15,30,0.12)" stroke-dasharray="4 5"/>
-          <path d="${d} L ${w} ${h} L 0 ${h} Z" fill="${isWin ? 'rgba(0,70,199,0.08)' : 'rgba(198,12,48,0.08)'}"/>
+          <path d="${d} L ${w} ${h} L 0 ${h} Z" fill="${isWin ? 'rgba(0,76,232,0.12)' : 'rgba(217,4,41,0.12)'}"/>
           <path class="wp-stroke" d="${d}" stroke="${stroke}"/>
-          <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="4" fill="${stroke}"/>
-          <text x="4" y="13" fill="#5A6B88" font-family="ui-monospace, monospace" font-size="9">BUF 100%</text>
-          <text x="4" y="${h / 2 - 4}" fill="#5A6B88" font-family="ui-monospace, monospace" font-size="8">50%</text>
+          <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="4.5" fill="${isWin ? '#059669' : '#D90429'}" stroke="#FFFFFF" stroke-width="1.2"/>
+          <text x="4" y="13" fill="#556684" font-family="ui-monospace, monospace" font-size="9">BUF 100%</text>
+          <text x="4" y="${h / 2 - 4}" fill="#556684" font-family="ui-monospace, monospace" font-size="8">50%</text>
         </svg>`
     };
   }
@@ -9381,8 +10272,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
             ['TOTAL YARDS', `${bs.billsTotalYds} vs ${bs.oppTotalYds}`, Math.min(100, (bs.billsTotalYds / 500) * 100), ''],
             ['PASS YARDS (NET)', `${bs.billsPassYds} vs ${bs.oppPassYds}`, Math.min(100, (bs.billsPassYds / 360) * 100), ''],
             ['RUSH YARDS', `${bs.billsRushYds} vs ${bs.oppRushYds}`, Math.min(100, (bs.billsRushYds / 250) * 100), 'gold'],
-            ['OFFENSIVE EPA', `${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense}`, Math.max(10, Math.min(100, ((bs.epaOffense + 15) / 50) * 100)), bs.epaOffense < 0 ? 'red' : ''],
-            ['DEFENSIVE EPA', `${bs.epaDefense >= 0 ? '+' : ''}${bs.epaDefense}`, Math.max(10, Math.min(100, ((bs.epaDefense + 30) / 55) * 100)), bs.epaDefense < 0 ? 'red' : '']
+            ['OFFENSIVE EPA', `${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense}`, Math.max(10, Math.min(100, ((bs.epaOffense + 15) / 50) * 100)), bs.epaOffense < 0 ? 'red' : 'win'],
+            ['DEFENSIVE EPA', `${bs.epaDefense >= 0 ? '+' : ''}${bs.epaDefense}`, Math.max(10, Math.min(100, ((bs.epaDefense + 30) / 55) * 100)), bs.epaDefense < 0 ? 'red' : 'win']
           ];
           body += `
             <div class="sheet-sec">
