@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Buffalo Bills 2026 Road to Super Bowl LXI — Light-mode interactive monograph with 3D Highmark field topography, tactile yard-line chronograph, live 2,500-trial Monte Carlo Sankey playoff bracket, and rigid-body Orchard Park physics sandbox.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self' data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'none';">
+  <meta name="description" content="Buffalo Bills 2026 Road to Super Bowl LXI — Light-mode interactive monograph with 3D New Highmark Stadium architecture, tactile yard-line chronograph, verified YouTube Film Vault, live 2,500-trial Monte Carlo Sankey playoff bracket, and rigid-body Orchard Park physics sandbox.">
   <meta name="theme-color" content="#F7F8FC">
   <title>Buffalo Bills — Road to Super Bowl LXI | Interactive Monograph</title>
   <style>
@@ -2931,6 +2933,530 @@ main {
 }
 
 /* ==========================================================================
+   YOUTUBE FILM VAULT & ARCHITECTURAL CLICK-TO-PLAY BROADCAST SLATES (v4)
+   Zero Third-Party Requests on Cold Load · Privacy-Enhanced youtube-nocookie
+   ========================================================================== */
+.cvb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cvb-film-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(198, 12, 48, 0.25);
+  background: var(--red-tint);
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cvb-film-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  display: inline-block;
+}
+
+.cvb-watch-btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--royal);
+  background: var(--royal);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 140ms, border-color 140ms, transform 140ms;
+}
+
+.cvb-watch-btn:hover {
+  background: var(--royal-electric);
+  border-color: var(--royal-electric);
+}
+
+.film-theater {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.film-stage-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.film-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #0A0F1E;
+}
+
+.film-slate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(155deg, #FFFFFF 0%, #F4F7FD 58%, #EBF1FA 100%);
+  overflow: hidden;
+}
+
+.film-slate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--royal) 0%, var(--royal-electric) 72%, var(--red) 72%, var(--red) 100%);
+  z-index: 2;
+}
+
+.film-slate.is-external {
+  background:
+    linear-gradient(155deg, #FFFFFF 0%, #F7F6F2 60%, #EFECE3 100%);
+}
+
+.film-slate.is-external::before {
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 72%, var(--gold-bright) 72%, var(--gold-bright) 100%);
+}
+
+.film-slate-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.film-slate-top,
+.film-slate-center,
+.film-slate-bot {
+  position: relative;
+  z-index: 1;
+}
+
+.film-slate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.film-pill-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.film-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.film-pill.royal {
+  border-color: rgba(0, 51, 141, 0.28);
+  background: rgba(0, 51, 141, 0.08);
+  color: var(--royal);
+}
+
+.film-pill.red {
+  border-color: rgba(198, 12, 48, 0.28);
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.film-pill.gold {
+  border-color: rgba(154, 112, 20, 0.3);
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+
+.film-pill.ext {
+  border-color: rgba(10, 15, 30, 0.22);
+  background: rgba(10, 15, 30, 0.06);
+  color: var(--ink);
+}
+
+.film-slate-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: auto 0;
+}
+
+.film-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 51, 141, 0.28);
+  background: var(--royal);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px -8px rgba(0, 51, 141, 0.45);
+  transition: transform 160ms var(--ease-tactile), background 140ms, box-shadow 160ms;
+}
+
+.film-play-btn:hover {
+  background: var(--royal-electric);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(0, 70, 199, 0.52);
+}
+
+.film-play-tri {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.film-ext-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 140ms, border-color 140ms, transform 140ms;
+}
+
+.film-ext-cta:hover {
+  background: var(--royal);
+  border-color: var(--royal);
+  transform: translateY(-1px);
+}
+
+.film-ext-note {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.film-slate-bot {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(10, 15, 30, 0.09);
+}
+
+.film-slate-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.film-slate-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.film-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.film-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.film-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+
+.film-btn:hover {
+  border-color: var(--royal);
+  color: var(--royal);
+}
+
+.film-btn.primary {
+  border-color: var(--royal);
+  background: var(--royal);
+  color: #FFFFFF;
+}
+
+.film-btn.primary:hover {
+  border-color: var(--royal-electric);
+  background: var(--royal-electric);
+  color: #FFFFFF;
+}
+
+.film-btn.stop {
+  border-color: var(--red);
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.film-btn.stop:hover {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.film-companion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.film-companion-info {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.film-companion-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.film-companion-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chapter 04 Film Vault Tab Layout */
+.vault-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vault-head-row .unit-pills {
+  margin-bottom: 0;
+}
+
+.vault-meta-badge {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.vault-caption {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+  margin-top: -2px;
+}
+
+.vault-rail-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.vault-rail {
+  display: flex;
+  flex-direction: column;
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+.vault-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid transparent;
+  text-align: left;
+  transition: background 120ms, border-color 120ms;
+}
+
+.vault-row:hover {
+  background: var(--frost);
+}
+
+.vault-row.active {
+  background: var(--royal-tint);
+  border-left-color: var(--royal);
+}
+
+.vault-idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--royal);
+}
+
+.vault-idx.loss {
+  color: var(--red);
+}
+
+.vault-info {
+  min-width: 0;
+}
+
+.vault-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vault-sub {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: var(--ink-3);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vault-tag {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 51, 141, 0.22);
+  background: var(--sheet);
+  color: var(--royal);
+  white-space: nowrap;
+}
+
+.vault-tag.ext {
+  border-color: rgba(154, 112, 20, 0.3);
+  color: var(--gold);
+}
+
+.vault-row.active .vault-tag {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .mono-footer {
@@ -3007,6 +3533,15 @@ main {
   .chrono-ruler { gap: 1px; }
   .tick-lbl { font-size: 0.42rem; letter-spacing: -0.04em; }
   .tick-home-dot { width: 5px; }
+  .ledger-panel { padding: 16px 14px; }
+  .tab-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .tab-btn { padding: 8px 6px; font-size: 0.64rem; letter-spacing: 0.04em; text-align: center; border-bottom: 2px solid var(--rule); margin-bottom: 0; }
+  .film-hide-sm { display: none; }
+  .film-slate { padding: 10px 11px; }
+  .film-slate-title { font-size: 0.78rem; -webkit-line-clamp: 1; }
+  .film-play-btn { padding: 8px 14px 8px 10px; font-size: 0.65rem; gap: 7px; }
+  .film-ext-cta { padding: 8px 14px; font-size: 0.64rem; }
+  .vault-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; padding: 8px 6px; }
   .sandbox-head { padding: 10px 12px; font-size: 0.61rem; gap: 6px; }
   .sandbox-counter { padding: 3px 6px; font-size: 0.6rem; }
   .bracket-grid { grid-template-columns: 1fr; }
@@ -3418,21 +3953,21 @@ main {
          ================================================================== -->
     <section class="chapter" id="studio">
       <div class="chapter-eyebrow">
-        <span><strong>04 //</strong> MONOGRAPH DOSSIER &amp; ORCHARD PARK PHYSICS SANDBOX</span>
-        <span>2026 ROSTER · NEW HIGHMARK STADIUM · BILLS MAFIA RIGID-BODY LAB</span>
+        <span><strong>04 //</strong> MONOGRAPH DOSSIER, FILM VAULT &amp; ORCHARD PARK LAB</span>
+        <span>2026 ROSTER · NEW HIGHMARK · FILM VAULT · BILLS MAFIA RIGID-BODY LAB</span>
       </div>
 
       <div class="chapter-head">
         <div>
           <h2 class="chapter-title">Orchard Park <span class="accent-royal">Archive &amp; Lab</span></h2>
           <p class="chapter-desc">
-            Inspect verified 2026 roster leaders, New Highmark Stadium architecture, and test a 2D rigid-body Bills Mafia folding-table smash on architectural drafting paper.
+            Inspect verified 2026 roster leaders, New Highmark Stadium architecture, verified 2026 game highlights in the Film Vault, and a 2D rigid-body Bills Mafia folding-table sandbox.
           </p>
         </div>
       </div>
 
       <div class="studio-split">
-        <!-- Left: 3-Tab Editorial Ledger -->
+        <!-- Left: 4-Tab Editorial Ledger -->
         <div class="ledger-panel reg-frame">
           <span class="reg-mark reg-tl" aria-hidden="true">+</span>
           <span class="reg-mark reg-tr" aria-hidden="true">+</span>
@@ -3441,6 +3976,7 @@ main {
             <button type="button" class="tab-btn active" data-ltab="roster" role="tab" aria-selected="true">2026 Roster</button>
             <button type="button" class="tab-btn" data-ltab="stadium" role="tab" aria-selected="false">New Highmark</button>
             <button type="button" class="tab-btn" data-ltab="legacy" role="tab" aria-selected="false">SoFi LXI &amp; Legacy</button>
+            <button type="button" class="tab-btn" data-ltab="vault" role="tab" aria-selected="false">Film Vault</button>
           </div>
 
           <div id="ledger-content"></div>
@@ -3494,7 +4030,8 @@ main {
 
   <script>
 window.__BILLS_DATA__ = {"meta":{"season":2026,"postseason":"2026-27","superBowl":"Super Bowl LXI","asOfDate":"2026-12-21","asOfTimestampUTC":"2026-12-21T04:15:00Z","asOfContext":"Through Week 15 Sunday afternoon games (Dec 20, 2026). Bills played Saturday night Dec 19 (W 34-28 vs Bears) and clinched the AFC East. Week 15 SNF (Lions at Vikings) was in the final minutes of Q4 (Lions leading 27-24) and MNF (Patriots at Chiefs) is scheduled for Dec 21 at 8:15 PM ET.","dataSources":["BuffaloBills.com Official Team & Player Statistics (2026)","Pro-Football-Reference 2026 Buffalo Bills & 2026 NFL Standings","NFL.com Playoff Picture & Game Recaps (Dec 19-20, 2026)","NBC Sports Pro Football Talk Week 15 Playoff Picture (Dec 20, 2026)","Wikipedia: 2026 Buffalo Bills season, Highmark Stadium, 2026-27 NFL playoffs, Super Bowl LXI"],"estimatedFieldsNote":"All final scores, schedules, team/player season stats, standings, playoff seeds, coaching staff, stadium specs, and Super Bowl LXI details are 100% verified from 2026 sources. Only bracket simulation baseline ratings/win-probability model inputs are marked with estimated: true."},"team":{"name":"Buffalo Bills","abbr":"BUF","city":"Buffalo","state":"New York","stadiumLocation":"Orchard Park, NY","conference":"AFC","division":"AFC East","colors":{"primary":"#00338D","secondary":"#C60C30","white":"#FFFFFF","navy":"#0A1A3F","iceBlue":"#5CA9FF"},"record":{"wins":12,"losses":2,"ties":0,"display":"12-2","winPct":0.857,"home":"6-1","away":"6-1","division":"2-2","conference":"7-2","interconference":"5-0","streak":"W2","lastTen":"9-1","gamesRemaining":3},"playoffStatus":{"currentSeed":1,"clinchedPlayoffs":true,"clinchedDivision":true,"clinchedFirstRoundBye":false,"clinchedDate":"2026-12-19","divisionTitleNote":"6th AFC East title in 7 seasons; reclaimed division crown after finishing 2nd in 2025.","playoffStreak":"8 consecutive playoff appearances (2019-2026) — longest active streak in the NFL.","historicalNote":"First 12-2 start since 1991; chasing Buffalo's first AFC No. 1 seed since 1993.","strengthOfVictory":0.475,"no1SeedProbabilityPct":78,"no1SeedProbabilitySource":"Next Gen Stats (entering Week 15 Sunday slate)","no1SeedClinchPaths":["Beat Denver on Christmas Day (Week 16) + beat Miami (Week 17) to hit 14 wins — clinches AFC No. 1 seed outright (owns head-to-head tiebreaker over Broncos).","Can clinch in Week 16 with a win at Denver + a Jacksonville loss + a Kansas City loss (in Week 15 MNF or Week 16).","Even with a loss at Denver, winning Weeks 17 (@ MIA) and 18 (vs NYJ) plus one Denver loss puts Buffalo back in pole position."]},"teamStats2026":{"gamesPlayed":14,"pointsFor":424,"pointsForPerGame":30.3,"pointsForRank":2,"pointsAgainst":309,"pointsAgainstPerGame":22.1,"pointsAgainstRank":14,"pointDifferential":115,"marginOfVictory":8.2,"totalOffensiveYards":5307,"yardsPerGame":379.1,"totalOffenseRank":5,"yardsPerPlay":6.0,"rushingYards":2079,"rushingYardsPerGame":148.5,"rushingTDs":25,"rushingTDsRank":1,"rushingYardsPerAtt":4.7,"netPassingYards":3228,"grossPassingYards":3407,"passingTDs":24,"totalTDs":49,"oppTotalYards":4691,"oppYardsPerGame":335.1,"totalDefenseRank":17,"oppRushingYards":1407,"oppNetPassingYards":3284,"sacksByDefense":34,"sacksAllowed":26,"interceptionsByDefense":8,"turnoversCommitted":22,"takeaways":15,"turnoverDifferential":-7,"thirdDownConv":"77/169","thirdDownPct":45.6,"thirdDownOffenseRank":4,"fourthDownConv":"14/18","fourthDownPct":77.8,"fourthDownOffenseRank":2,"redZoneTDConv":"36/55","redZoneTDPct":65.5,"redZoneOffenseRank":7,"srs":8.78,"srsRank":3},"leadership":{"owners":"Terry & Kim Pegula","generalManager":"Brandon Beane","headCoach":{"name":"Joe Brady","season":"1st season as HC (promoted Jan 27, 2026 on 5-year deal)","record":"12-2","note":"Promoted from OC after Sean McDermott was fired Jan 19, 2026 following the 33-30 OT Divisional loss at Denver. First Bills HC to start 2-0 and first since Wade Phillips/Joe Collier to reach playoffs in Year 1; refused to wear division-champ hat/shirt, saying 'It was never about the division for me.'"},"offensiveCoordinator":"Pete Carmichael Jr.","defensiveCoordinator":"Jim Leonhard","defensiveAlignment":"3-4","offensiveScheme":"Erhardt-Perkins","specialTeamsCoordinator":"Jeff Rodgers","notableAssistants":["John Fox (Senior Assistant)","Bo Hardegree (Quarterbacks Coach)","Rob Boras (Run Game Coordinator / Tight Ends)","Pat Meyer (Offensive Line Coach)","Drew Terrell (Wide Receivers Coach)"]},"seasonStorylines2026":["New Era Under Joe Brady: After parting ways with Sean McDermott following the 2025 Divisional OT heartbreak in Denver, Buffalo promoted OC Joe Brady and hired DC Jim Leonhard (switching to a 3-4 defense) and OC Pete Carmichael Jr.","Inaugural Season at New Highmark Stadium: Opened across the street in Orchard Park with a 41-31 TNF victory over Detroit; Bills are 6-1 at home and became the first U.S. NFL team to play 'O Canada' before every home game.","Josh Allen Rewrites Bills History: Fastest QB in NFL history to 300 regular-season TDs (Week 1), passed Jim Kelly for franchise passing TDs (Week 14 at Lambeau) and franchise completions (Week 15 vs Bears).","James Cook's Back-to-Back Rushing Crown Pace: After winning the 2025 NFL rushing title (1,621 yds — first Bill since O.J. Simpson in 1976), Cook leads the NFL again in 2026 with 1,441 rushing yards through 14 games.","D.J. Moore Trade Pays Massive Dividends: Acquired from Chicago in March 2026 for a 2nd-round pick, Moore leads Buffalo with 7 receiving TDs — and torched his former team for 6 catches, 113 yards, and 2 TDs in the Week 15 division-clincher.","Red Helmet Revival: After fans panned the gray 'Nickel City' alternate uniforms worn in Week 3 vs. the Chargers, Buffalo scrapped their planned Week 15 encore and wore classic red helmets to clinch the AFC East vs. Chicago.","Christmas Day Revenge Game: Week 16 at Denver (11-3) is both a rematch of January's 33-30 OT Divisional heartbreaker and the de facto AFC No. 1 seed championship game. Top pass rusher Greg Rousseau (12.0 sacks, knee) missed Weeks 14-15 but HC Joe Brady is optimistic for his Christmas Day return."]},"schedule":[{"week":1,"date":"2026-09-13","day":"Sun","timeET":"1:00 PM","opponent":"Houston Texans","opponentAbbr":"HOU","location":"away","venue":"NRG / Reliant Stadium, Houston, TX","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":36,"oppScore":31,"recordAfter":"1-0","headline":"Allen hits 300 career TDs in Joe Brady's debut shootout win","summary":"Josh Allen accounted for 4 TDs (334 pass yds, 2 pass TD, 2 rush TD) to become the fastest QB in NFL history to 300 regular-season TDs (129 games). Dalton Kincaid posted 130 receiving yards (most by a Bills TE since 1967), Josh Palmer caught the go-ahead 34-yd TD with 1:36 left, and Greg Rousseau's second forced fumble sealed the win with 9 seconds remaining.","quarters":{"bills":[3,21,3,9],"opp":[7,14,0,10],"estimated":false},"boxScore":{"billsTotalYds":409,"billsPassYds":323,"billsRushYds":86,"billsTurnovers":0,"oppTotalYds":381,"oppPassYds":257,"oppRushYds":124,"oppTurnovers":2,"epaOffense":15.78,"epaDefense":-10.75},"topPerformers":["Josh Allen: 20/29, 334 pass yds, 2 pass TD, 2 rush TD","Dalton Kincaid: 5 rec, 130 yds","D.J. Moore: 43-yd TD in Bills debut","Greg Rousseau: 2 forced fumbles"],"tags":["season-opener","coach-debut","milestone"]},{"week":2,"date":"2026-09-17","day":"Thu","timeET":"8:15 PM","opponent":"Detroit Lions","opponentAbbr":"DET","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"Prime Video","status":"final","result":"W","overtime":false,"billsScore":41,"oppScore":31,"recordAfter":"2-0","headline":"Bills Christen New Highmark Stadium with 5-TD Josh Allen Masterclass","summary":"In the first-ever regular-season game at New Highmark Stadium (attendance 60,644; Bruce Smith Legend of the Game), a flu-ridden Josh Allen erupted for 5 total TDs (248 pass yds, 3 pass TD, 2 rush TD, 0 INT). James Cook ran for 135 yards and a TD as Buffalo jumped out 21-0 and rolled to its 7th straight win over Detroit.","quarters":{"bills":[14,13,7,7],"opp":[0,10,7,14],"estimated":false},"boxScore":{"billsTotalYds":446,"billsPassYds":243,"billsRushYds":203,"billsTurnovers":0,"oppTotalYds":355,"oppPassYds":289,"oppRushYds":66,"oppTurnovers":0,"epaOffense":33.21,"epaDefense":-19.57},"topPerformers":["Josh Allen: 20/31, 248 yds, 3 pass TD, 2 rush TD, 0 INT","James Cook: 21 att, 135 yds, TD","Dalton Kincaid: 7 rec, 95 yds, TD","Greg Rousseau: Multiple sacks"],"tags":["inaugural-highmark","primetime","tnf","nfc-north-sweep"]},{"week":3,"date":"2026-09-27","day":"Sun","timeET":"1:00 PM","opponent":"Los Angeles Chargers","opponentAbbr":"LAC","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"FOX","status":"final","result":"W","overtime":false,"billsScore":24,"oppScore":16,"recordAfter":"3-0","headline":"Bills survive 5 turnovers in 'Nickel City' debut to reach 3-0","summary":"Wearing their all-gray 'Nickel City' alternate uniforms for the only time in 2026, Buffalo overcame an astonishing 5 offensive turnovers thanks to 176 rushing yards, clutch special teams (+5.08 EPA), and Jim Leonhard's defense holding L.A. to 16 points.","quarters":null,"boxScore":{"billsTotalYds":350,"billsPassYds":174,"billsRushYds":176,"billsTurnovers":5,"oppTotalYds":348,"oppPassYds":217,"oppRushYds":131,"oppTurnovers":1,"epaOffense":1.62,"epaDefense":0.82},"topPerformers":["Bills Rush Offense: 176 yds","Special Teams: +5.08 EPA"],"tags":["nickel-city-uniforms","home"]},{"week":4,"date":"2026-10-04","day":"Sun","timeET":"1:00 PM","opponent":"New England Patriots","opponentAbbr":"NE","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"CBS","status":"final","result":"L","overtime":false,"billsScore":26,"oppScore":29,"recordAfter":"3-1","headline":"Patriots hand New Highmark Stadium its first loss in AFC East thriller","summary":"Drake Maye led New England to 405 total yards and a late 8-point fourth quarter to hand Buffalo its first loss of 2026 and first-ever defeat at New Highmark Stadium despite a 17-point Bills second quarter.","quarters":{"bills":[0,17,0,9],"opp":[7,7,7,8],"estimated":false},"boxScore":{"billsTotalYds":340,"billsPassYds":249,"billsRushYds":91,"billsTurnovers":2,"oppTotalYds":405,"oppPassYds":262,"oppRushYds":143,"oppTurnovers":2,"epaOffense":7.48,"epaDefense":-8.54},"topPerformers":["Bills Pass Offense: 249 net yds"],"tags":["afc-east","home-loss"]},{"week":5,"date":"2026-10-12","day":"Mon","timeET":"8:15 PM","opponent":"Los Angeles Rams","opponentAbbr":"LAR","location":"away","venue":"SoFi Stadium, Inglewood, CA","network":"ESPN/ABC","status":"final","result":"W","overtime":true,"billsScore":37,"oppScore":34,"recordAfter":"4-1","headline":"Rousseau FG block & Bass walk-off give Allen 100th win and 1st OT victory at SoFi","summary":"In a preview of the Super Bowl LXI venue (SoFi Stadium), Buffalo piled up 234 rushing yards in a Monday Night classic featuring six straight late TD drives. In OT, after a Bills fumble, Greg Rousseau blocked Harrison Mevis' 48-yd FG attempt and Tyler Bass drilled a 45-yd game-winner — Josh Allen's 100th career win and his first-ever overtime victory (1-7).","quarters":null,"boxScore":{"billsTotalYds":436,"billsPassYds":202,"billsRushYds":234,"billsTurnovers":2,"oppTotalYds":454,"oppPassYds":377,"oppRushYds":77,"oppTurnovers":0,"epaOffense":20.79,"epaDefense":-24.97},"topPerformers":["Greg Rousseau: Game-saving OT blocked 48-yd FG","Tyler Bass: Walk-off 45-yd OT FG","Bills Rushing Attack: 234 yds (season high)","Josh Allen: 100th career win & 1st career OT win"],"tags":["primetime","mnf","overtime","sofi-preview","thriller"]},{"week":6,"date":"2026-10-18","day":"Sun","timeET":"4:25 PM","opponent":"Las Vegas Raiders","opponentAbbr":"LV","location":"away","venue":"Allegiant Stadium, Las Vegas, NV","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":33,"oppScore":30,"recordAfter":"5-1","headline":"Bills sweep West Coast swing behind zero-turnover offense and James Cook","summary":"Completing back-to-back West Coast road wins before the bye, Buffalo played turnover-free football and leaned on James Cook to close out a 33-30 shootout in Las Vegas.","quarters":null,"boxScore":{"billsTotalYds":345,"billsPassYds":242,"billsRushYds":103,"billsTurnovers":0,"oppTotalYds":378,"oppPassYds":313,"oppRushYds":65,"oppTurnovers":1,"epaOffense":11.74,"epaDefense":-15.25},"topPerformers":["Bills Offense: 0 turnovers, +11.74 EPA","Special Teams: +5.92 EPA"],"tags":["road-win","west-coast-sweep"]},{"week":7,"date":"2026-10-25","day":"Sun","timeET":"BYE","opponent":"BYE WEEK","opponentAbbr":"BYE","location":"bye","venue":"Orchard Park, NY","network":"—","status":"bye","result":null,"overtime":false,"billsScore":null,"oppScore":null,"recordAfter":"5-1","headline":"Week 7 Bye — Defensive Reset Launches 6-Game Winning Streak","summary":"Following their 5-1 start, Jim Leonhard's 3-4 defense tightened dramatically out of the bye, allowing just 47 total points across the next five games (9.4 PPG).","quarters":null,"boxScore":null,"topPerformers":[],"tags":["bye"]},{"week":8,"date":"2026-11-01","day":"Sun","timeET":"1:00 PM","opponent":"Baltimore Ravens","opponentAbbr":"BAL","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":36,"oppScore":10,"recordAfter":"6-1","headline":"Bills crush Ravens 36-10 as Allen breaks Jim Kelly's combined TD record","summary":"Out of the bye, Buffalo's defense suffocated Baltimore to just 144 total yards (68 passing) and 3 takeaways (+23.13 defensive EPA). With Jim Kelly cheering in the Highmark stands, Josh Allen surpassed Kelly for the most combined (regular + postseason) passing TDs in Bills history.","quarters":null,"boxScore":{"billsTotalYds":426,"billsPassYds":280,"billsRushYds":146,"billsTurnovers":2,"oppTotalYds":144,"oppPassYds":68,"oppRushYds":76,"oppTurnovers":3,"epaOffense":3.7,"epaDefense":23.13},"topPerformers":["Bills Defense: 144 total yds allowed, 3 takeaways, +23.13 EPA","Josh Allen: Passed Jim Kelly for franchise combined passing TDs"],"tags":["blowout","defensive-masterclass","milestone"]},{"week":9,"date":"2026-11-09","day":"Mon","timeET":"8:15 PM","opponent":"Minnesota Vikings","opponentAbbr":"MIN","location":"away","venue":"U.S. Bank Stadium, Minneapolis, MN","network":"ESPN/ABC","status":"final","result":"W","overtime":false,"billsScore":23,"oppScore":6,"recordAfter":"7-1","headline":"Leonhard's defense stifles 10-win Vikings on Monday Night Football","summary":"In a statement road victory against a fellow 10-win contender, Buffalo's defense held Minnesota without a touchdown — just 178 total yards, 9 first downs, and 3 takeaways (+22.83 defensive EPA).","quarters":null,"boxScore":{"billsTotalYds":339,"billsPassYds":205,"billsRushYds":134,"billsTurnovers":1,"oppTotalYds":178,"oppPassYds":127,"oppRushYds":51,"oppTurnovers":3,"epaOffense":-1.94,"epaDefense":22.83},"topPerformers":["Bills Defense: 6 pts, 178 yds, 51 rush yds, 3 takeaways (+22.83 EPA)"],"tags":["primetime","mnf","defensive-masterclass","nfc-north-sweep"]},{"week":10,"date":"2026-11-15","day":"Sun","timeET":"1:00 PM","opponent":"New York Jets","opponentAbbr":"NYJ","location":"away","venue":"MetLife Stadium, East Rutherford, NJ","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":31,"oppScore":12,"recordAfter":"8-1","headline":"Ground game erupts for 201 yards as Bills cruise past Jets at MetLife","summary":"Buffalo dominated on the ground (201 rushing yards, +17.73 offensive EPA) while forcing 2 takeaways to stretch their winning streak to five games and acquire safety Amani Hooker via trade the same week.","quarters":null,"boxScore":{"billsTotalYds":389,"billsPassYds":188,"billsRushYds":201,"billsTurnovers":2,"oppTotalYds":376,"oppPassYds":267,"oppRushYds":109,"oppTurnovers":2,"epaOffense":17.73,"epaDefense":3.3},"topPerformers":["Bills Rushing Attack: 201 yds","Offense: +17.73 EPA"],"tags":["afc-east","road-win"]},{"week":11,"date":"2026-11-22","day":"Sun","timeET":"1:00 PM","opponent":"Miami Dolphins","opponentAbbr":"MIA","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":26,"oppScore":9,"recordAfter":"9-1","headline":"Bills lock up 8th straight winning season by shutting down Dolphins","summary":"Buffalo rolled to 405 total yards (310 net passing) while holding Miami to 185 total yards and zero touchdowns to secure their eighth consecutive winning season and extend the win streak to six.","quarters":null,"boxScore":{"billsTotalYds":405,"billsPassYds":310,"billsRushYds":95,"billsTurnovers":2,"oppTotalYds":185,"oppPassYds":86,"oppRushYds":99,"oppTurnovers":1,"epaOffense":4.57,"epaDefense":15.41},"topPerformers":["Bills Pass Offense: 310 net yds","Bills Defense: 86 pass yds allowed (+15.41 EPA)"],"tags":["afc-east","defensive-masterclass"]},{"week":12,"date":"2026-11-26","day":"Thu","timeET":"8:20 PM","opponent":"Kansas City Chiefs","opponentAbbr":"KC","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"NBC","status":"final","result":"W","overtime":false,"billsScore":13,"oppScore":10,"recordAfter":"10-1","headline":"Tyler Bass blasts walk-off 57-yard FG in rainy Thanksgiving classic vs. Chiefs","summary":"In a gritty, rain-soaked Thanksgiving night defensive war at Highmark Stadium, Buffalo's ground game (166 rush yds) and defense (holding KC to 241 total yards) set up Tyler Bass to drill a 57-yard walk-off field goal as time expired — giving Buffalo a crucial AFC head-to-head tiebreaker over Kansas City.","quarters":null,"boxScore":{"billsTotalYds":230,"billsPassYds":64,"billsRushYds":166,"billsTurnovers":2,"oppTotalYds":241,"oppPassYds":167,"oppRushYds":74,"oppTurnovers":0,"epaOffense":-8.66,"epaDefense":4.54},"topPerformers":["Tyler Bass: Walk-off 57-yd FG as time expired","Special Teams: +8.39 EPA (season best)","Bills Defense: Held Chiefs to 10 pts, 241 yds"],"tags":["thanksgiving","primetime","walk-off","rivalry","tiebreaker"]},{"week":13,"date":"2026-12-06","day":"Sun","timeET":"4:25 PM","opponent":"New England Patriots","opponentAbbr":"NE","location":"away","venue":"Gillette Stadium, Foxborough, MA","network":"CBS","status":"final","result":"L","overtime":false,"billsScore":24,"oppScore":26,"recordAfter":"10-2","headline":"Bills rally falls two points short in Foxborough; Patriots complete season sweep","summary":"Buffalo's 7-game winning streak ended at Gillette Stadium as a late comeback fell just short. Remarkably, Buffalo's only two losses of the entire 2026 season both came against New England by a combined 5 points.","quarters":{"bills":[7,3,7,7],"opp":[7,13,3,3],"estimated":false},"boxScore":{"billsTotalYds":353,"billsPassYds":217,"billsRushYds":136,"billsTurnovers":1,"oppTotalYds":361,"oppPassYds":222,"oppRushYds":139,"oppTurnovers":0,"epaOffense":6.68,"epaDefense":-11.87},"topPerformers":["Dalton Kincaid: TD catch in 2nd-half rally"],"tags":["afc-east","road-loss"]},{"week":14,"date":"2026-12-13","day":"Sun","timeET":"8:20 PM","opponent":"Green Bay Packers","opponentAbbr":"GB","location":"away","venue":"Lambeau Field, Green Bay, WI","network":"NBC","status":"final","result":"W","overtime":false,"billsScore":40,"oppScore":37,"recordAfter":"11-2","headline":"Allen breaks Jim Kelly's TD pass record with 5-TD comeback at Lambeau","summary":"Down 30-13 in the 3rd quarter at Lambeau Field, Buffalo scored touchdowns on its final FIVE drives! Josh Allen went 28/34 for 256 yds and 4 pass TDs — passing Jim Kelly's franchise record of 237 career regular-season passing TDs — before punching in the game-winning 1-yard QB sneak with 21 seconds left.","quarters":null,"boxScore":{"billsTotalYds":395,"billsPassYds":256,"billsRushYds":139,"billsTurnovers":2,"oppTotalYds":420,"oppPassYds":282,"oppRushYds":138,"oppTurnovers":0,"epaOffense":21.04,"epaDefense":-26.66},"topPerformers":["Josh Allen: 28/34, 256 yds, 4 pass TD, game-winning 1-yd rush TD (21 sec left)","D.J. Moore: 7 rec, 98 yds, TD","Khalil Shakir: 9 rec, 68 yds, TD (record-breaking #238)"],"tags":["primetime","snf","comeback","milestone","nfc-north-sweep","thriller"]},{"week":15,"date":"2026-12-19","day":"Sat","timeET":"8:20 PM","opponent":"Chicago Bears","opponentAbbr":"CHI","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"CBS","status":"final","result":"W","overtime":false,"billsScore":34,"oppScore":28,"recordAfter":"12-2","headline":"Bills rally from 14-0 down in red helmets to clinch AFC East & sweep NFC North","summary":"Trailing 14-0 early against 11-win Chicago, Buffalo erupted behind Josh Allen (17/28, 296 yds, 4 pass TDs — passing Jim Kelly for franchise completions at 2,875+), D.J. Moore (6 rec, 113 yds, 2 TDs vs. his former team), Khalil Shakir (5 rec, 130 yds, TD), and James Cook (115 rush yds). The defense shut out Caleb Williams for 6 straight possessions with 5 sacks before Keon Coleman recovered Chicago's late onside kick to clinch the AFC East.","quarters":{"bills":[6,3,8,17],"opp":[14,0,0,14],"estimated":false},"boxScore":{"billsTotalYds":444,"billsPassYds":275,"billsRushYds":169,"billsTurnovers":1,"oppTotalYds":465,"oppPassYds":350,"oppRushYds":115,"oppTurnovers":0,"epaOffense":20.34,"epaDefense":-21.56},"topPerformers":["Josh Allen: 17/28, 296 pass yds, 4 TD, 47 rush yds (franchise completions record)","Khalil Shakir: 5 rec, 130 yds, 36-yd TD","D.J. Moore: 6 rec, 113 yds, 2 TD (revenge game)","James Cook: 20 att, 115 rush yds","Bills Pass Rush: 5 sacks on Caleb Williams"],"tags":["afc-east-clinched","primetime","comeback","red-helmets","nfc-north-sweep"]},{"week":16,"date":"2026-12-25","day":"Fri","timeET":"4:30 PM","opponent":"Denver Broncos","opponentAbbr":"DEN","location":"away","venue":"Empower Field at Mile High, Denver, CO","network":"Netflix","status":"upcoming","result":null,"overtime":false,"billsScore":null,"oppScore":null,"recordAfter":null,"headline":"Christmas Day Battle for AFC No. 1 Seed & 2025 Divisional OT Rematch","summary":"The game of the year in the AFC: #1 Bills (12-2) visit #2 Broncos (11-3) on Christmas Day on Netflix. Buffalo seeks payback for last January's 33-30 OT Divisional loss in Denver — and a win gives the Bills a two-game lead plus the head-to-head tiebreaker for the AFC's lone first-round bye. Also a homecoming for Bills DC Jim Leonhard.","quarters":null,"boxScore":null,"topPerformers":[],"tags":["christmas-day","no1-seed-showdown","playoff-rematch","primetime"]},{"week":17,"date":"2027-01-03","day":"Sun","timeET":"1:00 PM","opponent":"Miami Dolphins","opponentAbbr":"MIA","location":"away","venue":"Hard Rock Stadium, Miami Gardens, FL","network":"CBS","status":"upcoming","result":null,"overtime":false,"billsScore":null,"oppScore":null,"recordAfter":null,"headline":"Road finale in South Florida against eliminated 1-13 Dolphins","summary":"If Buffalo beats Denver on Christmas Day, a victory at 1-13 Miami clinches the AFC No. 1 seed outright with a week to spare — allowing starters to rest in Week 18.","quarters":null,"boxScore":null,"topPerformers":[],"tags":["afc-east","potential-seed1-clincher"]},{"week":18,"date":"2027-01-10","day":"Sun","timeET":"TBD","opponent":"New York Jets","opponentAbbr":"NYJ","location":"home","venue":"Highmark Stadium, Orchard Park, NY","network":"TBD","status":"upcoming","result":null,"overtime":false,"billsScore":null,"oppScore":null,"recordAfter":null,"headline":"Regular-season finale at New Highmark Stadium vs. rival Jets","summary":"Buffalo closes the inaugural regular season at New Highmark Stadium (Jan 9 or Jan 10, flex TBD) looking to enter the playoffs healthy and riding momentum toward Super Bowl LXI.","quarters":null,"boxScore":null,"topPerformers":[],"tags":["afc-east","regular-season-finale"]}],"rosterAndStats":{"statsThroughGames":14,"offense":[{"name":"Josh Allen","pos":"QB","number":17,"age":30,"games":14,"role":"Franchise QB / 2024 NFL MVP","stats":{"completions":267,"attempts":416,"compPct":64.2,"passYards":3377,"passTD":24,"interceptions":14,"passerRating":94.6,"qbr":73.3,"rushAttempts":98,"rushYards":499,"rushAvg":5.1,"rushTD":12,"totalTD":36,"comebacks4Q":5,"gameWinningDrives":5},"highlight":"Fastest QB ever to 300 reg-season TDs (Wk 1); broke Jim Kelly's franchise records for passing TDs (Wk 14) and completions (Wk 15). 5 fourth-quarter comebacks."},{"name":"James Cook","pos":"RB","number":4,"age":27,"games":14,"role":"Lead RB / NFL Rushing Leader","stats":{"rushAttempts":290,"rushYards":1441,"rushAvg":5.0,"rushYardsPerGame":102.9,"rushLong":74,"rushTD":13,"receptions":20,"recYards":152,"recTD":1,"scrimmageYards":1593,"totalTD":14},"highlight":"Leads the entire NFL in rushing yards (1,441) after winning the 2025 rushing title (1,621 yds). On pace for ~1,750 rushing yards."},{"name":"Khalil Shakir","pos":"WR","number":10,"age":26,"games":14,"role":"WR1 / Slot & YAC Engine","stats":{"receptions":60,"targets":81,"recYards":860,"yardsPerRec":14.3,"long":61,"recTD":4,"rushYards":36},"highlight":"Leads Buffalo in catches (60) and receiving yards (860); caught Josh Allen's record-breaking 238th TD pass at Lambeau and erupted for 130 yds vs. Bears."},{"name":"D.J. Moore","pos":"WR","number":2,"age":29,"games":12,"role":"WR / 2026 Trade Acquisition","stats":{"receptions":50,"targets":75,"recYards":727,"yardsPerRec":14.5,"long":49,"recTD":7},"highlight":"Acquired from Chicago in March 2026 trade; leads Bills with 7 receiving TDs, including 6 rec, 113 yds, 2 TDs against his former team in Week 15."},{"name":"Dalton Kincaid","pos":"TE","number":86,"age":27,"games":13,"role":"Starting TE","stats":{"receptions":43,"targets":59,"recYards":585,"yardsPerRec":13.6,"long":54,"recTD":3},"highlight":"Opened 2026 with a 130-yd explosion at Houston (most by a Bills TE since 1967) and remains Allen's go-to seam target."},{"name":"Keon Coleman","pos":"WR","number":0,"age":23,"games":13,"role":"Boundary WR","stats":{"receptions":30,"targets":51,"recYards":370,"yardsPerRec":12.3,"long":37,"recTD":4},"highlight":"Red-zone threat with 4 TDs; scored the decisive 4th-quarter slant TD and recovered Chicago's onside kick in Week 15."},{"name":"Ty Johnson","pos":"RB","number":26,"age":29,"games":12,"role":"3rd-Down / Receiving RB","stats":{"receptions":31,"targets":33,"recYards":316,"catchPct":93.9,"rushYards":20},"highlight":"Hyper-reliable checkdown weapon (31 catches on 33 targets — 93.9% catch rate) and clutch third-down converter."},{"name":"Dawson Knox","pos":"TE","number":88,"age":30,"games":14,"role":"Veteran TE / Inline Blocker","stats":{"receptions":19,"recYards":143,"recTD":1},"highlight":"Veteran blocker powering the NFL's #1 rushing TD offense (25 rush TDs) alongside TE Jackson Hawes."},{"name":"Josh Palmer","pos":"WR","number":5,"age":27,"games":6,"role":"Deep Threat WR","stats":{"receptions":4,"recYards":117,"yardsPerRec":29.3,"long":43,"recTD":2},"highlight":"Huge early-season big-play impact: 34-yd game-winning TD at Houston (Wk 1) and 43-yd TD vs. Detroit (Wk 2)."},{"name":"Ray Davis","pos":"RB","number":22,"age":27,"games":14,"role":"RB / All-Pro Kick Returner","stats":{"rushAttempts":23,"rushYards":64,"recYards":46,"kickReturns":23,"kickReturnYards":680,"kickReturnAvg":29.6,"kickReturnLong":70},"highlight":"2025 1st-team All-Pro kick returner averaging 29.6 yards per return (70 long) in 2026."}],"defense":[{"name":"Greg Rousseau","pos":"OLB/EDGE","age":26,"games":12,"stats":{"sacks":12.0,"tackles":35,"solo":22,"tfl":13,"qbHits":34,"forcedFumbles":3,"passesDefended":8},"injuryStatus":"Missed Weeks 14-15 (knee); HC Joe Brady hopeful for Week 16 Christmas Day return at Denver.","highlight":"Career-best 12.0 sacks & 34 QB hits in Jim Leonhard's 3-4 edge role; blocked game-saving OT FG at Rams in Week 5."},{"name":"Terrel Bernard","pos":"ILB","age":27,"games":14,"stats":{"tackles":94,"solo":49,"assist":45,"tfl":5,"interceptions":1,"fumbleRecoveries":1,"passesDefended":3},"highlight":"Team tackle leader (94) and defensive captain anchoring the middle of Leonhard's 3-4 scheme."},{"name":"Dorian Williams","pos":"ILB","age":25,"games":13,"stats":{"tackles":87,"solo":36,"assist":51,"sacks":1.0,"tfl":5,"interceptions":2,"passesDefended":4},"highlight":"2nd on team in tackles (87) and co-leader in interceptions (2)."},{"name":"Cole Bishop","pos":"S","age":24,"games":14,"stats":{"tackles":82,"solo":54,"assist":28,"sacks":1.0,"tfl":4,"forcedFumbles":1,"passesDefended":5},"highlight":"Leads Buffalo in solo tackles (54) and started all 14 games as the rangy centerpiece of the secondary."},{"name":"Davison Igbinosun","pos":"CB","age":22,"games":14,"stats":{"tackles":57,"solo":34,"interceptions":2,"passesDefended":14},"highlight":"Rookie 2nd-round pick (#62, Ohio State) leads the Bills with 14 passes defended and co-leads with 2 INTs."},{"name":"T.J. Parker","pos":"OLB/EDGE","age":22,"games":14,"stats":{"sacks":5.5,"tackles":35,"tfl":4,"qbHits":11,"forcedFumbles":1},"highlight":"Rookie 2nd-round pick (#35, Clemson) ranks 2nd on the Bills with 5.5 sacks and stepped up huge with Rousseau sidelined."},{"name":"Christian Benford","pos":"CB","age":26,"games":11,"stats":{"tackles":43,"solo":32,"passesDefended":11},"highlight":"Lockdown CB1 with 11 passes defended across 11 starts."},{"name":"Ed Oliver","pos":"DL","age":29,"games":11,"stats":{"sacks":3.0,"tackles":27,"tfl":5,"qbHits":15,"fumbleRecoveries":1},"highlight":"Disruptive interior penetrator with 15 QB hits and 3.0 sacks."},{"name":"Deone Walker","pos":"DL","age":22,"games":14,"stats":{"tackles":42,"sacks":1.5,"tfl":6,"passesDefended":7},"highlight":"Started all 14 games on the defensive front; 7 batted passes at the line of scrimmage."},{"name":"Damar Hamlin","pos":"S","age":28,"games":14,"stats":{"tackles":37,"interceptions":1,"passesDefended":2},"highlight":"Played all 14 games with 37 tackles and 1 INT."},{"name":"Bradley Chubb","pos":"OLB","age":30,"games":14,"stats":{"tackles":31,"sacks":1.5,"qbHits":11,"tfl":3},"highlight":"Signed in March 2026 from Miami; started all 14 games opposite Rousseau/Parker."},{"name":"Amani Hooker","pos":"S","age":28,"games":6,"stats":{"tackles":21,"passesDefended":6},"highlight":"Midseason deadline trade acquisition from Tennessee (Nov 10, 2026); immediately stabilized the back end with 6 PD in 6 starts."}],"specialTeams":[{"name":"Tyler Bass","pos":"K","age":29,"games":14,"stats":{"fgMade":29,"fgAtt":30,"fgPct":96.7,"range20to29":"7/7","range30to39":"7/7","range40to49":"9/9","range50to59":"6/7"},"highlight":"Automatic in 2026 (29-for-30, 96.7%) with walk-off winners at Rams (45 yds OT) and vs. Chiefs on Thanksgiving (57 yds)."},{"name":"Tommy Doman Jr.","pos":"P","age":24,"games":14,"stats":{"punts":34,"avg":47.1,"netAvg":42.3,"long":63,"inside20":15,"passComp":1,"passAtt":1,"passYards":30},"highlight":"Rookie 7th-round punter (#239, Florida) averaging 47.1 yds/punt plus a 30-yard fake-punt completion."},{"name":"Greg Dortch","pos":"WR/RET","age":28,"games":14,"stats":{"puntReturns":26,"puntReturnAvg":9.2,"kickReturns":30,"kickReturnYards":835,"kickReturnAvg":27.8},"highlight":"Primary return specialist totaling 1,074 combined return yards."}]},"standings":{"asOfNote":"Verified post-Sunday afternoon Week 15 (Dec 20, 2026). SNF Lions (10-3) at Vikings (10-3) was in late Q4 (Lions 27-24); MNF Patriots (7-6) at Chiefs (9-4) plays Dec 21 at 8:15 PM ET.","afcEast":[{"rank":1,"team":"Buffalo Bills","abbr":"BUF","wins":12,"losses":2,"ties":0,"record":"12-2","pct":0.857,"pf":424,"pa":309,"diff":"+115","status":"Clinched AFC East (z-eligible)","clinched":"xy"},{"rank":2,"team":"New England Patriots","abbr":"NE","wins":7,"losses":6,"ties":0,"record":"7-6","pct":0.538,"pf":291,"pa":286,"diff":"+5","status":"In Hunt (#8 AFC; MNF at Chiefs pending)","clinched":""},{"rank":3,"team":"New York Jets","abbr":"NYJ","wins":5,"losses":9,"ties":0,"record":"5-9","pct":0.357,"status":"Outside Looking In (beat Cardinals Wk 15)","clinched":""},{"rank":4,"team":"Miami Dolphins","abbr":"MIA","wins":1,"losses":13,"ties":0,"record":"1-13","pct":0.071,"status":"Mathematically Eliminated","clinched":"e"}],"playoffPicture":{"afc":{"seeds":[{"seed":1,"team":"Buffalo Bills","city":"Buffalo","nickname":"Bills","abbr":"BUF","division":"AFC East","wins":12,"losses":2,"ties":0,"record":"12-2","tier":"Division Leader (First-Round Bye)","clinched":"AFC East","playoffProb":"100%","qb":"Josh Allen","primaryColor":"#00338D","secondaryColor":"#C60C30","note":"Clinched AFC East (6th in 7 yrs). Faces #2 Broncos on Christmas Day for control of the #1 seed.","simRating":94,"simRatingEstimated":true},{"seed":2,"team":"Denver Broncos","city":"Denver","nickname":"Broncos","abbr":"DEN","division":"AFC West","wins":11,"losses":3,"ties":0,"record":"11-3","tier":"Division Leader","clinched":null,"playoffProb":">99%","qb":"Bo Nix","primaryColor":"#FB4F14","secondaryColor":"#002244","note":"Rallied past Raiders 31-30 on Dec 20; clinches playoff berth if Patriots lose MNF. Hosts Bills on Christmas Day.","simRating":89,"simRatingEstimated":true},{"seed":3,"team":"Jacksonville Jaguars","city":"Jacksonville","nickname":"Jaguars","abbr":"JAX","division":"AFC South","wins":10,"losses":4,"ties":0,"record":"10-4","tier":"Division Leader","clinched":"AFC South","playoffProb":"100%","qb":"Trevor Lawrence","primaryColor":"#006778","secondaryColor":"#D7A22A","note":"Clinched back-to-back AFC South titles on Dec 20 with win over Texans. Elite +137 point differential entering Wk 15.","simRating":88,"simRatingEstimated":true},{"seed":4,"team":"Cincinnati Bengals","city":"Cincinnati","nickname":"Bengals","abbr":"CIN","division":"AFC North","wins":9,"losses":5,"ties":0,"record":"9-5","tier":"Division Leader","clinched":null,"playoffProb":"97%","qb":"Joe Burrow","primaryColor":"#FB4F14","secondaryColor":"#000000","note":"NFL passing yards leader Joe Burrow (3,759+ yds); hold half-game AFC North lead after Week 15 loss to Panthers.","simRating":86,"simRatingEstimated":true},{"seed":5,"team":"Kansas City Chiefs","city":"Kansas City","nickname":"Chiefs","abbr":"KC","division":"AFC West","wins":9,"losses":4,"ties":0,"record":"9-4","tier":"Wild Card 1","clinched":null,"playoffProb":">99%","qb":"Patrick Mahomes","primaryColor":"#E31837","secondaryColor":"#FFB81C","note":"Host Patriots on MNF (Dec 21); chasing Denver in AFC West. Lost to Buffalo 13-10 on Thanksgiving.","simRating":90,"simRatingEstimated":true},{"seed":6,"team":"Pittsburgh Steelers","city":"Pittsburgh","nickname":"Steelers","abbr":"PIT","division":"AFC North","wins":8,"losses":5,"ties":1,"record":"8-5-1","tier":"Wild Card 2","clinched":null,"playoffProb":"91%","qb":"Steelers QB","primaryColor":"#FFB612","secondaryColor":"#101820","note":"Tied Ravens in Week 15 to extend NFL-record streak to 23 straight non-losing seasons; half-game back in AFC North.","simRating":82,"simRatingEstimated":true},{"seed":7,"team":"Cleveland Browns","city":"Cleveland","nickname":"Browns","abbr":"CLE","division":"AFC North","wins":8,"losses":6,"ties":0,"record":"8-6","tier":"Wild Card 3","clinched":null,"playoffProb":"58%","qb":"Browns QB","primaryColor":"#311D00","secondaryColor":"#FF3C00","note":"Fell 21-13 to Giants in Week 15; clinging to a half-game lead over Patriots for the final AFC wild card spot.","simRating":79,"simRatingEstimated":true}],"bubble":[{"rank":8,"team":"New England Patriots","abbr":"NE","record":"7-6","division":"AFC East","note":"Swept Buffalo in 2026; play at Chiefs on MNF (Dec 21) trying to leapfrog Cleveland."},{"rank":9,"team":"Houston Texans","abbr":"HOU","record":"5-9","division":"AFC South","note":"Longshot after Week 15 loss to Jaguars."},{"rank":10,"team":"Las Vegas Raiders","abbr":"LV","record":"5-9","division":"AFC West","note":"Heartbreaking 31-30 loss to Broncos; developing rookie QB Fernando Mendoza."},{"rank":11,"team":"New York Jets","abbr":"NYJ","record":"5-9","division":"AFC East","note":"Beat Cardinals in Week 15; virtually eliminated."}],"eliminated":[{"rank":12,"team":"Baltimore Ravens","abbr":"BAL","record":"4-9-1"},{"rank":13,"team":"Indianapolis Colts","abbr":"IND","record":"4-10"},{"rank":14,"team":"Tennessee Titans","abbr":"TEN","record":"3-11"},{"rank":15,"team":"Los Angeles Chargers","abbr":"LAC","record":"2-12"},{"rank":16,"team":"Miami Dolphins","abbr":"MIA","record":"1-13"}]},"nfc":{"seeds":[{"seed":1,"team":"San Francisco 49ers","city":"San Francisco","nickname":"49ers","abbr":"SF","division":"NFC West","wins":13,"losses":1,"ties":0,"record":"13-1","tier":"Division Leader (First-Round Bye)","clinched":"NFC West","playoffProb":"100%","qb":"Brock Purdy","primaryColor":"#AA0000","secondaryColor":"#B3995D","note":"Best record in the NFL (13-1); clinched NFC West and hold a 2-game lead for NFC No. 1 seed.","simRating":95,"simRatingEstimated":true},{"seed":2,"team":"Chicago Bears","city":"Chicago","nickname":"Bears","abbr":"CHI","division":"NFC North","wins":11,"losses":3,"ties":0,"record":"11-3","tier":"Division Leader","clinched":null,"playoffProb":">99%","qb":"Caleb Williams","primaryColor":"#0B162A","secondaryColor":"#C83803","note":"Lost 34-28 at Buffalo on Dec 19; locked in a fierce 3-way NFC North race with Lions & Vikings.","simRating":89,"simRatingEstimated":true},{"seed":3,"team":"New York Giants","city":"New York","nickname":"Giants","abbr":"NYG","division":"NFC East","wins":8,"losses":5,"ties":1,"record":"8-5-1","tier":"Division Leader","clinched":null,"playoffProb":"94%","qb":"Giants QB","primaryColor":"#0B2265","secondaryColor":"#A71930","note":"Beat Browns 21-13 in Week 15 to open a 2-game lead in the NFC East.","simRating":81,"simRatingEstimated":true},{"seed":4,"team":"Carolina Panthers","city":"Carolina","nickname":"Panthers","abbr":"CAR","division":"NFC South","wins":8,"losses":6,"ties":0,"record":"8-6","tier":"Division Leader","clinched":"NFC South","playoffProb":"100%","qb":"Panthers QB","primaryColor":"#0085CA","secondaryColor":"#101820","note":"Clinched back-to-back NFC South crowns on Dec 20 with a blowout win over Cincinnati + Bucs loss.","simRating":81,"simRatingEstimated":true},{"seed":5,"team":"Detroit Lions","city":"Detroit","nickname":"Lions","abbr":"DET","division":"NFC North","wins":10,"losses":3,"ties":0,"record":"10-3","tier":"Wild Card 1","clinched":null,"playoffProb":">99%","qb":"Jared Goff","primaryColor":"#0076B6","secondaryColor":"#B0B7BC","note":"In Week 15 SNF at Minnesota (led 27-24 late Q4); winner clinches a playoff berth and ties Chicago at 11-3. Lost to Buffalo 41-31 in Week 2.","simRating":90,"simRatingEstimated":true},{"seed":6,"team":"Minnesota Vikings","city":"Minnesota","nickname":"Vikings","abbr":"MIN","division":"NFC North","wins":10,"losses":3,"ties":0,"record":"10-3","tier":"Wild Card 2","clinched":null,"playoffProb":">99%","qb":"Kirk Cousins","primaryColor":"#4F2683","secondaryColor":"#FFC62F","note":"Elite defense; hosting Lions on Week 15 SNF with a playoff berth on the line. Lost to Buffalo 23-6 in Week 9.","simRating":88,"simRatingEstimated":true},{"seed":7,"team":"Seattle Seahawks","city":"Seattle","nickname":"Seahawks","abbr":"SEA","division":"NFC West","wins":9,"losses":5,"ties":0,"record":"9-5","tier":"Wild Card 3 (Defending SB LX Champs)","clinched":null,"playoffProb":"86%","qb":"Seahawks QB","primaryColor":"#002244","secondaryColor":"#69BE28","note":"Defending Super Bowl LX champions (beat Patriots 29-13) powered by NFL receiving leader Jaxon Smith-Njigba (1,613+ yds).","simRating":87,"simRatingEstimated":true}],"bubble":[{"rank":8,"team":"Los Angeles Rams","abbr":"LAR","record":"8-6","division":"NFC West","note":"Eliminated Dallas in Week 15; chasing Seattle for NFC #7 seed."},{"rank":9,"team":"Green Bay Packers","abbr":"GB","record":"8-6","division":"NFC North","note":"Bounced back in Week 15 after 40-37 SNF loss to Buffalo; alive for wild card."},{"rank":10,"team":"Washington Commanders","abbr":"WAS","record":"6-7-1","division":"NFC East","note":"Two games behind Giants in NFC East."}],"eliminated":[{"rank":11,"team":"Tampa Bay Buccaneers","abbr":"TB","record":"5-9"},{"rank":12,"team":"Dallas Cowboys","abbr":"DAL","record":"5-9"},{"rank":13,"team":"Atlanta Falcons","abbr":"ATL","record":"4-10"},{"rank":14,"team":"Arizona Cardinals","abbr":"ARI","record":"4-10"},{"rank":15,"team":"New Orleans Saints","abbr":"NO","record":"4-10"},{"rank":16,"team":"Philadelphia Eagles","abbr":"PHI","record":"4-10"}]}},"playoffSchedule":[{"round":"Wild Card Weekend","dates":"January 16-18, 2027","games":6,"format":"Seeds #2 vs #7, #3 vs #6, #4 vs #5 in both conferences. #1 seeds (currently Bills & 49ers) earn a first-round bye.","networks":"CBS, FOX, NBC (2), ESPN/ABC, Prime Video"},{"round":"Divisional Round","dates":"January 23-24, 2027","games":4,"format":"Re-seeded: #1 seed hosts lowest remaining seed; other two Wild Card winners meet at higher seed.","networks":"CBS, FOX, NBC, ESPN/ABC"},{"round":"Conference Championships","dates":"January 31, 2027","games":2,"format":"AFC Championship (CBS) & NFC Championship (FOX), hosted by higher remaining seed.","networks":"CBS (AFC), FOX (NFC)"},{"round":"Super Bowl LXI","dates":"February 14, 2027","games":1,"format":"AFC Champion vs. NFC Champion at SoFi Stadium, Inglewood, California.","networks":"ABC & ESPN (historic simulcast) + Disney+ / ESPN2 Manningcast / ESPNU / NFL Network"}]},"stadium":{"name":"Highmark Stadium","nickname":"New Highmark Stadium (The New Ralph / Orchard Park Fortress)","location":"Orchard Park, New York (across Abbott Rd from original 1973 Highmark Stadium)","inauguralSeason":2026,"groundbreaking":"2023-06-05","opened":"2026-06-23","firstRegularSeasonGame":{"date":"2026-09-17","matchup":"Buffalo Bills 41, Detroit Lions 31 (Week 2 TNF)","attendance":60644,"legendOfTheGame":"Bruce Smith","halftime":"OneRepublic"},"homeRecord2026":"6-1","capacitySeated":60108,"capacityWithStandingRoom":63000,"capacityExpandableMax":66000,"cost":"$2.1 billion ($850M public funding: $600M NY State, $250M Erie County)","architect":"Populous","constructionManager":"Gilbane | Turner Joint Venture","footprintSqFt":1350000,"playingSurface":"Heated natural Kentucky bluegrass (Tuckahoe Turf Farms) with underground heating coils & grow lights","designHighlights":["Open-air football-first bowl preserving Buffalo's signature winter weather identity — no dome!","360-degree perforated canopy covers ~64-65% of seats, shielding fans from wind & snow while trapping and amplifying crowd noise.","Equipped with the world's largest stadium roof snow-melt system utilizing automated roof sensors.","Radiant seat-zone heating and heated concourses combat Lake Erie winter blasts.","Stacked, steep European-football-inspired sightlines bring Bills Mafia dramatically closer to the turf.","Historic 2026 tradition: First U.S. NFL stadium to perform 'O Canada' alongside the U.S. anthem before every home game, honoring Southern Ontario fans just 25 minutes across the Peace Bridge."]},"superBowlLXI":{"romanNumeral":"LXI","number":61,"date":"2027-02-14","dateDisplay":"Sunday, February 14, 2027","calendarMilestone":"Latest date in Super Bowl history — first ever played on Valentine's Day and Presidents' Day weekend.","venue":"SoFi Stadium","city":"Inglewood, California (Greater Los Angeles)","address":"1001 S Stadium Dr, Inglewood, CA 90301","capacity":70240,"venueHistory":"2nd Super Bowl at SoFi Stadium (after Super Bowl LVI in 2022) and 9th in Greater Los Angeles.","logoTheme":"Southern California ocean waves symbolizing the grit and tenacity of Los Angeles.","broadcast":{"primaryTV":"ABC & ESPN (first-ever broadcast + cable simulcast in Super Bowl history)","streaming":"Disney+, ESPN DTC, NFL+","altcasts":["ESPN2 (Peyton & Eli Manningcast)","ESPNU (Pat McAfee Show Field Pass)","NFL Network (Playbook with Next Gen Stats)","Disney Channel / Disney XD (Star Wars Funday Football — 50th anniversary)"],"announcers":"Joe Buck (play-by-play) & Troy Aikman (analyst — his final ESPN broadcast), Lisa Salters & Laura Rutledge (sidelines)","spanish":"Univision & ESPN Deportes (Rebeca Landa — first woman to call Super Bowl play-by-play in Spanish in U.S.)"},"entertainment":{"halftimeShow":"Jay-Z (Apple Music Super Bowl LXI Halftime Show)","nationalAnthem":"Mariah Carey (first female artist to sing the Super Bowl anthem twice)","americaTheBeautiful":"Lainey Wilson","liftEveryVoiceAndSing":"John Legend (plus Alicia Keys pregame)"},"defendingChampion":{"team":"Seattle Seahawks","superBowl":"Super Bowl LX (Feb 8, 2026 — Levi's Stadium)","score":"Seahawks 29, Patriots 13"},"billsSoFiConnection":"Buffalo already conquered SoFi Stadium in 2026, beating the Rams 37-34 in an overtime Monday Night Football classic in Week 5."},"franchiseHistory":{"founded":1960,"aflChampionships":[{"year":1964,"result":"Bills 20, San Diego Chargers 7"},{"year":1965,"result":"Bills 23, San Diego Chargers 0"}],"superBowlAppearances":[{"game":"Super Bowl XXV","season":1990,"date":"1991-01-27","location":"Tampa Stadium, Tampa, FL","opponent":"New York Giants","score":"Giants 20, Bills 19","story":"The iconic 'Wide Right' heartbreak — Scott Norwood's 47-yard field goal sailed just right with 8 seconds remaining."},{"game":"Super Bowl XXVI","season":1991,"date":"1992-01-26","location":"Metrodome, Minneapolis, MN","opponent":"Washington","score":"Washington 37, Bills 24","story":"K-Gun offense ran into an all-time Washington defense after a 13-3 season."},{"game":"Super Bowl XXVII","season":1992,"date":"1993-01-31","location":"Rose Bowl, Pasadena, CA","opponent":"Dallas Cowboys","score":"Cowboys 52, Bills 17","story":"Followed 'The Comeback' (35-3 rally vs. Oilers); 9 turnovers undid Buffalo in Pasadena."},{"game":"Super Bowl XXVIII","season":1993,"date":"1994-01-30","location":"Georgia Dome, Atlanta, GA","opponent":"Dallas Cowboys","score":"Cowboys 30, Bills 13","story":"Unprecedented 4th consecutive AFC title; Buffalo led 13-6 at halftime before Dallas surged in the 2nd half."}],"joshAllenEraPlayoffs":[{"season":2019,"record":"10-6","seed":5,"finish":"Wild Card","games":["L @ Texans 19-22 (OT)"],"note":"Allen's playoff debut; heartbreaker in Houston."},{"season":2020,"record":"13-3","seed":2,"finish":"AFC Championship","games":["W vs Colts 27-24","W vs Ravens 17-3","L @ Chiefs 24-38"],"note":"First AFC East title & playoff wins since 1995."},{"season":2021,"record":"11-6","seed":3,"finish":"Divisional Round","games":["W vs Patriots 47-17","L @ Chiefs 36-42 (OT)"],"note":"NFL's first 'perfect offensive game' vs. NE, followed by the legendary '13 Seconds' thriller at Arrowhead."},{"season":2022,"record":"13-3","seed":2,"finish":"Divisional Round","games":["W vs Dolphins 34-31","L vs Bengals 10-27"],"note":"Emotional season rallied around Damar Hamlin's recovery."},{"season":2023,"record":"11-6","seed":2,"finish":"Divisional Round","games":["W vs Steelers 31-17","L vs Chiefs 24-27"],"note":"Won 5 straight to steal AFC East; fell 27-24 to KC in Orchard Park."},{"season":2024,"record":"13-4","seed":2,"finish":"AFC Championship","games":["W vs Broncos 31-7","W vs Ravens 27-25","L @ Chiefs 29-32"],"note":"Josh Allen won AP NFL MVP; franchise-record 525 points; fell 32-29 at Arrowhead."},{"season":2025,"record":"12-5","seed":6,"finish":"Divisional Round","games":["W @ Jaguars 27-24","L @ Broncos 30-33 (OT)"],"note":"James Cook won rushing title (1,621 yds); first road playoff win since 1992; OT loss in Denver triggered HC change to Joe Brady."},{"season":2026,"record":"12-2*","seed":1,"finish":"In Progress — Clinched AFC East","games":["Clinched 8th straight playoff berth"],"note":"Best start since 1991; inaugural season at New Highmark Stadium; hunting the franchise's first Lombardi Trophy at Super Bowl LXI."}],"billsMafia":{"mantra":"Where else would you rather be than right here, right now? — Hall of Fame Coach Marv Levy","rallyCry":"Go Bills! / Hey-ey-ey-ey!","fightSong":"The Bills 'Shout!' Song — adapted from The Isley Brothers' 1959 classic by Scott Kemper in 1987; sung by 60,000+ fans after every Buffalo score.","traditions":[{"title":"The 'Shout!' Song","detail":"Whenever the Bills score at Highmark Stadium, 'Hey-ey-ey-ey!' shakes Orchard Park in unison — a 39-year Western New York ritual."},{"title":"Orchard Park Tailgates & Folding Tables","detail":"From Hammer's Lot to Abbott Road, Bills Mafia turns sub-zero Sundays into a carnival of folding-table dives, Pinto Ron's bowling-ball shots and ketchup/mustard baptisms, and wings cooked on car hoods."},{"title":"Lake-Effect Snow Games & Snow Shovelers","detail":"When Lake Erie dumps feet of snow on Orchard Park, thousands of Bills Mafia volunteers grab shovels to clear Highmark Stadium overnight — embracing the open-air winter edge preserved in the new stadium."},{"title":"Philanthropy Powerhouse","detail":"Bills Mafia has raised millions in spontaneous viral donation waves — over $1M to the Patricia Allen Fund at Oishei Children's Hospital, millions to Damar Hamlin's Chasing M's Foundation, plus iconic thank-you donations to Andy Dalton and Lamar Jackson's charities."},{"title":"Cross-Border 'O Canada' Anthem (New in 2026)","detail":"Just 25 minutes from the Canadian border, the Bills became the first U.S. NFL team to perform the Canadian national anthem before every home game at New Highmark Stadium."}]}}};
-window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z","dataSnapshot":"Through Week 15 Sunday afternoon games (Dec 20, 2026). Bills played Saturday night Dec 19 (W 34-28 vs Bears) and clinched the AFC East. Week 15 SNF (Lions at Vikings) was in the final minutes of Q4 (Lions leading 27-24) and MNF (Patriots at Chiefs) is scheduled for Dec 21 at 8:15 PM ET.","sourceDataPath":"/home/antigravity/research/bills-2026-data.json","baselineTrials":20000,"leverageTrialsPerBranch":10000,"prngSeed":20261221,"pythonRuntimeSec":60.78},"methodology":{"ratingScale":"Neutral-field spread points above NFL average (0.0 = league average; 1.0 pt == 25 Elo pts; Elo = 1500 + 25 * Rating).","ratingFormula":"R_i = zero_center(0.45 * (0.90 * SRS_i) + 0.30 * (PythSpread_i + 0.5*SoS_i) + 0.25 * (SmoothedRecSpread_i + 0.5*SoS_i))","parameters":{"hfaPts":2.2,"hfaElo":55.0,"superBowlHfaPts":0.0,"eloPerPoint":25.0,"logisticScalePts":6.9487,"pythagoreanExponent":2.37,"recordLaplacePriorGames":3.0,"srsShrinkage":0.9,"weights":{"srs":0.45,"pythagorean":0.3,"record":0.25}},"winProbabilityFormula":"P(A beats B) = 1 / (1 + exp(-((R_A - R_B + HFA) / 6.9487))) == 1 / (1 + 10^(-(Elo_A - Elo_B + HFA_Elo) / 400))","regularSeasonScope":"All 50 remaining 2026 regular-season games (Week 15 SNF DET@MIN, Week 15 MNF NE@KC, plus full 48-game Weeks 16-18 slate) ensuring every NFL team completes a full 17-game season.","playoffRules":"Full 14-team NFL bracket with #1 seed First-Round Bye, authentic Divisional Round re-seeding (#1 hosts lowest remaining Wild Card winner; other two meet at higher seed), higher seed hosts Conference Championship, and neutral-site Super Bowl LXI at SoFi Stadium.","tiebreakerHierarchy":"Win% -> Division Winner First (honoring clinched divisions BUF, JAX, SF, CAR) -> Head-to-Head (tracking verified 2026 H2H + simulated Weeks 15-18 H2H) -> Division W% (intra-div) -> Conference W% -> Power Rating proxy for SOV/SOS.","monteCarloStandardError":{"at50Pct":0.354,"at20Pct":0.283,"note":"95% CI half-width at 20,000 trials is <= +/-0.69% at p=50% and <= +/-0.55% at p=20%."}},"billsSummary":{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13,"pathBreakdown":{"wildCardOpponents":[{"abbr":"CLE","name":"Cleveland Browns","probPct":7.71,"conditionalSharePct":29.86},{"abbr":"NE","name":"New England Patriots","probPct":7.62,"conditionalSharePct":29.48},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":6.27,"conditionalSharePct":24.27},{"abbr":"CIN","name":"Cincinnati Bengals","probPct":2.85,"conditionalSharePct":11.03},{"abbr":"KC","name":"Kansas City Chiefs","probPct":1.34,"conditionalSharePct":5.19},{"abbr":"DEN","name":"Denver Broncos","probPct":0.04,"conditionalSharePct":0.17}],"divisionalOpponents":[{"abbr":"CIN","name":"Cincinnati Bengals","probPct":17.58,"conditionalSharePct":18.69},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":16.34,"conditionalSharePct":17.37},{"abbr":"KC","name":"Kansas City Chiefs","probPct":15.67,"conditionalSharePct":16.66},{"abbr":"JAX","name":"Jacksonville Jaguars","probPct":14.36,"conditionalSharePct":15.26},{"abbr":"NE","name":"New England Patriots","probPct":12.82,"conditionalSharePct":13.63},{"abbr":"DEN","name":"Denver Broncos","probPct":9.54,"conditionalSharePct":10.13},{"abbr":"CLE","name":"Cleveland Browns","probPct":7.77,"conditionalSharePct":8.26}],"afcChampOpponents":[{"abbr":"JAX","name":"Jacksonville Jaguars","probPct":23.97,"conditionalSharePct":35.94},{"abbr":"DEN","name":"Denver Broncos","probPct":18.73,"conditionalSharePct":28.08},{"abbr":"KC","name":"Kansas City Chiefs","probPct":13.85,"conditionalSharePct":20.76},{"abbr":"CIN","name":"Cincinnati Bengals","probPct":6.09,"conditionalSharePct":9.13},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":2.71,"conditionalSharePct":4.06},{"abbr":"NE","name":"New England Patriots","probPct":0.74,"conditionalSharePct":1.12},{"abbr":"CLE","name":"Cleveland Browns","probPct":0.61,"conditionalSharePct":0.91}],"superBowlOpponents":[{"abbr":"SF","name":"San Francisco 49ers","matchupProbPct":22.15,"shareOfBillsSBsPct":51.24,"billsWinProbGivenMatchupPct":46.0,"simulatedWinRatePct":46.0},{"abbr":"CHI","name":"Chicago Bears","matchupProbPct":6.62,"shareOfBillsSBsPct":15.3,"billsWinProbGivenMatchupPct":55.77,"simulatedWinRatePct":57.9},{"abbr":"MIN","name":"Minnesota Vikings","matchupProbPct":5.08,"shareOfBillsSBsPct":11.75,"billsWinProbGivenMatchupPct":58.75,"simulatedWinRatePct":58.96},{"abbr":"DET","name":"Detroit Lions","matchupProbPct":3.33,"shareOfBillsSBsPct":7.69,"billsWinProbGivenMatchupPct":61.53,"simulatedWinRatePct":61.8},{"abbr":"SEA","name":"Seattle Seahawks","matchupProbPct":2.42,"shareOfBillsSBsPct":5.61,"billsWinProbGivenMatchupPct":58.02,"simulatedWinRatePct":62.27},{"abbr":"CAR","name":"Carolina Panthers","matchupProbPct":1.89,"shareOfBillsSBsPct":4.36,"billsWinProbGivenMatchupPct":71.06,"simulatedWinRatePct":69.5},{"abbr":"NYG","name":"New York Giants","matchupProbPct":1.22,"shareOfBillsSBsPct":2.82,"billsWinProbGivenMatchupPct":77.33,"simulatedWinRatePct":76.64},{"abbr":"LAR","name":"Los Angeles Rams","matchupProbPct":0.43,"shareOfBillsSBsPct":0.99,"billsWinProbGivenMatchupPct":66.65,"simulatedWinRatePct":58.14}]},"wk16AtDenWinProbPct":54.4,"wk17AtMiaWinProbPct":88.3,"wk18VsNyjWinProbPct":84.7},"contenders":[{"abbr":"SF","name":"San Francisco 49ers","conference":"NFC","division":"NFC West","currentRecord":"13-1","pf":427,"pa":279,"pd":148,"srs":9.57,"pythWinPct":0.7327,"rating":8.713,"elo":1717.8,"avgWins":15.32,"makePlayoffsPct":100.0,"seed1Pct":97.25,"seedDistPct":{"1":97.25,"2":2.75,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":99.23,"confChampPct":71.44,"sbAppearPct":51.28,"sbWinPct":30.12},{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13},{"abbr":"JAX","name":"Jacksonville Jaguars","conference":"AFC","division":"AFC South","currentRecord":"10-4","pf":376,"pa":233,"pd":143,"srs":8.71,"pythWinPct":0.7566,"rating":6.717,"elo":1667.9,"avgWins":12.38,"makePlayoffsPct":100.0,"seed1Pct":1.62,"seedDistPct":{"1":1.62,"2":32.81,"3":59.38,"4":6.18,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":73.57,"confChampPct":42.14,"sbAppearPct":20.93,"sbWinPct":10.36},{"abbr":"CHI","name":"Chicago Bears","conference":"NFC","division":"NFC North","currentRecord":"11-3","pf":385,"pa":298,"pd":87,"srs":6.91,"pythWinPct":0.6473,"rating":5.988,"elo":1649.7,"avgWins":12.78,"makePlayoffsPct":99.54,"seed1Pct":2.02,"seedDistPct":{"1":2.02,"2":42.02,"3":0.0,"4":0.0,"5":36.23,"6":17.31,"7":1.96},"divRoundPct":63.04,"confChampPct":35.83,"sbAppearPct":15.49,"sbWinPct":7.73},{"abbr":"DEN","name":"Denver Broncos","conference":"AFC","division":"AFC West","currentRecord":"11-3","pf":337,"pa":299,"pd":38,"srs":3.81,"pythWinPct":0.5704,"rating":4.168,"elo":1604.2,"avgWins":12.82,"makePlayoffsPct":100.0,"seed1Pct":24.16,"seedDistPct":{"1":24.16,"2":35.04,"3":4.13,"4":4.32,"5":31.11,"6":1.09,"7":0.15},"divRoundPct":68.23,"confChampPct":33.95,"sbAppearPct":14.19,"sbWinPct":5.67},{"abbr":"MIN","name":"Minnesota Vikings","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":254,"pa":201,"pd":53,"srs":5.18,"pythWinPct":0.6352,"rating":5.14,"elo":1628.5,"avgWins":12.63,"makePlayoffsPct":99.41,"seed1Pct":0.2,"seedDistPct":{"1":0.2,"2":39.3,"3":0.0,"4":0.0,"5":30.64,"6":19.09,"7":10.19},"divRoundPct":57.83,"confChampPct":29.98,"sbAppearPct":11.79,"sbWinPct":5.6},{"abbr":"KC","name":"Kansas City Chiefs","conference":"AFC","division":"AFC West","currentRecord":"9-4","pf":318,"pa":216,"pd":102,"srs":7.25,"pythWinPct":0.7144,"rating":5.759,"elo":1644.0,"avgWins":11.84,"makePlayoffsPct":98.61,"seed1Pct":0.06,"seedDistPct":{"1":0.06,"2":11.54,"3":18.62,"4":2.13,"5":54.85,"6":8.22,"7":3.19},"divRoundPct":57.78,"confChampPct":26.48,"sbAppearPct":11.62,"sbWinPct":5.26},{"abbr":"DET","name":"Detroit Lions","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":374,"pa":295,"pd":79,"srs":4.78,"pythWinPct":0.637,"rating":4.334,"elo":1608.3,"avgWins":11.98,"makePlayoffsPct":95.15,"seed1Pct":0.53,"seedDistPct":{"1":0.53,"2":15.95,"3":0.0,"4":0.0,"5":26.92,"6":27.34,"7":24.42},"divRoundPct":49.66,"confChampPct":20.25,"sbAppearPct":7.64,"sbWinPct":3.38},{"abbr":"SEA","name":"Seattle Seahawks","conference":"NFC","division":"NFC West","currentRecord":"9-5","pf":339,"pa":232,"pd":107,"srs":7.04,"pythWinPct":0.7107,"rating":5.349,"elo":1633.7,"avgWins":10.74,"makePlayoffsPct":72.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.91,"6":29.25,"7":36.93},"divRoundPct":36.83,"confChampPct":13.2,"sbAppearPct":5.79,"sbWinPct":2.59},{"abbr":"CIN","name":"Cincinnati Bengals","conference":"AFC","division":"AFC North","currentRecord":"9-5","pf":377,"pa":316,"pd":61,"srs":3.26,"pythWinPct":0.6031,"rating":2.677,"elo":1566.9,"avgWins":11.18,"makePlayoffsPct":95.29,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.81,"3":9.99,"4":56.53,"5":1.76,"6":16.88,"7":9.31},"divRoundPct":44.05,"confChampPct":14.49,"sbAppearPct":5.0,"sbWinPct":1.79},{"abbr":"CAR","name":"Carolina Panthers","conference":"NFC","division":"NFC South","currentRecord":"8-6","pf":406,"pa":374,"pd":32,"srs":1.79,"pythWinPct":0.5485,"rating":1.357,"elo":1533.9,"avgWins":9.59,"makePlayoffsPct":100.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":35.95,"4":64.05,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":44.17,"confChampPct":15.83,"sbAppearPct":4.25,"sbWinPct":1.48},{"abbr":"PIT","name":"Pittsburgh Steelers","conference":"AFC","division":"AFC North","currentRecord":"8-5-1","pf":276,"pa":256,"pd":20,"srs":1.63,"pythWinPct":0.5445,"rating":1.661,"elo":1541.5,"avgWins":10.42,"makePlayoffsPct":91.36,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.03,"3":1.84,"4":20.26,"5":5.27,"6":45.33,"7":18.63},"divRoundPct":30.84,"confChampPct":8.62,"sbAppearPct":2.7,"sbWinPct":0.84},{"abbr":"NYG","name":"New York Giants","conference":"NFC","division":"NFC East","currentRecord":"8-5-1","pf":314,"pa":328,"pd":-14,"srs":-2.3,"pythWinPct":0.4742,"rating":-0.93,"elo":1476.8,"avgWins":10.0,"makePlayoffsPct":99.84,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":63.97,"4":35.87,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":36.83,"confChampPct":10.34,"sbAppearPct":2.48,"sbWinPct":0.71},{"abbr":"NE","name":"New England Patriots","conference":"AFC","division":"AFC East","currentRecord":"7-6","pf":291,"pa":286,"pd":5,"srs":2.78,"pythWinPct":0.5103,"rating":2.046,"elo":1551.2,"avgWins":9.24,"makePlayoffsPct":60.19,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.65,"6":16.05,"7":38.49},"divRoundPct":18.34,"confChampPct":4.99,"sbAppearPct":1.75,"sbWinPct":0.61},{"abbr":"LAR","name":"Los Angeles Rams","conference":"NFC","division":"NFC West","currentRecord":"8-6","pf":326,"pa":267,"pd":59,"srs":3.81,"pythWinPct":0.6161,"rating":2.787,"elo":1569.7,"avgWins":9.37,"makePlayoffsPct":27.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.21,"6":5.03,"7":21.84},"divRoundPct":9.85,"confChampPct":2.48,"sbAppearPct":1.01,"sbWinPct":0.46},{"abbr":"CLE","name":"Cleveland Browns","conference":"AFC","division":"AFC North","currentRecord":"8-6","pf":268,"pa":280,"pd":-12,"srs":-1.96,"pythWinPct":0.4741,"rating":-0.946,"elo":1476.3,"avgWins":9.55,"makePlayoffsPct":54.55,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.23,"4":10.3,"5":1.35,"6":12.44,"7":30.23},"divRoundPct":13.1,"confChampPct":2.64,"sbAppearPct":0.59,"sbWinPct":0.15},{"abbr":"GB","name":"Green Bay Packers","conference":"NFC","division":"NFC North","currentRecord":"8-6","pf":337,"pa":314,"pd":23,"srs":3.34,"pythWinPct":0.5418,"rating":2.536,"elo":1563.4,"avgWins":9.51,"makePlayoffsPct":6.74,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.09,"6":2.0,"7":4.66},"divRoundPct":2.53,"confChampPct":0.65,"sbAppearPct":0.24,"sbWinPct":0.1},{"abbr":"WAS","name":"Washington Commanders","conference":"NFC","division":"NFC East","currentRecord":"6-7-1","pf":308,"pa":328,"pd":-20,"srs":-3.13,"pythWinPct":0.4628,"rating":-2.295,"elo":1442.6,"avgWins":7.47,"makePlayoffsPct":0.16,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.08,"4":0.08,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.04,"confChampPct":0.01,"sbAppearPct":0.01,"sbWinPct":0.0}],"allTeams":{"BUF":{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13},"NE":{"abbr":"NE","name":"New England Patriots","conference":"AFC","division":"AFC East","currentRecord":"7-6","pf":291,"pa":286,"pd":5,"srs":2.78,"pythWinPct":0.5103,"rating":2.046,"elo":1551.2,"avgWins":9.24,"makePlayoffsPct":60.19,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.65,"6":16.05,"7":38.49},"divRoundPct":18.34,"confChampPct":4.99,"sbAppearPct":1.75,"sbWinPct":0.61},"NYJ":{"abbr":"NYJ","name":"New York Jets","conference":"AFC","division":"AFC East","currentRecord":"5-9","pf":301,"pa":328,"pd":-27,"srs":-1.93,"pythWinPct":0.4493,"rating":-2.084,"elo":1447.9,"avgWins":5.92,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"MIA":{"abbr":"MIA","name":"Miami Dolphins","conference":"AFC","division":"AFC East","currentRecord":"1-13","pf":209,"pa":371,"pd":-162,"srs":-8.67,"pythWinPct":0.2042,"rating":-8.648,"elo":1283.8,"avgWins":1.76,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"CIN":{"abbr":"CIN","name":"Cincinnati Bengals","conference":"AFC","division":"AFC North","currentRecord":"9-5","pf":377,"pa":316,"pd":61,"srs":3.26,"pythWinPct":0.6031,"rating":2.677,"elo":1566.9,"avgWins":11.18,"makePlayoffsPct":95.29,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.81,"3":9.99,"4":56.53,"5":1.76,"6":16.88,"7":9.31},"divRoundPct":44.05,"confChampPct":14.49,"sbAppearPct":5.0,"sbWinPct":1.79},"PIT":{"abbr":"PIT","name":"Pittsburgh Steelers","conference":"AFC","division":"AFC North","currentRecord":"8-5-1","pf":276,"pa":256,"pd":20,"srs":1.63,"pythWinPct":0.5445,"rating":1.661,"elo":1541.5,"avgWins":10.42,"makePlayoffsPct":91.36,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.03,"3":1.84,"4":20.26,"5":5.27,"6":45.33,"7":18.63},"divRoundPct":30.84,"confChampPct":8.62,"sbAppearPct":2.7,"sbWinPct":0.84},"CLE":{"abbr":"CLE","name":"Cleveland Browns","conference":"AFC","division":"AFC North","currentRecord":"8-6","pf":268,"pa":280,"pd":-12,"srs":-1.96,"pythWinPct":0.4741,"rating":-0.946,"elo":1476.3,"avgWins":9.55,"makePlayoffsPct":54.55,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.23,"4":10.3,"5":1.35,"6":12.44,"7":30.23},"divRoundPct":13.1,"confChampPct":2.64,"sbAppearPct":0.59,"sbWinPct":0.15},"BAL":{"abbr":"BAL","name":"Baltimore Ravens","conference":"AFC","division":"AFC North","currentRecord":"4-9-1","pf":310,"pa":366,"pd":-56,"srs":-4.8,"pythWinPct":0.4029,"rating":-4.082,"elo":1398.0,"avgWins":5.55,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"JAX":{"abbr":"JAX","name":"Jacksonville Jaguars","conference":"AFC","division":"AFC South","currentRecord":"10-4","pf":376,"pa":233,"pd":143,"srs":8.71,"pythWinPct":0.7566,"rating":6.717,"elo":1667.9,"avgWins":12.38,"makePlayoffsPct":100.0,"seed1Pct":1.62,"seedDistPct":{"1":1.62,"2":32.81,"3":59.38,"4":6.18,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":73.57,"confChampPct":42.14,"sbAppearPct":20.93,"sbWinPct":10.36},"HOU":{"abbr":"HOU","name":"Houston Texans","conference":"AFC","division":"AFC South","currentRecord":"5-9","pf":324,"pa":296,"pd":28,"srs":0.7,"pythWinPct":0.5533,"rating":-0.506,"elo":1487.3,"avgWins":6.73,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"IND":{"abbr":"IND","name":"Indianapolis Colts","conference":"AFC","division":"AFC South","currentRecord":"4-10","pf":282,"pa":351,"pd":-69,"srs":-5.83,"pythWinPct":0.3731,"rating":-5.016,"elo":1374.6,"avgWins":4.8,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"TEN":{"abbr":"TEN","name":"Tennessee Titans","conference":"AFC","division":"AFC South","currentRecord":"3-11","pf":288,"pa":392,"pd":-104,"srs":-7.63,"pythWinPct":0.325,"rating":-6.488,"elo":1337.8,"avgWins":3.85,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"DEN":{"abbr":"DEN","name":"Denver Broncos","conference":"AFC","division":"AFC West","currentRecord":"11-3","pf":337,"pa":299,"pd":38,"srs":3.81,"pythWinPct":0.5704,"rating":4.168,"elo":1604.2,"avgWins":12.82,"makePlayoffsPct":100.0,"seed1Pct":24.16,"seedDistPct":{"1":24.16,"2":35.04,"3":4.13,"4":4.32,"5":31.11,"6":1.09,"7":0.15},"divRoundPct":68.23,"confChampPct":33.95,"sbAppearPct":14.19,"sbWinPct":5.67},"KC":{"abbr":"KC","name":"Kansas City Chiefs","conference":"AFC","division":"AFC West","currentRecord":"9-4","pf":318,"pa":216,"pd":102,"srs":7.25,"pythWinPct":0.7144,"rating":5.759,"elo":1644.0,"avgWins":11.84,"makePlayoffsPct":98.61,"seed1Pct":0.06,"seedDistPct":{"1":0.06,"2":11.54,"3":18.62,"4":2.13,"5":54.85,"6":8.22,"7":3.19},"divRoundPct":57.78,"confChampPct":26.48,"sbAppearPct":11.62,"sbWinPct":5.26},"LV":{"abbr":"LV","name":"Las Vegas Raiders","conference":"AFC","division":"AFC West","currentRecord":"5-9","pf":339,"pa":412,"pd":-73,"srs":-4.41,"pythWinPct":0.3865,"rating":-3.409,"elo":1414.8,"avgWins":6.39,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"LAC":{"abbr":"LAC","name":"Los Angeles Chargers","conference":"AFC","division":"AFC West","currentRecord":"2-12","pf":252,"pa":370,"pd":-118,"srs":-7.13,"pythWinPct":0.2869,"rating":-6.817,"elo":1329.6,"avgWins":2.8,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"NYG":{"abbr":"NYG","name":"New York Giants","conference":"NFC","division":"NFC East","currentRecord":"8-5-1","pf":314,"pa":328,"pd":-14,"srs":-2.3,"pythWinPct":0.4742,"rating":-0.93,"elo":1476.8,"avgWins":10.0,"makePlayoffsPct":99.84,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":63.97,"4":35.87,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":36.83,"confChampPct":10.34,"sbAppearPct":2.48,"sbWinPct":0.71},"WAS":{"abbr":"WAS","name":"Washington Commanders","conference":"NFC","division":"NFC East","currentRecord":"6-7-1","pf":308,"pa":328,"pd":-20,"srs":-3.13,"pythWinPct":0.4628,"rating":-2.295,"elo":1442.6,"avgWins":7.47,"makePlayoffsPct":0.16,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.08,"4":0.08,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.04,"confChampPct":0.01,"sbAppearPct":0.01,"sbWinPct":0.0},"DAL":{"abbr":"DAL","name":"Dallas Cowboys","conference":"NFC","division":"NFC East","currentRecord":"5-9","pf":408,"pa":417,"pd":-9,"srs":-3.14,"pythWinPct":0.4871,"rating":-2.946,"elo":1426.3,"avgWins":6.16,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"PHI":{"abbr":"PHI","name":"Philadelphia Eagles","conference":"NFC","division":"NFC East","currentRecord":"4-10","pf":261,"pa":366,"pd":-105,"srs":-8.3,"pythWinPct":0.3097,"rating":-6.578,"elo":1335.5,"avgWins":4.69,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"CHI":{"abbr":"CHI","name":"Chicago Bears","conference":"NFC","division":"NFC North","currentRecord":"11-3","pf":385,"pa":298,"pd":87,"srs":6.91,"pythWinPct":0.6473,"rating":5.988,"elo":1649.7,"avgWins":12.78,"makePlayoffsPct":99.54,"seed1Pct":2.02,"seedDistPct":{"1":2.02,"2":42.02,"3":0.0,"4":0.0,"5":36.23,"6":17.31,"7":1.96},"divRoundPct":63.04,"confChampPct":35.83,"sbAppearPct":15.49,"sbWinPct":7.73},"DET":{"abbr":"DET","name":"Detroit Lions","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":374,"pa":295,"pd":79,"srs":4.78,"pythWinPct":0.637,"rating":4.334,"elo":1608.3,"avgWins":11.98,"makePlayoffsPct":95.15,"seed1Pct":0.53,"seedDistPct":{"1":0.53,"2":15.95,"3":0.0,"4":0.0,"5":26.92,"6":27.34,"7":24.42},"divRoundPct":49.66,"confChampPct":20.25,"sbAppearPct":7.64,"sbWinPct":3.38},"MIN":{"abbr":"MIN","name":"Minnesota Vikings","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":254,"pa":201,"pd":53,"srs":5.18,"pythWinPct":0.6352,"rating":5.14,"elo":1628.5,"avgWins":12.63,"makePlayoffsPct":99.41,"seed1Pct":0.2,"seedDistPct":{"1":0.2,"2":39.3,"3":0.0,"4":0.0,"5":30.64,"6":19.09,"7":10.19},"divRoundPct":57.83,"confChampPct":29.98,"sbAppearPct":11.79,"sbWinPct":5.6},"GB":{"abbr":"GB","name":"Green Bay Packers","conference":"NFC","division":"NFC North","currentRecord":"8-6","pf":337,"pa":314,"pd":23,"srs":3.34,"pythWinPct":0.5418,"rating":2.536,"elo":1563.4,"avgWins":9.51,"makePlayoffsPct":6.74,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.09,"6":2.0,"7":4.66},"divRoundPct":2.53,"confChampPct":0.65,"sbAppearPct":0.24,"sbWinPct":0.1},"CAR":{"abbr":"CAR","name":"Carolina Panthers","conference":"NFC","division":"NFC South","currentRecord":"8-6","pf":406,"pa":374,"pd":32,"srs":1.79,"pythWinPct":0.5485,"rating":1.357,"elo":1533.9,"avgWins":9.59,"makePlayoffsPct":100.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":35.95,"4":64.05,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":44.17,"confChampPct":15.83,"sbAppearPct":4.25,"sbWinPct":1.48},"TB":{"abbr":"TB","name":"Tampa Bay Buccaneers","conference":"NFC","division":"NFC South","currentRecord":"5-9","pf":316,"pa":323,"pd":-7,"srs":-0.2,"pythWinPct":0.487,"rating":-0.985,"elo":1475.4,"avgWins":6.5,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"ATL":{"abbr":"ATL","name":"Atlanta Falcons","conference":"NFC","division":"NFC South","currentRecord":"4-10","pf":262,"pa":354,"pd":-92,"srs":-4.27,"pythWinPct":0.3289,"rating":-3.911,"elo":1402.2,"avgWins":5.31,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"NO":{"abbr":"NO","name":"New Orleans Saints","conference":"NFC","division":"NFC South","currentRecord":"4-10","pf":311,"pa":381,"pd":-70,"srs":-4.5,"pythWinPct":0.382,"rating":-4.014,"elo":1399.7,"avgWins":5.58,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"SF":{"abbr":"SF","name":"San Francisco 49ers","conference":"NFC","division":"NFC West","currentRecord":"13-1","pf":427,"pa":279,"pd":148,"srs":9.57,"pythWinPct":0.7327,"rating":8.713,"elo":1717.8,"avgWins":15.32,"makePlayoffsPct":100.0,"seed1Pct":97.25,"seedDistPct":{"1":97.25,"2":2.75,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":99.23,"confChampPct":71.44,"sbAppearPct":51.28,"sbWinPct":30.12},"SEA":{"abbr":"SEA","name":"Seattle Seahawks","conference":"NFC","division":"NFC West","currentRecord":"9-5","pf":339,"pa":232,"pd":107,"srs":7.04,"pythWinPct":0.7107,"rating":5.349,"elo":1633.7,"avgWins":10.74,"makePlayoffsPct":72.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.91,"6":29.25,"7":36.93},"divRoundPct":36.83,"confChampPct":13.2,"sbAppearPct":5.79,"sbWinPct":2.59},"LAR":{"abbr":"LAR","name":"Los Angeles Rams","conference":"NFC","division":"NFC West","currentRecord":"8-6","pf":326,"pa":267,"pd":59,"srs":3.81,"pythWinPct":0.6161,"rating":2.787,"elo":1569.7,"avgWins":9.37,"makePlayoffsPct":27.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.21,"6":5.03,"7":21.84},"divRoundPct":9.85,"confChampPct":2.48,"sbAppearPct":1.01,"sbWinPct":0.46},"ARI":{"abbr":"ARI","name":"Arizona Cardinals","conference":"NFC","division":"NFC West","currentRecord":"4-10","pf":261,"pa":423,"pd":-162,"srs":-9.77,"pythWinPct":0.2415,"rating":-7.174,"elo":1320.7,"avgWins":4.88,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0}},"leverageTable":[{"gameId":"wk16_BUF_DEN","week":16,"away":"BUF","home":"DEN","label":"Wk 16 Christmas: BUF @ DEN","isBillsGame":true,"awayWinProbPct":54.4,"homeWinProbPct":45.6,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":99.09,"billsConfChampPct":73.08,"billsSbAppearPct":47.32,"billsSbWinPct":25.72},"ifHomeWins":{"billsSeed1Pct":45.41,"billsConfChampPct":59.33,"billsSbAppearPct":36.88,"billsSbWinPct":19.87},"swing":{"seed1DeltaPct":53.68,"confChampDeltaPct":13.75,"sbAppearDeltaPct":10.44,"sbWinDeltaPct":5.85},"favorableOutcome":"BUF wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_DEN_NE","week":17,"away":"DEN","home":"NE","label":"Wk 17: DEN @ NE","isBillsGame":false,"awayWinProbPct":49.7,"homeWinProbPct":50.3,"billsRootFor":"NE","ifAwayWins":{"billsSeed1Pct":58.33,"billsConfChampPct":63.01,"billsSbAppearPct":39.73,"billsSbWinPct":20.64},"ifHomeWins":{"billsSeed1Pct":89.89,"billsConfChampPct":70.36,"billsSbAppearPct":45.66,"billsSbWinPct":24.17},"swing":{"seed1DeltaPct":31.56,"confChampDeltaPct":7.35,"sbAppearDeltaPct":5.93,"sbWinDeltaPct":3.53},"favorableOutcome":"NE wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk18_NYJ_BUF","week":18,"away":"NYJ","home":"BUF","label":"Wk 18: NYJ @ BUF","isBillsGame":true,"awayWinProbPct":15.3,"homeWinProbPct":84.7,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":55.51,"billsConfChampPct":59.89,"billsSbAppearPct":38.33,"billsSbWinPct":20.32},"ifHomeWins":{"billsSeed1Pct":78.34,"billsConfChampPct":67.89,"billsSbAppearPct":44.14,"billsSbWinPct":23.46},"swing":{"seed1DeltaPct":22.83,"confChampDeltaPct":8.0,"sbAppearDeltaPct":5.81,"sbWinDeltaPct":3.14},"favorableOutcome":"BUF wins","unfavorableOutcome":"NYJ wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_BUF_MIA","week":17,"away":"BUF","home":"MIA","label":"Wk 17: BUF @ MIA","isBillsGame":true,"awayWinProbPct":88.3,"homeWinProbPct":11.7,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":76.75,"billsConfChampPct":67.33,"billsSbAppearPct":43.34,"billsSbWinPct":22.81},"ifHomeWins":{"billsSeed1Pct":54.15,"billsConfChampPct":59.65,"billsSbAppearPct":37.75,"billsSbWinPct":20.1},"swing":{"seed1DeltaPct":22.6,"confChampDeltaPct":7.68,"sbAppearDeltaPct":5.59,"sbWinDeltaPct":2.71},"favorableOutcome":"BUF wins","unfavorableOutcome":"MIA wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk18_LAC_DEN","week":18,"away":"LAC","home":"DEN","label":"Wk 18: LAC @ DEN","isBillsGame":false,"awayWinProbPct":13.0,"homeWinProbPct":87.0,"billsRootFor":"LAC","ifAwayWins":{"billsSeed1Pct":91.74,"billsConfChampPct":71.38,"billsSbAppearPct":45.5,"billsSbWinPct":24.21},"ifHomeWins":{"billsSeed1Pct":71.78,"billsConfChampPct":65.75,"billsSbAppearPct":41.77,"billsSbWinPct":22.37},"swing":{"seed1DeltaPct":19.96,"confChampDeltaPct":5.63,"sbAppearDeltaPct":3.73,"sbWinDeltaPct":1.84},"favorableOutcome":"LAC wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_JAX_DAL","week":16,"away":"JAX","home":"DAL","label":"Wk 16 SNF: JAX @ DAL","isBillsGame":false,"awayWinProbPct":74.5,"homeWinProbPct":25.5,"billsRootFor":"DAL","ifAwayWins":{"billsSeed1Pct":74.33,"billsConfChampPct":66.68,"billsSbAppearPct":43.58,"billsSbWinPct":22.94},"ifHomeWins":{"billsSeed1Pct":75.98,"billsConfChampPct":67.5,"billsSbAppearPct":44.32,"billsSbWinPct":23.23},"swing":{"seed1DeltaPct":1.65,"confChampDeltaPct":0.82,"sbAppearDeltaPct":0.74,"sbWinDeltaPct":0.29},"favorableOutcome":"DAL wins","unfavorableOutcome":"JAX wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_SF_KC","week":16,"away":"SF","home":"KC","label":"Wk 16: SF @ KC","isBillsGame":false,"awayWinProbPct":52.7,"homeWinProbPct":47.3,"billsRootFor":"KC","ifAwayWins":{"billsSeed1Pct":73.46,"billsConfChampPct":66.06,"billsSbAppearPct":42.96,"billsSbWinPct":23.13},"ifHomeWins":{"billsSeed1Pct":74.94,"billsConfChampPct":66.86,"billsSbAppearPct":43.12,"billsSbWinPct":23.28},"swing":{"seed1DeltaPct":1.48,"confChampDeltaPct":0.8,"sbAppearDeltaPct":0.16,"sbWinDeltaPct":0.15},"favorableOutcome":"KC wins","unfavorableOutcome":"SF wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk15_NE_KC","week":15,"away":"NE","home":"KC","label":"Wk 15 MNF: NE @ KC","isBillsGame":false,"awayWinProbPct":29.9,"homeWinProbPct":70.1,"billsRootFor":"NE","ifAwayWins":{"billsSeed1Pct":73.16,"billsConfChampPct":65.84,"billsSbAppearPct":43.13,"billsSbWinPct":22.34},"ifHomeWins":{"billsSeed1Pct":73.99,"billsConfChampPct":66.7,"billsSbAppearPct":43.23,"billsSbWinPct":22.24},"swing":{"seed1DeltaPct":-0.83,"confChampDeltaPct":-0.86,"sbAppearDeltaPct":-0.1,"sbWinDeltaPct":0.1},"favorableOutcome":"NE wins","unfavorableOutcome":"KC wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_LAR_SEA","week":16,"away":"LAR","home":"SEA","label":"Wk 16: LAR @ SEA","isBillsGame":false,"awayWinProbPct":33.5,"homeWinProbPct":66.5,"billsRootFor":"LAR","ifAwayWins":{"billsSeed1Pct":74.07,"billsConfChampPct":66.55,"billsSbAppearPct":43.49,"billsSbWinPct":22.93},"ifHomeWins":{"billsSeed1Pct":74.07,"billsConfChampPct":66.55,"billsSbAppearPct":43.49,"billsSbWinPct":22.85},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.08},"favorableOutcome":"LAR wins","unfavorableOutcome":"SEA wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_DET_CHI","week":17,"away":"DET","home":"CHI","label":"Wk 17: DET @ CHI","isBillsGame":false,"awayWinProbPct":36.5,"homeWinProbPct":63.5,"billsRootFor":"DET","ifAwayWins":{"billsSeed1Pct":74.76,"billsConfChampPct":66.66,"billsSbAppearPct":42.68,"billsSbWinPct":22.59},"ifHomeWins":{"billsSeed1Pct":74.76,"billsConfChampPct":66.66,"billsSbAppearPct":42.68,"billsSbWinPct":22.53},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.06},"favorableOutcome":"DET wins","unfavorableOutcome":"CHI wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk15_DET_MIN","week":15,"away":"DET","home":"MIN","label":"Wk 15 SNF: DET @ MIN","isBillsGame":false,"awayWinProbPct":39.4,"homeWinProbPct":60.6,"billsRootFor":"MIN","ifAwayWins":{"billsSeed1Pct":74.88,"billsConfChampPct":67.19,"billsSbAppearPct":44.01,"billsSbWinPct":23.67},"ifHomeWins":{"billsSeed1Pct":74.88,"billsConfChampPct":67.19,"billsSbAppearPct":44.01,"billsSbWinPct":23.68},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.01},"favorableOutcome":"MIN wins","unfavorableOutcome":"DET wins","trialsPerBranch":10000,"commonRandomNumbers":true}],"calibration":{"gamesEvaluated":14,"actualRecord":"12-2","coinFlipBrierBaseline":0.25,"inSampleMetrics":{"label":"In-Sample Retrospective (Full-Season Weeks 1-15 Ratings)","brierScore":0.1503,"brierSkillScoreVsCoinFlip":0.3989,"logLoss":0.466,"expectedWins":9.99,"winsAboveExpected":2.01,"accuracy":"12/14","accuracyPct":85.7},"leaveOneOutMetrics":{"label":"Leave-One-Game-Out (LOO) De-Leaked Rating Check","brierScore":0.1752,"brierSkillScoreVsCoinFlip":0.2992,"logLoss":0.5245,"expectedWins":9.75,"winsAboveExpected":2.25,"accuracy":"11/14","accuracyPct":78.6},"billsVerifiedEpaAudit":{"totalOffenseEpa":154.08,"totalDefenseEpa":-69.14,"totalNetEpa":84.94,"offenseEpaPerGame":11.01,"defenseEpaPerGame":-4.94,"netEpaPerGame":6.07,"note":"Summed directly from verified game-by-game boxScore EPA in bills-2026-data.json; confirms Buffalo's elite offense (+11.01 EPA/gm) carries a volatile defense (-4.94 EPA/gm, net +6.07/gm) while +8.2 MoV and 5 fourth-quarter comebacks drive their 12-2 record."}}};
+window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z","dataSnapshot":"Through Week 15 Sunday afternoon games (Dec 20, 2026). Bills played Saturday night Dec 19 (W 34-28 vs Bears) and clinched the AFC East. Week 15 SNF (Lions at Vikings) was in the final minutes of Q4 (Lions leading 27-24) and MNF (Patriots at Chiefs) is scheduled for Dec 21 at 8:15 PM ET.","baselineTrials":20000,"leverageTrialsPerBranch":10000,"prngSeed":20261221,"pythonRuntimeSec":60.78},"methodology":{"ratingScale":"Neutral-field spread points above NFL average (0.0 = league average; 1.0 pt == 25 Elo pts; Elo = 1500 + 25 * Rating).","ratingFormula":"R_i = zero_center(0.45 * (0.90 * SRS_i) + 0.30 * (PythSpread_i + 0.5*SoS_i) + 0.25 * (SmoothedRecSpread_i + 0.5*SoS_i))","parameters":{"hfaPts":2.2,"hfaElo":55.0,"superBowlHfaPts":0.0,"eloPerPoint":25.0,"logisticScalePts":6.9487,"pythagoreanExponent":2.37,"recordLaplacePriorGames":3.0,"srsShrinkage":0.9,"weights":{"srs":0.45,"pythagorean":0.3,"record":0.25}},"winProbabilityFormula":"P(A beats B) = 1 / (1 + exp(-((R_A - R_B + HFA) / 6.9487))) == 1 / (1 + 10^(-(Elo_A - Elo_B + HFA_Elo) / 400))","regularSeasonScope":"All 50 remaining 2026 regular-season games (Week 15 SNF DET@MIN, Week 15 MNF NE@KC, plus full 48-game Weeks 16-18 slate) ensuring every NFL team completes a full 17-game season.","playoffRules":"Full 14-team NFL bracket with #1 seed First-Round Bye, authentic Divisional Round re-seeding (#1 hosts lowest remaining Wild Card winner; other two meet at higher seed), higher seed hosts Conference Championship, and neutral-site Super Bowl LXI at SoFi Stadium.","tiebreakerHierarchy":"Win% -> Division Winner First (honoring clinched divisions BUF, JAX, SF, CAR) -> Head-to-Head (tracking verified 2026 H2H + simulated Weeks 15-18 H2H) -> Division W% (intra-div) -> Conference W% -> Power Rating proxy for SOV/SOS.","monteCarloStandardError":{"at50Pct":0.354,"at20Pct":0.283,"note":"95% CI half-width at 20,000 trials is <= +/-0.69% at p=50% and <= +/-0.55% at p=20%."}},"billsSummary":{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13,"pathBreakdown":{"wildCardOpponents":[{"abbr":"CLE","name":"Cleveland Browns","probPct":7.71,"conditionalSharePct":29.86},{"abbr":"NE","name":"New England Patriots","probPct":7.62,"conditionalSharePct":29.48},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":6.27,"conditionalSharePct":24.27},{"abbr":"CIN","name":"Cincinnati Bengals","probPct":2.85,"conditionalSharePct":11.03},{"abbr":"KC","name":"Kansas City Chiefs","probPct":1.34,"conditionalSharePct":5.19},{"abbr":"DEN","name":"Denver Broncos","probPct":0.04,"conditionalSharePct":0.17}],"divisionalOpponents":[{"abbr":"CIN","name":"Cincinnati Bengals","probPct":17.58,"conditionalSharePct":18.69},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":16.34,"conditionalSharePct":17.37},{"abbr":"KC","name":"Kansas City Chiefs","probPct":15.67,"conditionalSharePct":16.66},{"abbr":"JAX","name":"Jacksonville Jaguars","probPct":14.36,"conditionalSharePct":15.26},{"abbr":"NE","name":"New England Patriots","probPct":12.82,"conditionalSharePct":13.63},{"abbr":"DEN","name":"Denver Broncos","probPct":9.54,"conditionalSharePct":10.13},{"abbr":"CLE","name":"Cleveland Browns","probPct":7.77,"conditionalSharePct":8.26}],"afcChampOpponents":[{"abbr":"JAX","name":"Jacksonville Jaguars","probPct":23.97,"conditionalSharePct":35.94},{"abbr":"DEN","name":"Denver Broncos","probPct":18.73,"conditionalSharePct":28.08},{"abbr":"KC","name":"Kansas City Chiefs","probPct":13.85,"conditionalSharePct":20.76},{"abbr":"CIN","name":"Cincinnati Bengals","probPct":6.09,"conditionalSharePct":9.13},{"abbr":"PIT","name":"Pittsburgh Steelers","probPct":2.71,"conditionalSharePct":4.06},{"abbr":"NE","name":"New England Patriots","probPct":0.74,"conditionalSharePct":1.12},{"abbr":"CLE","name":"Cleveland Browns","probPct":0.61,"conditionalSharePct":0.91}],"superBowlOpponents":[{"abbr":"SF","name":"San Francisco 49ers","matchupProbPct":22.15,"shareOfBillsSBsPct":51.24,"billsWinProbGivenMatchupPct":46.0,"simulatedWinRatePct":46.0},{"abbr":"CHI","name":"Chicago Bears","matchupProbPct":6.62,"shareOfBillsSBsPct":15.3,"billsWinProbGivenMatchupPct":55.77,"simulatedWinRatePct":57.9},{"abbr":"MIN","name":"Minnesota Vikings","matchupProbPct":5.08,"shareOfBillsSBsPct":11.75,"billsWinProbGivenMatchupPct":58.75,"simulatedWinRatePct":58.96},{"abbr":"DET","name":"Detroit Lions","matchupProbPct":3.33,"shareOfBillsSBsPct":7.69,"billsWinProbGivenMatchupPct":61.53,"simulatedWinRatePct":61.8},{"abbr":"SEA","name":"Seattle Seahawks","matchupProbPct":2.42,"shareOfBillsSBsPct":5.61,"billsWinProbGivenMatchupPct":58.02,"simulatedWinRatePct":62.27},{"abbr":"CAR","name":"Carolina Panthers","matchupProbPct":1.89,"shareOfBillsSBsPct":4.36,"billsWinProbGivenMatchupPct":71.06,"simulatedWinRatePct":69.5},{"abbr":"NYG","name":"New York Giants","matchupProbPct":1.22,"shareOfBillsSBsPct":2.82,"billsWinProbGivenMatchupPct":77.33,"simulatedWinRatePct":76.64},{"abbr":"LAR","name":"Los Angeles Rams","matchupProbPct":0.43,"shareOfBillsSBsPct":0.99,"billsWinProbGivenMatchupPct":66.65,"simulatedWinRatePct":58.14}]},"wk16AtDenWinProbPct":54.4,"wk17AtMiaWinProbPct":88.3,"wk18VsNyjWinProbPct":84.7},"contenders":[{"abbr":"SF","name":"San Francisco 49ers","conference":"NFC","division":"NFC West","currentRecord":"13-1","pf":427,"pa":279,"pd":148,"srs":9.57,"pythWinPct":0.7327,"rating":8.713,"elo":1717.8,"avgWins":15.32,"makePlayoffsPct":100.0,"seed1Pct":97.25,"seedDistPct":{"1":97.25,"2":2.75,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":99.23,"confChampPct":71.44,"sbAppearPct":51.28,"sbWinPct":30.12},{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13},{"abbr":"JAX","name":"Jacksonville Jaguars","conference":"AFC","division":"AFC South","currentRecord":"10-4","pf":376,"pa":233,"pd":143,"srs":8.71,"pythWinPct":0.7566,"rating":6.717,"elo":1667.9,"avgWins":12.38,"makePlayoffsPct":100.0,"seed1Pct":1.62,"seedDistPct":{"1":1.62,"2":32.81,"3":59.38,"4":6.18,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":73.57,"confChampPct":42.14,"sbAppearPct":20.93,"sbWinPct":10.36},{"abbr":"CHI","name":"Chicago Bears","conference":"NFC","division":"NFC North","currentRecord":"11-3","pf":385,"pa":298,"pd":87,"srs":6.91,"pythWinPct":0.6473,"rating":5.988,"elo":1649.7,"avgWins":12.78,"makePlayoffsPct":99.54,"seed1Pct":2.02,"seedDistPct":{"1":2.02,"2":42.02,"3":0.0,"4":0.0,"5":36.23,"6":17.31,"7":1.96},"divRoundPct":63.04,"confChampPct":35.83,"sbAppearPct":15.49,"sbWinPct":7.73},{"abbr":"DEN","name":"Denver Broncos","conference":"AFC","division":"AFC West","currentRecord":"11-3","pf":337,"pa":299,"pd":38,"srs":3.81,"pythWinPct":0.5704,"rating":4.168,"elo":1604.2,"avgWins":12.82,"makePlayoffsPct":100.0,"seed1Pct":24.16,"seedDistPct":{"1":24.16,"2":35.04,"3":4.13,"4":4.32,"5":31.11,"6":1.09,"7":0.15},"divRoundPct":68.23,"confChampPct":33.95,"sbAppearPct":14.19,"sbWinPct":5.67},{"abbr":"MIN","name":"Minnesota Vikings","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":254,"pa":201,"pd":53,"srs":5.18,"pythWinPct":0.6352,"rating":5.14,"elo":1628.5,"avgWins":12.63,"makePlayoffsPct":99.41,"seed1Pct":0.2,"seedDistPct":{"1":0.2,"2":39.3,"3":0.0,"4":0.0,"5":30.64,"6":19.09,"7":10.19},"divRoundPct":57.83,"confChampPct":29.98,"sbAppearPct":11.79,"sbWinPct":5.6},{"abbr":"KC","name":"Kansas City Chiefs","conference":"AFC","division":"AFC West","currentRecord":"9-4","pf":318,"pa":216,"pd":102,"srs":7.25,"pythWinPct":0.7144,"rating":5.759,"elo":1644.0,"avgWins":11.84,"makePlayoffsPct":98.61,"seed1Pct":0.06,"seedDistPct":{"1":0.06,"2":11.54,"3":18.62,"4":2.13,"5":54.85,"6":8.22,"7":3.19},"divRoundPct":57.78,"confChampPct":26.48,"sbAppearPct":11.62,"sbWinPct":5.26},{"abbr":"DET","name":"Detroit Lions","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":374,"pa":295,"pd":79,"srs":4.78,"pythWinPct":0.637,"rating":4.334,"elo":1608.3,"avgWins":11.98,"makePlayoffsPct":95.15,"seed1Pct":0.53,"seedDistPct":{"1":0.53,"2":15.95,"3":0.0,"4":0.0,"5":26.92,"6":27.34,"7":24.42},"divRoundPct":49.66,"confChampPct":20.25,"sbAppearPct":7.64,"sbWinPct":3.38},{"abbr":"SEA","name":"Seattle Seahawks","conference":"NFC","division":"NFC West","currentRecord":"9-5","pf":339,"pa":232,"pd":107,"srs":7.04,"pythWinPct":0.7107,"rating":5.349,"elo":1633.7,"avgWins":10.74,"makePlayoffsPct":72.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.91,"6":29.25,"7":36.93},"divRoundPct":36.83,"confChampPct":13.2,"sbAppearPct":5.79,"sbWinPct":2.59},{"abbr":"CIN","name":"Cincinnati Bengals","conference":"AFC","division":"AFC North","currentRecord":"9-5","pf":377,"pa":316,"pd":61,"srs":3.26,"pythWinPct":0.6031,"rating":2.677,"elo":1566.9,"avgWins":11.18,"makePlayoffsPct":95.29,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.81,"3":9.99,"4":56.53,"5":1.76,"6":16.88,"7":9.31},"divRoundPct":44.05,"confChampPct":14.49,"sbAppearPct":5.0,"sbWinPct":1.79},{"abbr":"CAR","name":"Carolina Panthers","conference":"NFC","division":"NFC South","currentRecord":"8-6","pf":406,"pa":374,"pd":32,"srs":1.79,"pythWinPct":0.5485,"rating":1.357,"elo":1533.9,"avgWins":9.59,"makePlayoffsPct":100.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":35.95,"4":64.05,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":44.17,"confChampPct":15.83,"sbAppearPct":4.25,"sbWinPct":1.48},{"abbr":"PIT","name":"Pittsburgh Steelers","conference":"AFC","division":"AFC North","currentRecord":"8-5-1","pf":276,"pa":256,"pd":20,"srs":1.63,"pythWinPct":0.5445,"rating":1.661,"elo":1541.5,"avgWins":10.42,"makePlayoffsPct":91.36,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.03,"3":1.84,"4":20.26,"5":5.27,"6":45.33,"7":18.63},"divRoundPct":30.84,"confChampPct":8.62,"sbAppearPct":2.7,"sbWinPct":0.84},{"abbr":"NYG","name":"New York Giants","conference":"NFC","division":"NFC East","currentRecord":"8-5-1","pf":314,"pa":328,"pd":-14,"srs":-2.3,"pythWinPct":0.4742,"rating":-0.93,"elo":1476.8,"avgWins":10.0,"makePlayoffsPct":99.84,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":63.97,"4":35.87,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":36.83,"confChampPct":10.34,"sbAppearPct":2.48,"sbWinPct":0.71},{"abbr":"NE","name":"New England Patriots","conference":"AFC","division":"AFC East","currentRecord":"7-6","pf":291,"pa":286,"pd":5,"srs":2.78,"pythWinPct":0.5103,"rating":2.046,"elo":1551.2,"avgWins":9.24,"makePlayoffsPct":60.19,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.65,"6":16.05,"7":38.49},"divRoundPct":18.34,"confChampPct":4.99,"sbAppearPct":1.75,"sbWinPct":0.61},{"abbr":"LAR","name":"Los Angeles Rams","conference":"NFC","division":"NFC West","currentRecord":"8-6","pf":326,"pa":267,"pd":59,"srs":3.81,"pythWinPct":0.6161,"rating":2.787,"elo":1569.7,"avgWins":9.37,"makePlayoffsPct":27.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.21,"6":5.03,"7":21.84},"divRoundPct":9.85,"confChampPct":2.48,"sbAppearPct":1.01,"sbWinPct":0.46},{"abbr":"CLE","name":"Cleveland Browns","conference":"AFC","division":"AFC North","currentRecord":"8-6","pf":268,"pa":280,"pd":-12,"srs":-1.96,"pythWinPct":0.4741,"rating":-0.946,"elo":1476.3,"avgWins":9.55,"makePlayoffsPct":54.55,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.23,"4":10.3,"5":1.35,"6":12.44,"7":30.23},"divRoundPct":13.1,"confChampPct":2.64,"sbAppearPct":0.59,"sbWinPct":0.15},{"abbr":"GB","name":"Green Bay Packers","conference":"NFC","division":"NFC North","currentRecord":"8-6","pf":337,"pa":314,"pd":23,"srs":3.34,"pythWinPct":0.5418,"rating":2.536,"elo":1563.4,"avgWins":9.51,"makePlayoffsPct":6.74,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.09,"6":2.0,"7":4.66},"divRoundPct":2.53,"confChampPct":0.65,"sbAppearPct":0.24,"sbWinPct":0.1},{"abbr":"WAS","name":"Washington Commanders","conference":"NFC","division":"NFC East","currentRecord":"6-7-1","pf":308,"pa":328,"pd":-20,"srs":-3.13,"pythWinPct":0.4628,"rating":-2.295,"elo":1442.6,"avgWins":7.47,"makePlayoffsPct":0.16,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.08,"4":0.08,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.04,"confChampPct":0.01,"sbAppearPct":0.01,"sbWinPct":0.0}],"allTeams":{"BUF":{"abbr":"BUF","name":"Buffalo Bills","conference":"AFC","division":"AFC East","currentRecord":"12-2","pf":424,"pa":309,"pd":115,"srs":8.81,"pythWinPct":0.6791,"rating":7.598,"elo":1690.0,"avgWins":14.27,"makePlayoffsPct":100.0,"seed1Pct":74.17,"seedDistPct":{"1":74.17,"2":19.76,"3":5.8,"4":0.28,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":94.08,"confChampPct":66.69,"sbAppearPct":43.23,"sbWinPct":23.13},"NE":{"abbr":"NE","name":"New England Patriots","conference":"AFC","division":"AFC East","currentRecord":"7-6","pf":291,"pa":286,"pd":5,"srs":2.78,"pythWinPct":0.5103,"rating":2.046,"elo":1551.2,"avgWins":9.24,"makePlayoffsPct":60.19,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.65,"6":16.05,"7":38.49},"divRoundPct":18.34,"confChampPct":4.99,"sbAppearPct":1.75,"sbWinPct":0.61},"NYJ":{"abbr":"NYJ","name":"New York Jets","conference":"AFC","division":"AFC East","currentRecord":"5-9","pf":301,"pa":328,"pd":-27,"srs":-1.93,"pythWinPct":0.4493,"rating":-2.084,"elo":1447.9,"avgWins":5.92,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"MIA":{"abbr":"MIA","name":"Miami Dolphins","conference":"AFC","division":"AFC East","currentRecord":"1-13","pf":209,"pa":371,"pd":-162,"srs":-8.67,"pythWinPct":0.2042,"rating":-8.648,"elo":1283.8,"avgWins":1.76,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"CIN":{"abbr":"CIN","name":"Cincinnati Bengals","conference":"AFC","division":"AFC North","currentRecord":"9-5","pf":377,"pa":316,"pd":61,"srs":3.26,"pythWinPct":0.6031,"rating":2.677,"elo":1566.9,"avgWins":11.18,"makePlayoffsPct":95.29,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.81,"3":9.99,"4":56.53,"5":1.76,"6":16.88,"7":9.31},"divRoundPct":44.05,"confChampPct":14.49,"sbAppearPct":5.0,"sbWinPct":1.79},"PIT":{"abbr":"PIT","name":"Pittsburgh Steelers","conference":"AFC","division":"AFC North","currentRecord":"8-5-1","pf":276,"pa":256,"pd":20,"srs":1.63,"pythWinPct":0.5445,"rating":1.661,"elo":1541.5,"avgWins":10.42,"makePlayoffsPct":91.36,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.03,"3":1.84,"4":20.26,"5":5.27,"6":45.33,"7":18.63},"divRoundPct":30.84,"confChampPct":8.62,"sbAppearPct":2.7,"sbWinPct":0.84},"CLE":{"abbr":"CLE","name":"Cleveland Browns","conference":"AFC","division":"AFC North","currentRecord":"8-6","pf":268,"pa":280,"pd":-12,"srs":-1.96,"pythWinPct":0.4741,"rating":-0.946,"elo":1476.3,"avgWins":9.55,"makePlayoffsPct":54.55,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.23,"4":10.3,"5":1.35,"6":12.44,"7":30.23},"divRoundPct":13.1,"confChampPct":2.64,"sbAppearPct":0.59,"sbWinPct":0.15},"BAL":{"abbr":"BAL","name":"Baltimore Ravens","conference":"AFC","division":"AFC North","currentRecord":"4-9-1","pf":310,"pa":366,"pd":-56,"srs":-4.8,"pythWinPct":0.4029,"rating":-4.082,"elo":1398.0,"avgWins":5.55,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"JAX":{"abbr":"JAX","name":"Jacksonville Jaguars","conference":"AFC","division":"AFC South","currentRecord":"10-4","pf":376,"pa":233,"pd":143,"srs":8.71,"pythWinPct":0.7566,"rating":6.717,"elo":1667.9,"avgWins":12.38,"makePlayoffsPct":100.0,"seed1Pct":1.62,"seedDistPct":{"1":1.62,"2":32.81,"3":59.38,"4":6.18,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":73.57,"confChampPct":42.14,"sbAppearPct":20.93,"sbWinPct":10.36},"HOU":{"abbr":"HOU","name":"Houston Texans","conference":"AFC","division":"AFC South","currentRecord":"5-9","pf":324,"pa":296,"pd":28,"srs":0.7,"pythWinPct":0.5533,"rating":-0.506,"elo":1487.3,"avgWins":6.73,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"IND":{"abbr":"IND","name":"Indianapolis Colts","conference":"AFC","division":"AFC South","currentRecord":"4-10","pf":282,"pa":351,"pd":-69,"srs":-5.83,"pythWinPct":0.3731,"rating":-5.016,"elo":1374.6,"avgWins":4.8,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"TEN":{"abbr":"TEN","name":"Tennessee Titans","conference":"AFC","division":"AFC South","currentRecord":"3-11","pf":288,"pa":392,"pd":-104,"srs":-7.63,"pythWinPct":0.325,"rating":-6.488,"elo":1337.8,"avgWins":3.85,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"DEN":{"abbr":"DEN","name":"Denver Broncos","conference":"AFC","division":"AFC West","currentRecord":"11-3","pf":337,"pa":299,"pd":38,"srs":3.81,"pythWinPct":0.5704,"rating":4.168,"elo":1604.2,"avgWins":12.82,"makePlayoffsPct":100.0,"seed1Pct":24.16,"seedDistPct":{"1":24.16,"2":35.04,"3":4.13,"4":4.32,"5":31.11,"6":1.09,"7":0.15},"divRoundPct":68.23,"confChampPct":33.95,"sbAppearPct":14.19,"sbWinPct":5.67},"KC":{"abbr":"KC","name":"Kansas City Chiefs","conference":"AFC","division":"AFC West","currentRecord":"9-4","pf":318,"pa":216,"pd":102,"srs":7.25,"pythWinPct":0.7144,"rating":5.759,"elo":1644.0,"avgWins":11.84,"makePlayoffsPct":98.61,"seed1Pct":0.06,"seedDistPct":{"1":0.06,"2":11.54,"3":18.62,"4":2.13,"5":54.85,"6":8.22,"7":3.19},"divRoundPct":57.78,"confChampPct":26.48,"sbAppearPct":11.62,"sbWinPct":5.26},"LV":{"abbr":"LV","name":"Las Vegas Raiders","conference":"AFC","division":"AFC West","currentRecord":"5-9","pf":339,"pa":412,"pd":-73,"srs":-4.41,"pythWinPct":0.3865,"rating":-3.409,"elo":1414.8,"avgWins":6.39,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"LAC":{"abbr":"LAC","name":"Los Angeles Chargers","conference":"AFC","division":"AFC West","currentRecord":"2-12","pf":252,"pa":370,"pd":-118,"srs":-7.13,"pythWinPct":0.2869,"rating":-6.817,"elo":1329.6,"avgWins":2.8,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"NYG":{"abbr":"NYG","name":"New York Giants","conference":"NFC","division":"NFC East","currentRecord":"8-5-1","pf":314,"pa":328,"pd":-14,"srs":-2.3,"pythWinPct":0.4742,"rating":-0.93,"elo":1476.8,"avgWins":10.0,"makePlayoffsPct":99.84,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":63.97,"4":35.87,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":36.83,"confChampPct":10.34,"sbAppearPct":2.48,"sbWinPct":0.71},"WAS":{"abbr":"WAS","name":"Washington Commanders","conference":"NFC","division":"NFC East","currentRecord":"6-7-1","pf":308,"pa":328,"pd":-20,"srs":-3.13,"pythWinPct":0.4628,"rating":-2.295,"elo":1442.6,"avgWins":7.47,"makePlayoffsPct":0.16,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.08,"4":0.08,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.04,"confChampPct":0.01,"sbAppearPct":0.01,"sbWinPct":0.0},"DAL":{"abbr":"DAL","name":"Dallas Cowboys","conference":"NFC","division":"NFC East","currentRecord":"5-9","pf":408,"pa":417,"pd":-9,"srs":-3.14,"pythWinPct":0.4871,"rating":-2.946,"elo":1426.3,"avgWins":6.16,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"PHI":{"abbr":"PHI","name":"Philadelphia Eagles","conference":"NFC","division":"NFC East","currentRecord":"4-10","pf":261,"pa":366,"pd":-105,"srs":-8.3,"pythWinPct":0.3097,"rating":-6.578,"elo":1335.5,"avgWins":4.69,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"CHI":{"abbr":"CHI","name":"Chicago Bears","conference":"NFC","division":"NFC North","currentRecord":"11-3","pf":385,"pa":298,"pd":87,"srs":6.91,"pythWinPct":0.6473,"rating":5.988,"elo":1649.7,"avgWins":12.78,"makePlayoffsPct":99.54,"seed1Pct":2.02,"seedDistPct":{"1":2.02,"2":42.02,"3":0.0,"4":0.0,"5":36.23,"6":17.31,"7":1.96},"divRoundPct":63.04,"confChampPct":35.83,"sbAppearPct":15.49,"sbWinPct":7.73},"DET":{"abbr":"DET","name":"Detroit Lions","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":374,"pa":295,"pd":79,"srs":4.78,"pythWinPct":0.637,"rating":4.334,"elo":1608.3,"avgWins":11.98,"makePlayoffsPct":95.15,"seed1Pct":0.53,"seedDistPct":{"1":0.53,"2":15.95,"3":0.0,"4":0.0,"5":26.92,"6":27.34,"7":24.42},"divRoundPct":49.66,"confChampPct":20.25,"sbAppearPct":7.64,"sbWinPct":3.38},"MIN":{"abbr":"MIN","name":"Minnesota Vikings","conference":"NFC","division":"NFC North","currentRecord":"10-3","pf":254,"pa":201,"pd":53,"srs":5.18,"pythWinPct":0.6352,"rating":5.14,"elo":1628.5,"avgWins":12.63,"makePlayoffsPct":99.41,"seed1Pct":0.2,"seedDistPct":{"1":0.2,"2":39.3,"3":0.0,"4":0.0,"5":30.64,"6":19.09,"7":10.19},"divRoundPct":57.83,"confChampPct":29.98,"sbAppearPct":11.79,"sbWinPct":5.6},"GB":{"abbr":"GB","name":"Green Bay Packers","conference":"NFC","division":"NFC North","currentRecord":"8-6","pf":337,"pa":314,"pd":23,"srs":3.34,"pythWinPct":0.5418,"rating":2.536,"elo":1563.4,"avgWins":9.51,"makePlayoffsPct":6.74,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.09,"6":2.0,"7":4.66},"divRoundPct":2.53,"confChampPct":0.65,"sbAppearPct":0.24,"sbWinPct":0.1},"CAR":{"abbr":"CAR","name":"Carolina Panthers","conference":"NFC","division":"NFC South","currentRecord":"8-6","pf":406,"pa":374,"pd":32,"srs":1.79,"pythWinPct":0.5485,"rating":1.357,"elo":1533.9,"avgWins":9.59,"makePlayoffsPct":100.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":35.95,"4":64.05,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":44.17,"confChampPct":15.83,"sbAppearPct":4.25,"sbWinPct":1.48},"TB":{"abbr":"TB","name":"Tampa Bay Buccaneers","conference":"NFC","division":"NFC South","currentRecord":"5-9","pf":316,"pa":323,"pd":-7,"srs":-0.2,"pythWinPct":0.487,"rating":-0.985,"elo":1475.4,"avgWins":6.5,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"ATL":{"abbr":"ATL","name":"Atlanta Falcons","conference":"NFC","division":"NFC South","currentRecord":"4-10","pf":262,"pa":354,"pd":-92,"srs":-4.27,"pythWinPct":0.3289,"rating":-3.911,"elo":1402.2,"avgWins":5.31,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"NO":{"abbr":"NO","name":"New Orleans Saints","conference":"NFC","division":"NFC South","currentRecord":"4-10","pf":311,"pa":381,"pd":-70,"srs":-4.5,"pythWinPct":0.382,"rating":-4.014,"elo":1399.7,"avgWins":5.58,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0},"SF":{"abbr":"SF","name":"San Francisco 49ers","conference":"NFC","division":"NFC West","currentRecord":"13-1","pf":427,"pa":279,"pd":148,"srs":9.57,"pythWinPct":0.7327,"rating":8.713,"elo":1717.8,"avgWins":15.32,"makePlayoffsPct":100.0,"seed1Pct":97.25,"seedDistPct":{"1":97.25,"2":2.75,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":99.23,"confChampPct":71.44,"sbAppearPct":51.28,"sbWinPct":30.12},"SEA":{"abbr":"SEA","name":"Seattle Seahawks","conference":"NFC","division":"NFC West","currentRecord":"9-5","pf":339,"pa":232,"pd":107,"srs":7.04,"pythWinPct":0.7107,"rating":5.349,"elo":1633.7,"avgWins":10.74,"makePlayoffsPct":72.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":5.91,"6":29.25,"7":36.93},"divRoundPct":36.83,"confChampPct":13.2,"sbAppearPct":5.79,"sbWinPct":2.59},"LAR":{"abbr":"LAR","name":"Los Angeles Rams","conference":"NFC","division":"NFC West","currentRecord":"8-6","pf":326,"pa":267,"pd":59,"srs":3.81,"pythWinPct":0.6161,"rating":2.787,"elo":1569.7,"avgWins":9.37,"makePlayoffsPct":27.08,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.21,"6":5.03,"7":21.84},"divRoundPct":9.85,"confChampPct":2.48,"sbAppearPct":1.01,"sbWinPct":0.46},"ARI":{"abbr":"ARI","name":"Arizona Cardinals","conference":"NFC","division":"NFC West","currentRecord":"4-10","pf":261,"pa":423,"pd":-162,"srs":-9.77,"pythWinPct":0.2415,"rating":-7.174,"elo":1320.7,"avgWins":4.88,"makePlayoffsPct":0.0,"seed1Pct":0.0,"seedDistPct":{"1":0.0,"2":0.0,"3":0.0,"4":0.0,"5":0.0,"6":0.0,"7":0.0},"divRoundPct":0.0,"confChampPct":0.0,"sbAppearPct":0.0,"sbWinPct":0.0}},"leverageTable":[{"gameId":"wk16_BUF_DEN","week":16,"away":"BUF","home":"DEN","label":"Wk 16 Christmas: BUF @ DEN","isBillsGame":true,"awayWinProbPct":54.4,"homeWinProbPct":45.6,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":99.09,"billsConfChampPct":73.08,"billsSbAppearPct":47.32,"billsSbWinPct":25.72},"ifHomeWins":{"billsSeed1Pct":45.41,"billsConfChampPct":59.33,"billsSbAppearPct":36.88,"billsSbWinPct":19.87},"swing":{"seed1DeltaPct":53.68,"confChampDeltaPct":13.75,"sbAppearDeltaPct":10.44,"sbWinDeltaPct":5.85},"favorableOutcome":"BUF wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_DEN_NE","week":17,"away":"DEN","home":"NE","label":"Wk 17: DEN @ NE","isBillsGame":false,"awayWinProbPct":49.7,"homeWinProbPct":50.3,"billsRootFor":"NE","ifAwayWins":{"billsSeed1Pct":58.33,"billsConfChampPct":63.01,"billsSbAppearPct":39.73,"billsSbWinPct":20.64},"ifHomeWins":{"billsSeed1Pct":89.89,"billsConfChampPct":70.36,"billsSbAppearPct":45.66,"billsSbWinPct":24.17},"swing":{"seed1DeltaPct":31.56,"confChampDeltaPct":7.35,"sbAppearDeltaPct":5.93,"sbWinDeltaPct":3.53},"favorableOutcome":"NE wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk18_NYJ_BUF","week":18,"away":"NYJ","home":"BUF","label":"Wk 18: NYJ @ BUF","isBillsGame":true,"awayWinProbPct":15.3,"homeWinProbPct":84.7,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":55.51,"billsConfChampPct":59.89,"billsSbAppearPct":38.33,"billsSbWinPct":20.32},"ifHomeWins":{"billsSeed1Pct":78.34,"billsConfChampPct":67.89,"billsSbAppearPct":44.14,"billsSbWinPct":23.46},"swing":{"seed1DeltaPct":22.83,"confChampDeltaPct":8.0,"sbAppearDeltaPct":5.81,"sbWinDeltaPct":3.14},"favorableOutcome":"BUF wins","unfavorableOutcome":"NYJ wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_BUF_MIA","week":17,"away":"BUF","home":"MIA","label":"Wk 17: BUF @ MIA","isBillsGame":true,"awayWinProbPct":88.3,"homeWinProbPct":11.7,"billsRootFor":"BUF","ifAwayWins":{"billsSeed1Pct":76.75,"billsConfChampPct":67.33,"billsSbAppearPct":43.34,"billsSbWinPct":22.81},"ifHomeWins":{"billsSeed1Pct":54.15,"billsConfChampPct":59.65,"billsSbAppearPct":37.75,"billsSbWinPct":20.1},"swing":{"seed1DeltaPct":22.6,"confChampDeltaPct":7.68,"sbAppearDeltaPct":5.59,"sbWinDeltaPct":2.71},"favorableOutcome":"BUF wins","unfavorableOutcome":"MIA wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk18_LAC_DEN","week":18,"away":"LAC","home":"DEN","label":"Wk 18: LAC @ DEN","isBillsGame":false,"awayWinProbPct":13.0,"homeWinProbPct":87.0,"billsRootFor":"LAC","ifAwayWins":{"billsSeed1Pct":91.74,"billsConfChampPct":71.38,"billsSbAppearPct":45.5,"billsSbWinPct":24.21},"ifHomeWins":{"billsSeed1Pct":71.78,"billsConfChampPct":65.75,"billsSbAppearPct":41.77,"billsSbWinPct":22.37},"swing":{"seed1DeltaPct":19.96,"confChampDeltaPct":5.63,"sbAppearDeltaPct":3.73,"sbWinDeltaPct":1.84},"favorableOutcome":"LAC wins","unfavorableOutcome":"DEN wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_JAX_DAL","week":16,"away":"JAX","home":"DAL","label":"Wk 16 SNF: JAX @ DAL","isBillsGame":false,"awayWinProbPct":74.5,"homeWinProbPct":25.5,"billsRootFor":"DAL","ifAwayWins":{"billsSeed1Pct":74.33,"billsConfChampPct":66.68,"billsSbAppearPct":43.58,"billsSbWinPct":22.94},"ifHomeWins":{"billsSeed1Pct":75.98,"billsConfChampPct":67.5,"billsSbAppearPct":44.32,"billsSbWinPct":23.23},"swing":{"seed1DeltaPct":1.65,"confChampDeltaPct":0.82,"sbAppearDeltaPct":0.74,"sbWinDeltaPct":0.29},"favorableOutcome":"DAL wins","unfavorableOutcome":"JAX wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_SF_KC","week":16,"away":"SF","home":"KC","label":"Wk 16: SF @ KC","isBillsGame":false,"awayWinProbPct":52.7,"homeWinProbPct":47.3,"billsRootFor":"KC","ifAwayWins":{"billsSeed1Pct":73.46,"billsConfChampPct":66.06,"billsSbAppearPct":42.96,"billsSbWinPct":23.13},"ifHomeWins":{"billsSeed1Pct":74.94,"billsConfChampPct":66.86,"billsSbAppearPct":43.12,"billsSbWinPct":23.28},"swing":{"seed1DeltaPct":1.48,"confChampDeltaPct":0.8,"sbAppearDeltaPct":0.16,"sbWinDeltaPct":0.15},"favorableOutcome":"KC wins","unfavorableOutcome":"SF wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk15_NE_KC","week":15,"away":"NE","home":"KC","label":"Wk 15 MNF: NE @ KC","isBillsGame":false,"awayWinProbPct":29.9,"homeWinProbPct":70.1,"billsRootFor":"NE","ifAwayWins":{"billsSeed1Pct":73.16,"billsConfChampPct":65.84,"billsSbAppearPct":43.13,"billsSbWinPct":22.34},"ifHomeWins":{"billsSeed1Pct":73.99,"billsConfChampPct":66.7,"billsSbAppearPct":43.23,"billsSbWinPct":22.24},"swing":{"seed1DeltaPct":-0.83,"confChampDeltaPct":-0.86,"sbAppearDeltaPct":-0.1,"sbWinDeltaPct":0.1},"favorableOutcome":"NE wins","unfavorableOutcome":"KC wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk16_LAR_SEA","week":16,"away":"LAR","home":"SEA","label":"Wk 16: LAR @ SEA","isBillsGame":false,"awayWinProbPct":33.5,"homeWinProbPct":66.5,"billsRootFor":"LAR","ifAwayWins":{"billsSeed1Pct":74.07,"billsConfChampPct":66.55,"billsSbAppearPct":43.49,"billsSbWinPct":22.93},"ifHomeWins":{"billsSeed1Pct":74.07,"billsConfChampPct":66.55,"billsSbAppearPct":43.49,"billsSbWinPct":22.85},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.08},"favorableOutcome":"LAR wins","unfavorableOutcome":"SEA wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk17_DET_CHI","week":17,"away":"DET","home":"CHI","label":"Wk 17: DET @ CHI","isBillsGame":false,"awayWinProbPct":36.5,"homeWinProbPct":63.5,"billsRootFor":"DET","ifAwayWins":{"billsSeed1Pct":74.76,"billsConfChampPct":66.66,"billsSbAppearPct":42.68,"billsSbWinPct":22.59},"ifHomeWins":{"billsSeed1Pct":74.76,"billsConfChampPct":66.66,"billsSbAppearPct":42.68,"billsSbWinPct":22.53},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.06},"favorableOutcome":"DET wins","unfavorableOutcome":"CHI wins","trialsPerBranch":10000,"commonRandomNumbers":true},{"gameId":"wk15_DET_MIN","week":15,"away":"DET","home":"MIN","label":"Wk 15 SNF: DET @ MIN","isBillsGame":false,"awayWinProbPct":39.4,"homeWinProbPct":60.6,"billsRootFor":"MIN","ifAwayWins":{"billsSeed1Pct":74.88,"billsConfChampPct":67.19,"billsSbAppearPct":44.01,"billsSbWinPct":23.67},"ifHomeWins":{"billsSeed1Pct":74.88,"billsConfChampPct":67.19,"billsSbAppearPct":44.01,"billsSbWinPct":23.68},"swing":{"seed1DeltaPct":0.0,"confChampDeltaPct":0.0,"sbAppearDeltaPct":0.0,"sbWinDeltaPct":0.01},"favorableOutcome":"MIN wins","unfavorableOutcome":"DET wins","trialsPerBranch":10000,"commonRandomNumbers":true}],"calibration":{"gamesEvaluated":14,"actualRecord":"12-2","coinFlipBrierBaseline":0.25,"inSampleMetrics":{"label":"In-Sample Retrospective (Full-Season Weeks 1-15 Ratings)","brierScore":0.1503,"brierSkillScoreVsCoinFlip":0.3989,"logLoss":0.466,"expectedWins":9.99,"winsAboveExpected":2.01,"accuracy":"12/14","accuracyPct":85.7},"leaveOneOutMetrics":{"label":"Leave-One-Game-Out (LOO) De-Leaked Rating Check","brierScore":0.1752,"brierSkillScoreVsCoinFlip":0.2992,"logLoss":0.5245,"expectedWins":9.75,"winsAboveExpected":2.25,"accuracy":"11/14","accuracyPct":78.6},"billsVerifiedEpaAudit":{"totalOffenseEpa":154.08,"totalDefenseEpa":-69.14,"totalNetEpa":84.94,"offenseEpaPerGame":11.01,"defenseEpaPerGame":-4.94,"netEpaPerGame":6.07,"note":"Summed directly from verified game-by-game boxScore EPA in bills-2026-data.json; confirms Buffalo's elite offense (+11.01 EPA/gm) carries a volatile defense (-4.94 EPA/gm, net +6.07/gm) while +8.2 MoV and 5 fourth-quarter comebacks drive their 12-2 record."}}};
+window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:56:06Z","verificationMethod":"HTTP 200 YouTube oEmbed API + live youtube-nocookie.com/embed embedded_player_response.previewPlayabilityStatus (playableInEmbed + status == OK)","totalUniqueVideos":33,"embeddableCount":19,"nonEmbeddableCount":14,"featuredCount":8,"featuredEmbeddableCount":8,"weeksCovered":[1,2,3,4,5,6,8,9,10,11,12,13,14,15],"weeksCount":14,"byeWeek":7,"uiNote":"Every video in `featured` (8/8) is confirmed playable inside an iframe (`embeddable: true`). In `byWeek`, all 12 Bills wins use the official @BuffaloBills All-Access Mini Movie (`embeddable: true`) as primary plus the official @NFL full broadcast highlights (`embeddable: false`) as `secondaryVideo`; the 2 Patriots losses (Weeks 4 & 13) pair the official @NFL highlights (`embeddable: false`, Watch-on-YouTube film slate) with official @BuffaloBills Postgame Live (`embeddable: true`) as `secondaryVideo`."},"featured":[{"videoId":"czTVLKMqrIU","title":"All-Access Mini Movie From AFC East CLINCHING Victory Over The Chicago Bears! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=czTVLKMqrIU","embedUrl":"https://www.youtube-nocookie.com/embed/czTVLKMqrIU","thumbnailUrl":"https://i.ytimg.com/vi/czTVLKMqrIU/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":598,"duration":"9:58","category":"afc-east-clinch","badge":"AFC EAST CHAMPS","week":15,"summary":"All-access cinematic mini movie from Buffalo's 34-28 red-helmet comeback over the Chicago Bears at New Highmark Stadium to clinch the 2026 AFC East title and complete the NFC North sweep."},{"videoId":"mZReZ2myoho","title":"AFC EAST CHAMPIONS! Buffalo Bills Victory Speech After Defeating Chicago Bears!","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=mZReZ2myoho","embedUrl":"https://www.youtube-nocookie.com/embed/mZReZ2myoho","thumbnailUrl":"https://i.ytimg.com/vi/mZReZ2myoho/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":68,"duration":"1:08","category":"locker-room","badge":"VICTORY SPEECH","week":15,"summary":"Inside the Highmark Stadium locker room as HC Joe Brady and the Bills celebrate clinching their 6th AFC East crown in 7 seasons — with eyes locked strictly on Super Bowl LXI."},{"videoId":"9meZoG-W5r8","title":"Josh Allen Mic'd Up For HISTORIC Buffalo Bills Stadium Opening Game Against The Detroit Lions!","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=9meZoG-W5r8","embedUrl":"https://www.youtube-nocookie.com/embed/9meZoG-W5r8","thumbnailUrl":"https://i.ytimg.com/vi/9meZoG-W5r8/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":505,"duration":"8:25","category":"josh-allen","badge":"MIC'D UP · 5 TDs","week":2,"summary":"Josh Allen wired for sound during the historic inaugural regular-season game at New Highmark Stadium, erupting for 5 total TDs (3 pass, 2 rush) in a 41-31 TNF victory over Detroit."},{"videoId":"UT6eC2qkZc8","title":"All-Access Mini Movie From COMEBACK WIN over Green Bay Packers! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=UT6eC2qkZc8","embedUrl":"https://www.youtube-nocookie.com/embed/UT6eC2qkZc8","thumbnailUrl":"https://i.ytimg.com/vi/UT6eC2qkZc8/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":633,"duration":"10:33","category":"comeback-record","badge":"LAMBEAU COMEBACK","week":14,"summary":"All-access mini movie from Buffalo's 17-point rally at Lambeau Field (W 40-37 vs. Packers), where Josh Allen broke Jim Kelly's franchise TD pass record and scored 5 TDs on 5 straight drives."},{"videoId":"zCPdayXZuyY","title":"All-Access Mini Movie from Bills EPIC Thanksgiving Battle over Kansas City Chiefs | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=zCPdayXZuyY","embedUrl":"https://www.youtube-nocookie.com/embed/zCPdayXZuyY","thumbnailUrl":"https://i.ytimg.com/vi/zCPdayXZuyY/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":610,"duration":"10:10","category":"thanksgiving-classic","badge":"THANKSGIVING WALK-OFF","week":12,"summary":"All-access film from the rain-soaked Thanksgiving night showdown against Kansas City, capped by Tyler Bass drilling a 57-yard walk-off field goal as time expired (W 13-10)."},{"videoId":"ZQkgIAEEAnY","title":"Epic Drone Flight into the New Highmark Stadium! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=ZQkgIAEEAnY","embedUrl":"https://www.youtube-nocookie.com/embed/ZQkgIAEEAnY","thumbnailUrl":"https://i.ytimg.com/vi/ZQkgIAEEAnY/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":92,"duration":"1:32","category":"new-highmark-stadium","badge":"NEW HIGHMARK 2026","summary":"Sweeping aerial drone flight gliding through the brand-new 2026 Highmark Stadium in Orchard Park — home of the Bills' 6-1 inaugural fortress."},{"videoId":"sZPZwIeqPYY","title":"James Cook's ALL-ACCESS, Untold Journey To NFL Rushing Yards Title | Beyond Blue and Red","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=sZPZwIeqPYY","embedUrl":"https://www.youtube-nocookie.com/embed/sZPZwIeqPYY","thumbnailUrl":"https://i.ytimg.com/vi/sZPZwIeqPYY/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":1293,"duration":"21:33","category":"james-cook","badge":"RUSHING KING","summary":"Beyond Blue and Red all-access documentary chronicling James Cook's rise to the NFL rushing title — and the mindset fueling his back-to-back league-leading 2026 campaign (1,441 yds through 14 games)."},{"videoId":"Fi0IXd8ihOw","title":"Joe Brady: The Man Behind the Next Era of Buffalo Bills Football | Beyond Blue and Red","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=Fi0IXd8ihOw","embedUrl":"https://www.youtube-nocookie.com/embed/Fi0IXd8ihOw","thumbnailUrl":"https://i.ytimg.com/vi/Fi0IXd8ihOw/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":1177,"duration":"19:37","category":"joe-brady-era","badge":"THE BRADY ERA","summary":"Beyond Blue and Red feature on first-year head coach Joe Brady's promotion, culture blueprint, and vision leading Buffalo to a 12-2 start and the AFC's No. 1 seed."}],"byWeek":{"1":{"videoId":"sqQbp3-nEN0","title":"Buffalo Bills Win EPIC GAME In Houston In Week 1! | Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=sqQbp3-nEN0","embedUrl":"https://www.youtube-nocookie.com/embed/sqQbp3-nEN0","thumbnailUrl":"https://i.ytimg.com/vi/sqQbp3-nEN0/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":474,"duration":"7:54","week":1,"opponent":"Houston Texans","score":"W 36-31","date":"2026-09-13","category":"mini-movie","summary":"All-access mini movie from Joe Brady's head-coaching debut shootout in Houston, where Josh Allen reached 300 career TDs (fastest in NFL history) and Greg Rousseau's late strip-sack sealed the 36-31 win.","secondaryVideo":{"videoId":"X3AZfHgZXFE","title":"Buffalo Bills vs. Houston Texans Game Highlights | NFL 2026 Season Week 1","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=X3AZfHgZXFE","embedUrl":"https://www.youtube-nocookie.com/embed/X3AZfHgZXFE","thumbnailUrl":"https://i.ytimg.com/vi/X3AZfHgZXFE/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 36, Texans 31 in Week 1."}},"2":{"videoId":"vaX2xGRPe5s","title":"The First Game at New Highmark Stadium Was INSANE | Bills vs. Lions Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=vaX2xGRPe5s","embedUrl":"https://www.youtube-nocookie.com/embed/vaX2xGRPe5s","thumbnailUrl":"https://i.ytimg.com/vi/vaX2xGRPe5s/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":506,"duration":"8:26","week":2,"opponent":"Detroit Lions","score":"W 41-31","date":"2026-09-17","category":"mini-movie","summary":"All-access mini movie from the inaugural regular-season game at New Highmark Stadium: a 5-TD Josh Allen masterclass and 135 rushing yards by James Cook in a 41-31 TNF victory over Detroit.","secondaryVideo":{"videoId":"ULjOfKcZl4o","title":"Detroit Lions vs Buffalo Bills Game Highlights | 2026 NFL Season Week 2","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=ULjOfKcZl4o","embedUrl":"https://www.youtube-nocookie.com/embed/ULjOfKcZl4o","thumbnailUrl":"https://i.ytimg.com/vi/ULjOfKcZl4o/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Lions 31, Bills 41 on Thursday Night Football."}},"3":{"videoId":"4a9-lm7Snd4","title":"Bills Pull Off Big Home Win vs Chargers! | Buffalo Bills Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=4a9-lm7Snd4","embedUrl":"https://www.youtube-nocookie.com/embed/4a9-lm7Snd4","thumbnailUrl":"https://i.ytimg.com/vi/4a9-lm7Snd4/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":728,"duration":"12:08","week":3,"opponent":"Los Angeles Chargers","score":"W 24-16","date":"2026-09-27","category":"mini-movie","summary":"All-access mini movie from Buffalo's gritty 24-16 win over L.A. in the 'Nickel City' uniforms, overcoming 5 turnovers behind James Cook's 154-yard rushing explosion and stifling defense.","secondaryVideo":{"videoId":"v__pg6qIYL4","title":"Los Angeles Chargers vs. Buffalo Bills Game Highlights | NFL 2026 Season Week 3","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=v__pg6qIYL4","embedUrl":"https://www.youtube-nocookie.com/embed/v__pg6qIYL4","thumbnailUrl":"https://i.ytimg.com/vi/v__pg6qIYL4/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Chargers 16, Bills 24 in Week 3."}},"4":{"videoId":"Z5zAM_GLGI0","title":"New England Patriots vs. Buffalo Bills Game Highlights | NFL 2026 Season Week 4","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=Z5zAM_GLGI0","embedUrl":"https://www.youtube-nocookie.com/embed/Z5zAM_GLGI0","thumbnailUrl":"https://i.ytimg.com/vi/Z5zAM_GLGI0/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"week":4,"opponent":"New England Patriots","score":"L 26-29","date":"2026-10-04","category":"nfl-highlights","summary":"Official NFL broadcast highlights from the AFC East thriller at New Highmark Stadium, where Drake Maye's late rally handed Buffalo its first loss of 2026 (29-26).","secondaryVideo":{"videoId":"eeaGT3LuhoI","title":"Instant Reaction to the Bills 29-26 Loss To The Patriots | Bills Postgame Live | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=eeaGT3LuhoI","embedUrl":"https://www.youtube-nocookie.com/embed/eeaGT3LuhoI","thumbnailUrl":"https://i.ytimg.com/vi/eeaGT3LuhoI/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":2291,"duration":"38:11","category":"postgame-recap","summary":"Official Buffalo Bills Postgame Live breakdown and instant reaction following the 29-26 Week 4 loss to New England."}},"5":{"videoId":"-0O2eqrxHRo","title":"The NFL's WILD Game Of The Year! | Buffalo Bills vs. Los Angeles Rams Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=-0O2eqrxHRo","embedUrl":"https://www.youtube-nocookie.com/embed/-0O2eqrxHRo","thumbnailUrl":"https://i.ytimg.com/vi/-0O2eqrxHRo/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":634,"duration":"10:34","week":5,"opponent":"Los Angeles Rams","score":"W 37-34 (OT)","date":"2026-10-12","category":"mini-movie","summary":"All-access mini movie from the Monday Night Football instant classic at SoFi Stadium (Super Bowl LXI host venue): Greg Rousseau's OT blocked FG and Tyler Bass's 45-yard walk-off for Josh Allen's 100th career win and 1st OT victory.","secondaryVideo":{"videoId":"GP9zR_SKRr0","title":"Buffalo Bills vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 5","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=GP9zR_SKRr0","embedUrl":"https://www.youtube-nocookie.com/embed/GP9zR_SKRr0","thumbnailUrl":"https://i.ytimg.com/vi/GP9zR_SKRr0/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 37, Rams 34 (OT) on Monday Night Football."}},"6":{"videoId":"nh4E93u4r54","title":"Bills Pull Off Big Win in Back and Forth Battle Against the Las Vegas Raiders | Week 6 Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=nh4E93u4r54","embedUrl":"https://www.youtube-nocookie.com/embed/nh4E93u4r54","thumbnailUrl":"https://i.ytimg.com/vi/nh4E93u4r54/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":500,"duration":"8:20","week":6,"opponent":"Las Vegas Raiders","score":"W 33-30","date":"2026-10-18","category":"mini-movie","summary":"All-access mini movie from Buffalo's zero-turnover 33-30 victory in Las Vegas to sweep the West Coast road swing and hit the Week 7 bye at 5-1.","secondaryVideo":{"videoId":"JCwv4Mrkdd8","title":"Buffalo Bills vs. Las Vegas Raiders Game Highlights | NFL 2026 Season Week 6","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=JCwv4Mrkdd8","embedUrl":"https://www.youtube-nocookie.com/embed/JCwv4Mrkdd8","thumbnailUrl":"https://i.ytimg.com/vi/JCwv4Mrkdd8/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 33, Raiders 30 in Week 6."}},"8":{"videoId":"yP8za_9lVmA","title":"Sideline Sound ALL-ACCESS, Bills Defeat The Baltimore Ravens!","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=yP8za_9lVmA","embedUrl":"https://www.youtube-nocookie.com/embed/yP8za_9lVmA","thumbnailUrl":"https://i.ytimg.com/vi/yP8za_9lVmA/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":697,"duration":"11:37","week":8,"opponent":"Baltimore Ravens","score":"W 36-10","date":"2026-11-01","category":"mini-movie","summary":"Sideline sound all-access film from Buffalo's post-bye 36-10 demolition of Baltimore (144 total yards allowed) as Josh Allen passed Jim Kelly's combined TD pass record with Kelly cheering in the stands.","secondaryVideo":{"videoId":"3xMS3qL2KwY","title":"Baltimore Ravens vs Buffalo Bills Game Highlights | 2026 NFL Season Week 8","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=3xMS3qL2KwY","embedUrl":"https://www.youtube-nocookie.com/embed/3xMS3qL2KwY","thumbnailUrl":"https://i.ytimg.com/vi/3xMS3qL2KwY/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Ravens 10, Bills 36 in Week 8."}},"9":{"videoId":"frnN8jvIx_k","title":"All-Access Mini Movie from Bills EPIC MNF Win over the Minnesota Vikings! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=frnN8jvIx_k","embedUrl":"https://www.youtube-nocookie.com/embed/frnN8jvIx_k","thumbnailUrl":"https://i.ytimg.com/vi/frnN8jvIx_k/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":718,"duration":"11:58","week":9,"opponent":"Minnesota Vikings","score":"W 23-6","date":"2026-11-09","category":"mini-movie","summary":"All-access mini movie from Buffalo's dominant Monday Night Football defensive masterclass in Minneapolis, holding the Vikings without a TD (178 yds, 3 takeaways) to move to 7-1.","secondaryVideo":{"videoId":"2_ruHrqYSI4","title":"Buffalo Bills vs Minnesota Vikings Highlights | 2026 NFL Season Week 9","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=2_ruHrqYSI4","embedUrl":"https://www.youtube-nocookie.com/embed/2_ruHrqYSI4","thumbnailUrl":"https://i.ytimg.com/vi/2_ruHrqYSI4/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 23, Vikings 6 on Monday Night Football."}},"10":{"videoId":"2JVGGO9tSL0","title":"Bills Dominate Jets in Week 10 AFC East Victory! | Buffalo Bills Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=2JVGGO9tSL0","embedUrl":"https://www.youtube-nocookie.com/embed/2JVGGO9tSL0","thumbnailUrl":"https://i.ytimg.com/vi/2JVGGO9tSL0/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":455,"duration":"7:35","week":10,"opponent":"New York Jets","score":"W 31-12","date":"2026-11-15","category":"mini-movie","summary":"All-access mini movie from Buffalo's 31-12 AFC East road rout at MetLife Stadium powered by 201 rushing yards and James Cook's 74-yard house call to reach 8-1.","secondaryVideo":{"videoId":"Ix5ccUgKSh4","title":"Buffalo Bills vs. New York Jets Game Highlights | 2026 NFL Season Week 10","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=Ix5ccUgKSh4","embedUrl":"https://www.youtube-nocookie.com/embed/Ix5ccUgKSh4","thumbnailUrl":"https://i.ytimg.com/vi/Ix5ccUgKSh4/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 31, Jets 12 in Week 10."}},"11":{"videoId":"Zycy_wPHgXE","title":"ALL-ACCESS, Buffalo Bills Dominate Miami Dolphins in Week 11 AFC East Victory | Mini Movie","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=Zycy_wPHgXE","embedUrl":"https://www.youtube-nocookie.com/embed/Zycy_wPHgXE","thumbnailUrl":"https://i.ytimg.com/vi/Zycy_wPHgXE/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":533,"duration":"8:53","week":11,"opponent":"Miami Dolphins","score":"W 26-9","date":"2026-11-22","category":"mini-movie","summary":"All-access mini movie as Buffalo's defense holds Miami without a TD (185 total yards) to lock up an 8th consecutive winning season and extend the win streak to six.","secondaryVideo":{"videoId":"F69kepglAY0","title":"Miami Dolphins vs. Buffalo Bills Game Highlights | NFL 2026 Season Week 11","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=F69kepglAY0","embedUrl":"https://www.youtube-nocookie.com/embed/F69kepglAY0","thumbnailUrl":"https://i.ytimg.com/vi/F69kepglAY0/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Dolphins 9, Bills 26 in Week 11."}},"12":{"videoId":"zCPdayXZuyY","title":"All-Access Mini Movie from Bills EPIC Thanksgiving Battle over Kansas City Chiefs | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=zCPdayXZuyY","embedUrl":"https://www.youtube-nocookie.com/embed/zCPdayXZuyY","thumbnailUrl":"https://i.ytimg.com/vi/zCPdayXZuyY/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":610,"duration":"10:10","week":12,"opponent":"Kansas City Chiefs","score":"W 13-10","date":"2026-11-26","category":"mini-movie","summary":"All-access mini movie from the rain-drenched Thanksgiving night defensive war at Highmark Stadium, sealed by Tyler Bass's 57-yard walk-off field goal to beat Kansas City 13-10.","secondaryVideo":{"videoId":"WDYynoHb2Bs","title":"Kansas City Chiefs vs Buffalo Bills Thanksgiving Day Game Highlights | 2026 NFL Season Week 12","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=WDYynoHb2Bs","embedUrl":"https://www.youtube-nocookie.com/embed/WDYynoHb2Bs","thumbnailUrl":"https://i.ytimg.com/vi/WDYynoHb2Bs/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast Thanksgiving night game highlights from Chiefs 10, Bills 13."}},"13":{"videoId":"i4tYnf3BbyY","title":"Buffalo Bills vs New England Patriots Game Highlights | 2026 NFL Season Week 13","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=i4tYnf3BbyY","embedUrl":"https://www.youtube-nocookie.com/embed/i4tYnf3BbyY","thumbnailUrl":"https://i.ytimg.com/vi/i4tYnf3BbyY/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"week":13,"opponent":"New England Patriots","score":"L 24-26","date":"2026-12-06","category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Foxborough, where Buffalo's second-half rally fell two points short (26-24) to snap a 7-game winning streak.","secondaryVideo":{"videoId":"e-blWF4RFFU","title":"Bills Postgame Live: Instant Reaction To Bills Loss To The Patriots","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=e-blWF4RFFU","embedUrl":"https://www.youtube-nocookie.com/embed/e-blWF4RFFU","thumbnailUrl":"https://i.ytimg.com/vi/e-blWF4RFFU/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":2022,"duration":"33:42","category":"postgame-recap","summary":"Official Buffalo Bills Postgame Live analysis and reaction following the 26-24 Week 13 loss at New England."}},"14":{"videoId":"UT6eC2qkZc8","title":"All-Access Mini Movie From COMEBACK WIN over Green Bay Packers! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=UT6eC2qkZc8","embedUrl":"https://www.youtube-nocookie.com/embed/UT6eC2qkZc8","thumbnailUrl":"https://i.ytimg.com/vi/UT6eC2qkZc8/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":633,"duration":"10:33","week":14,"opponent":"Green Bay Packers","score":"W 40-37","date":"2026-12-13","category":"mini-movie","summary":"All-access mini movie from the Lambeau Field Sunday Night Football classic: down 30-13 in Q3, Buffalo scored 5 straight TDs as Josh Allen broke Jim Kelly's franchise TD pass record and won it with 21 seconds left.","secondaryVideo":{"videoId":"sQO1lJJYIYc","title":"Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=sQO1lJJYIYc","embedUrl":"https://www.youtube-nocookie.com/embed/sQO1lJJYIYc","thumbnailUrl":"https://i.ytimg.com/vi/sQO1lJJYIYc/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bills 40, Packers 37 on Sunday Night Football."}},"15":{"videoId":"czTVLKMqrIU","title":"All-Access Mini Movie From AFC East CLINCHING Victory Over The Chicago Bears! | Buffalo Bills","channel":"Buffalo Bills","channelUrl":"https://www.youtube.com/@buffalobills","url":"https://www.youtube.com/watch?v=czTVLKMqrIU","embedUrl":"https://www.youtube-nocookie.com/embed/czTVLKMqrIU","thumbnailUrl":"https://i.ytimg.com/vi/czTVLKMqrIU/hqdefault.jpg","embeddable":true,"playabilityStatus":"OK","durationSeconds":598,"duration":"9:58","week":15,"opponent":"Chicago Bears","score":"W 34-28","date":"2026-12-19","category":"mini-movie","summary":"All-access mini movie from Saturday night's red-helmet 34-28 comeback over Chicago (down 14-0 early): 4 TDs from Josh Allen, 2 revenge TDs from D.J. Moore, and Keon Coleman's onside-kick recovery to clinch the 2026 AFC East crown.","secondaryVideo":{"videoId":"V1hrKd8DQQU","title":"Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15","channel":"NFL","channelUrl":"https://www.youtube.com/@NFL","url":"https://www.youtube.com/watch?v=V1hrKd8DQQU","embedUrl":"https://www.youtube-nocookie.com/embed/V1hrKd8DQQU","thumbnailUrl":"https://i.ytimg.com/vi/V1hrKd8DQQU/hqdefault.jpg","embeddable":false,"playabilityStatus":"UNPLAYABLE","durationSeconds":null,"duration":null,"category":"nfl-highlights","summary":"Official NFL broadcast game highlights from Bears 28, Bills 34 (AFC East Clincher)."}}}};
   </script>
   <script>
 /**
@@ -4487,8 +5024,183 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
 
   const DATA = window.__BILLS_DATA__;
   const SIM_BASE = window.__BILLS_SIM_VERIFIED__;
+  const VIDEOS = window.__BILLS_VIDEOS__ || { meta: {}, featured: [], byWeek: {} };
   const ENGINE = window.BillsSimEngine;
   if (!DATA || !SIM_BASE || !ENGINE) return;
+
+  /* ------------------------------------------------------------------------
+     0. PRIVACY-ENHANCED YOUTUBE FILM VAULT HELPERS (ZERO-LOAD FACADE)
+     ------------------------------------------------------------------------ */
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isValidYtId(id) {
+    return typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id);
+  }
+
+  function teardownVideoIn(root) {
+    if (!root) return;
+    root.querySelectorAll('iframe').forEach((fr) => {
+      try { fr.src = 'about:blank'; } catch (_) {}
+      fr.remove();
+    });
+  }
+
+  function getWeekFilm(weekNum) {
+    return VIDEOS.byWeek ? (VIDEOS.byWeek[String(weekNum)] || null) : null;
+  }
+
+  function buildFilmSlateBgSvg(isExternal) {
+    const lineCol = isExternal ? 'rgba(10,15,30,0.055)' : 'rgba(0,51,141,0.065)';
+    const accentCol = isExternal ? 'rgba(154,112,20,0.12)' : 'rgba(0,70,199,0.10)';
+    return `
+      <svg class="film-slate-bg" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="${lineCol}" stroke-width="1">
+          <line x1="0" y1="72" x2="640" y2="72"/>
+          <line x1="0" y1="144" x2="640" y2="144"/>
+          <line x1="0" y1="216" x2="640" y2="216"/>
+          <line x1="0" y1="288" x2="640" y2="288"/>
+          <line x1="128" y1="0" x2="128" y2="360"/>
+          <line x1="256" y1="0" x2="256" y2="360"/>
+          <line x1="384" y1="0" x2="384" y2="360"/>
+          <line x1="512" y1="0" x2="512" y2="360"/>
+        </g>
+        <path d="M90 250 Q320 135 550 250" fill="none" stroke="${accentCol}" stroke-width="2"/>
+        <path d="M130 264 Q320 168 510 264" fill="none" stroke="${accentCol}" stroke-width="1.2" stroke-dasharray="6 6"/>
+        <circle cx="320" cy="180" r="64" fill="none" stroke="${accentCol}" stroke-width="1.2"/>
+      </svg>`;
+  }
+
+  function buildFilmTheaterHTML(primaryVideo, opts = {}) {
+    if (!primaryVideo) return '';
+    const scope = opts.scope || 'vault';
+    const secondary = primaryVideo.secondaryVideo || null;
+    const activeSlot = (opts.activeSlot === 'secondary' && secondary) ? 'secondary' : 'primary';
+    const clip = activeSlot === 'secondary' ? secondary : primaryVideo;
+    const canEmbed = Boolean(clip.embeddable && isValidYtId(clip.videoId));
+    const isPlaying = Boolean(opts.playing && canEmbed);
+    const channelLbl = clip.channel === 'Buffalo Bills' ? '@BuffaloBills' : `@${clip.channel || 'YouTube'}`;
+    const badgeTxt = opts.contextTag || clip.badge || (primaryVideo.week ? `WK ${String(primaryVideo.week).padStart(2, '0')}${primaryVideo.score ? ` · ${primaryVideo.score}` : ''}` : '2026 FILM');
+
+    let stageInner = '';
+    if (isPlaying) {
+      const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.videoId)}?autoplay=1&rel=0&modestbranding=1`;
+      stageInner = `
+        <iframe
+          class="film-iframe"
+          src="${embedSrc}"
+          title="${escHtml(clip.title)}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>`;
+    } else if (canEmbed) {
+      stageInner = `
+        <div class="film-slate">
+          ${buildFilmSlateBgSvg(false)}
+          <div class="film-slate-top tabular">
+            <div class="film-pill-grp">
+              <span class="film-pill royal">${escHtml(channelLbl)}</span>
+              <span class="film-pill red">${escHtml(badgeTxt)}</span>
+            </div>
+            <div class="film-pill-grp">
+              ${clip.duration ? `<span class="film-pill">${escHtml(clip.duration)}</span>` : ''}
+              <span class="film-pill film-hide-sm">INLINE READY</span>
+            </div>
+          </div>
+          <div class="film-slate-center">
+            <button type="button" class="film-play-btn" data-film-play="${scope}" aria-label="Play ${escHtml(clip.title)}">
+              <span class="film-play-tri" aria-hidden="true">
+                <svg width="10" height="11" viewBox="0 0 10 11" fill="none"><path d="M1.5 1L9 5.5L1.5 10V1Z" fill="#FFFFFF"/></svg>
+              </span>
+              <span>Play Highlights</span>
+            </button>
+          </div>
+          <div class="film-slate-bot">
+            <div class="film-slate-title">${escHtml(clip.title)}</div>
+            <div class="film-slate-sub tabular">
+              <span>YOUTUBE-NOCOOKIE.COM · CLICK TO LOAD INLINE</span>
+              <span class="film-hide-sm">VERIFIED 2026</span>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      stageInner = `
+        <div class="film-slate is-external">
+          ${buildFilmSlateBgSvg(true)}
+          <div class="film-slate-top tabular">
+            <div class="film-pill-grp">
+              <span class="film-pill ext">OFFICIAL ${escHtml(channelLbl)}</span>
+              <span class="film-pill gold">${escHtml(badgeTxt)}</span>
+            </div>
+            <span class="film-pill ext film-hide-sm">NFL EXTERNAL PLAYBACK</span>
+          </div>
+          <div class="film-slate-center">
+            <a class="film-ext-cta" href="${escHtml(clip.url)}" target="_blank" rel="noopener noreferrer">
+              <span>Watch on YouTube ↗</span>
+            </a>
+            <span class="film-ext-note">Official NFL highlights open on YouTube (NFL external playback)</span>
+          </div>
+          <div class="film-slate-bot">
+            <div class="film-slate-title">${escHtml(clip.title)}</div>
+            <div class="film-slate-sub tabular">
+              <span>VERIFIED OFFICIAL BROADCAST LINK</span>
+              <span class="film-hide-sm">EXTERNAL YOUTUBE</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const barLeft = isPlaying
+      ? `<button type="button" class="film-btn stop" data-film-stop="${scope}">■ Stop / Close Video</button>`
+      : (canEmbed
+        ? `<button type="button" class="film-btn primary" data-film-play="${scope}">▶ Play Highlights</button>`
+        : `<span class="mono" style="font-size:0.61rem;color:var(--ink-3);text-transform:uppercase;">NFL external playback</span>`);
+
+    let companionHTML = '';
+    if (secondary) {
+      const other = activeSlot === 'secondary' ? primaryVideo : secondary;
+      const otherSlot = activeSlot === 'secondary' ? 'primary' : 'secondary';
+      const otherCanEmbed = Boolean(other.embeddable && isValidYtId(other.videoId));
+      const otherChannel = other.channel === 'Buffalo Bills' ? '@BuffaloBills' : `@${other.channel || 'NFL'}`;
+      if (otherCanEmbed) {
+        companionHTML = `
+          <div class="film-companion">
+            <div class="film-companion-info">
+              <div class="film-companion-lbl tabular">${escHtml(otherChannel)}${other.duration ? ` · ${escHtml(other.duration)}` : ''} · INLINE VIDEO</div>
+              <div class="film-companion-title">${escHtml(other.title)}</div>
+            </div>
+            <button type="button" class="film-btn primary" data-film-switch="${scope}" data-film-slot="${otherSlot}" data-film-autoplay="1">▶ Play Inline</button>
+          </div>`;
+      } else {
+        companionHTML = `
+          <div class="film-companion">
+            <div class="film-companion-info">
+              <div class="film-companion-lbl tabular">OFFICIAL ${escHtml(otherChannel)} HIGHLIGHTS · NFL EXTERNAL PLAYBACK</div>
+              <div class="film-companion-title">${escHtml(other.title)}</div>
+            </div>
+            <a class="film-btn" href="${escHtml(other.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>`;
+      }
+    }
+
+    return `
+      <div class="film-theater">
+        <div class="film-stage-16x9">${stageInner}</div>
+        <div class="film-bar">
+          <div class="film-bar-actions">${barLeft}</div>
+          <a class="film-btn" href="${escHtml(clip.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </div>
+        ${opts.showSummary && clip.summary ? `<p class="vault-caption">${escHtml(clip.summary)}</p>` : ''}
+        ${companionHTML}
+      </div>`;
+  }
 
   /* ------------------------------------------------------------------------
      1. MOTION KERNEL: REDUCED MOTION, UNIFIED rAF TICKER, FLIP, ODOMETER
@@ -4824,6 +5536,12 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     activeWeekIdx: 14,  // Default focus: Week 15 (0-indexed: 14 -> Wk 15 vs Bears AFC East clincher!)
     ledgerTab: 'roster',
     rosterUnit: 'all',
+    vaultFilter: 'featured', // 'featured' | 'games'
+    vaultClipKey: 'featured:0', // 'featured:<idx>' | 'week:<wk>'
+    vaultUseSecondary: false,
+    vaultPlaying: false,
+    sheetUseSecondary: false,
+    sheetPlaying: false,
     simOpts: {
       overrides: {},
       offensePct: 0,
@@ -6557,6 +7275,14 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       venueTag = bufSeed === 1 ? 'FIRST-ROUND BYE · REST WEEK' : `HOSTS WILD CARD (#${bufSeed} SEED)`;
     }
 
+    const wkFilm = (item.kind === 'regular' && item.status === 'final') ? getWeekFilm(item.week) : null;
+    const filmPillHTML = wkFilm
+      ? `<span class="cvb-film-pill tabular"><span class="cvb-film-dot" aria-hidden="true"></span>FILM${wkFilm.duration ? ` · ${escHtml(wkFilm.duration)}` : ''}</span>`
+      : '';
+    const watchBtnHTML = wkFilm
+      ? `<button type="button" class="cvb-watch-btn" data-watch-week="${activeIdx}">Watch Highlights ▶</button>`
+      : '';
+
     let venueBarHTML = '';
     if (atHighmark) {
       const jumpLens = (item.week === 12 || item.week === 15 || item.week === 18 || item.kind === 'postseason') ? 'aero' : 'arch';
@@ -6566,8 +7292,12 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
             ${miniCanopySvg(true, 'cvb-canopy-svg')}
             <span class="cvb-badge">AT NEW HIGHMARK STADIUM · ORCHARD PARK</span>
             <span class="cvb-tag">${venueTag}</span>
+            ${filmPillHTML}
           </div>
-          <button type="button" class="cvb-jump" data-jump-stadium="${jumpLens}">Inspect in 3D ↑</button>
+          <div class="cvb-actions">
+            ${watchBtnHTML}
+            <button type="button" class="cvb-jump" data-jump-stadium="${jumpLens}">Inspect in 3D ↑</button>
+          </div>
         </div>`;
     } else if (isLxi) {
       venueBarHTML = `
@@ -6595,8 +7325,11 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           <div class="cvb-left">
             ${miniCanopySvg(false, 'cvb-canopy-svg')}
             <span class="cvb-badge">ROAD VENUE · ${item.venue}</span>
+            ${filmPillHTML}
           </div>
-          <span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>
+          <div class="cvb-actions">
+            ${watchBtnHTML || `<span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>`}
+          </div>
         </div>`;
     }
 
@@ -6727,6 +7460,12 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       if (e.target.closest('#cs-next') && STATE.activeWeekIdx < 21) {
         STATE.activeWeekIdx++;
         renderChronograph(true);
+        return;
+      }
+      const watchBtn = e.target.closest('[data-watch-week]');
+      if (watchBtn) {
+        SoundEngine.switchClick();
+        openWeekSheet(Number(watchBtn.dataset.watchWeek));
         return;
       }
       const insp = e.target.closest('[data-inspect-week]');
@@ -7795,9 +8534,79 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     }
   };
 
+  function getVaultGameEntries() {
+    const weeks = Object.keys(VIDEOS.byWeek || {})
+      .map((w) => Number(w))
+      .filter((w) => !Number.isNaN(w))
+      .sort((a, b) => b - a);
+    return weeks.map((w) => ({
+      key: `week:${w}`,
+      week: w,
+      video: VIDEOS.byWeek[String(w)]
+    }));
+  }
+
+  function resolveVaultClip(clipKey) {
+    const featured = VIDEOS.featured || [];
+    if (typeof clipKey === 'string' && clipKey.startsWith('week:')) {
+      const wk = clipKey.slice(5);
+      if (VIDEOS.byWeek && VIDEOS.byWeek[wk]) {
+        const v = VIDEOS.byWeek[wk];
+        return {
+          key: `week:${wk}`,
+          video: v,
+          contextTag: `WK ${String(v.week).padStart(2, '0')} · ${v.score || 'FINAL'}`
+        };
+      }
+    }
+    const idx = typeof clipKey === 'string' && clipKey.startsWith('featured:')
+      ? Number(clipKey.slice(9))
+      : 0;
+    const v = featured[idx] || featured[0] || null;
+    return {
+      key: `featured:${featured[idx] ? idx : 0}`,
+      video: v,
+      contextTag: v?.badge || (v?.week ? `WK ${String(v.week).padStart(2, '0')} FEATURED` : '2026 FEATURED')
+    };
+  }
+
+  function renderVaultTheaterHTML() {
+    const active = resolveVaultClip(STATE.vaultClipKey);
+    if (!active.video) return '';
+    return buildFilmTheaterHTML(active.video, {
+      scope: 'vault',
+      contextTag: active.contextTag,
+      playing: STATE.vaultPlaying,
+      activeSlot: STATE.vaultUseSecondary ? 'secondary' : 'primary',
+      showSummary: true
+    });
+  }
+
+  function syncVaultTheater() {
+    const stageHost = document.getElementById('vault-theater-host');
+    if (!stageHost) return;
+    teardownVideoIn(stageHost);
+    stageHost.innerHTML = renderVaultTheaterHTML();
+  }
+
+  function stopVaultVideo() {
+    const host = document.getElementById('ledger-content');
+    teardownVideoIn(host);
+    if (STATE.vaultPlaying) {
+      STATE.vaultPlaying = false;
+      if (STATE.ledgerTab === 'vault') syncVaultTheater();
+    }
+  }
+
   function renderLedger() {
     const host = document.getElementById('ledger-content');
     if (!host) return;
+
+    teardownVideoIn(host);
+    if (STATE.ledgerTab !== 'vault') {
+      STATE.vaultPlaying = false;
+      STATE.vaultUseSecondary = false;
+    }
 
     if (STATE.ledgerTab !== 'stadium') {
       HighmarkSection.destroy();
@@ -7870,6 +8679,57 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
           ${st.designHighlights.slice(0, 4).map((h) => `<li>${h}</li>`).join('')}
         </ul>`;
       HighmarkSection.mount();
+    } else if (STATE.ledgerTab === 'vault') {
+      const featured = VIDEOS.featured || [];
+      const games = getVaultGameEntries();
+      const active = resolveVaultClip(STATE.vaultClipKey);
+      const totalVerified = VIDEOS.meta?.totalUniqueVideos || 33;
+
+      const railHTML = STATE.vaultFilter === 'featured'
+        ? featured.map((v, i) => {
+            const key = `featured:${i}`;
+            const isAct = active.key === key;
+            return `
+              <button type="button" class="vault-row ${isAct ? 'active' : ''}" data-vclip="${key}">
+                <span class="vault-idx tabular">${String(i + 1).padStart(2, '0')}</span>
+                <div class="vault-info">
+                  <div class="vault-title">${escHtml(v.title)}</div>
+                  <div class="vault-sub tabular">${escHtml(v.badge || 'FEATURED')} · @BuffaloBills${v.week ? ` · WK ${v.week}` : ''}</div>
+                </div>
+                <span class="vault-tag tabular">${escHtml(v.duration || 'INLINE')} ▶</span>
+              </button>`;
+          }).join('')
+        : games.map(({ key, week, video: v }) => {
+            const isAct = active.key === key;
+            const isLoss = (v.score || '').startsWith('L');
+            const tagTxt = v.embeddable
+              ? `${v.duration || 'PLAY'} ▶`
+              : (v.secondaryVideo?.embeddable ? 'NFL ↗ + LIVE' : 'NFL ↗');
+            return `
+              <button type="button" class="vault-row ${isAct ? 'active' : ''}" data-vclip="${key}">
+                <span class="vault-idx tabular ${isLoss ? 'loss' : ''}">WK ${String(week).padStart(2, '0')}</span>
+                <div class="vault-info">
+                  <div class="vault-title">${escHtml(v.opponent)} · ${escHtml(v.score || '')}</div>
+                  <div class="vault-sub tabular">${escHtml(v.channel === 'Buffalo Bills' ? '@BuffaloBills Mini Movie' : '@NFL Highlights + Bills Postgame Live')} · ${escHtml(v.date || '')}</div>
+                </div>
+                <span class="vault-tag tabular ${v.embeddable ? '' : 'ext'}">${escHtml(tagTxt)}</span>
+              </button>`;
+          }).join('');
+
+      host.innerHTML = `
+        <div class="vault-head-row">
+          <div class="unit-pills" id="vault-filter-pills">
+            <button type="button" class="unit-pill ${STATE.vaultFilter === 'featured' ? 'active' : ''}" data-vfilter="featured">Featured Reels (${featured.length})</button>
+            <button type="button" class="unit-pill ${STATE.vaultFilter === 'games' ? 'active' : ''}" data-vfilter="games">2026 Game Highlights (${games.length})</button>
+          </div>
+          <span class="vault-meta-badge tabular">${totalVerified} VERIFIED · NOCOOKIE</span>
+        </div>
+        <div id="vault-theater-host">${renderVaultTheaterHTML()}</div>
+        <div class="vault-rail-hd tabular">
+          <span>${STATE.vaultFilter === 'featured' ? 'MARQUEE 2026 REELS (ALL INLINE)' : 'ALL 14 COMPLETED 2026 GAMES'}</span>
+          <span>CLICK ANY CLIP TO LOAD STAGE</span>
+        </div>
+        <div class="vault-rail" id="vault-rail">${railHTML}</div>`;
     } else {
       const sb = DATA.superBowlLXI;
       host.innerHTML = `
@@ -8315,6 +9175,7 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     body: document.getElementById('sheet-body'),
     foot: document.getElementById('sheet-foot'),
     open(kicker, bodyHTML, footHTML, type, key) {
+      teardownVideoIn(this.body);
       STATE.sheet = { open: true, type, key };
       this.kicker.textContent = kicker;
       this.body.innerHTML = bodyHTML;
@@ -8338,6 +9199,9 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       });
     },
     close() {
+      teardownVideoIn(this.body);
+      STATE.sheetPlaying = false;
+      STATE.sheetUseSecondary = false;
       if (!STATE.sheet.open) return;
       STATE.sheet = { open: false, type: null, key: null };
       this.backdrop.classList.remove('open');
@@ -8346,6 +9210,34 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       this.panel.setAttribute('aria-hidden', 'true');
     }
   };
+
+  function renderSheetFilmHTML(weekNum) {
+    const wkFilm = getWeekFilm(weekNum);
+    if (!wkFilm) return '';
+    return buildFilmTheaterHTML(wkFilm, {
+      scope: 'sheet',
+      contextTag: `WK ${String(wkFilm.week).padStart(2, '0')} · ${wkFilm.score || 'FINAL'}`,
+      playing: STATE.sheetPlaying,
+      activeSlot: STATE.sheetUseSecondary ? 'secondary' : 'primary',
+      showSummary: false
+    });
+  }
+
+  function syncSheetFilm() {
+    const filmHost = document.getElementById('sheet-film-host');
+    if (!filmHost) return;
+    const wk = Number(filmHost.dataset.filmWeek);
+    teardownVideoIn(filmHost);
+    filmHost.innerHTML = renderSheetFilmHTML(wk);
+  }
+
+  function stopSheetVideo() {
+    teardownVideoIn(Sheet.body);
+    if (STATE.sheetPlaying) {
+      STATE.sheetPlaying = false;
+      syncSheetFilm();
+    }
+  }
 
   function buildWinProbSVG(g) {
     const isWin = g.result === 'W';
@@ -8388,6 +9280,8 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     const items = buildMilestones();
     const m = items[idx];
     if (!m) return;
+    STATE.sheetPlaying = false;
+    STATE.sheetUseSecondary = false;
     let body = '';
 
     if (m.kind === 'regular') {
@@ -8451,6 +9345,15 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       }
 
       if (m.status === 'final') {
+        const wkFilm = getWeekFilm(m.week);
+        if (wkFilm) {
+          body += `
+            <div class="sheet-sec" id="sheet-film-sec">
+              <div class="sheet-sec-hd"><span>Game Film / Highlights</span><span>${wkFilm.embeddable ? 'Click-to-Play Inline' : 'Official Broadcast + Live'}</span></div>
+              <div id="sheet-film-host" data-film-week="${m.week}">${renderSheetFilmHTML(m.week)}</div>
+            </div>`;
+        }
+
         const wp = buildWinProbSVG(m);
         body += `
           <div class="sheet-sec">
@@ -8938,6 +9841,56 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
       if (pr) {
         SoundEngine.switchClick();
         openPlayerSheet(pr.dataset.playerId);
+        return;
+      }
+      const vf = e.target.closest('[data-vfilter]');
+      if (vf) {
+        const nextFilter = vf.dataset.vfilter === 'games' ? 'games' : 'featured';
+        if (nextFilter !== STATE.vaultFilter || STATE.vaultPlaying) {
+          STATE.vaultFilter = nextFilter;
+          STATE.vaultPlaying = false;
+          STATE.vaultUseSecondary = false;
+          STATE.vaultClipKey = nextFilter === 'games'
+            ? (getVaultGameEntries()[0]?.key || 'featured:0')
+            : 'featured:0';
+          SoundEngine.switchClick();
+          renderLedger();
+        }
+        return;
+      }
+      const vc = e.target.closest('[data-vclip]');
+      if (vc) {
+        STATE.vaultClipKey = vc.dataset.vclip;
+        STATE.vaultPlaying = false;
+        STATE.vaultUseSecondary = false;
+        document.querySelectorAll('#vault-rail .vault-row').forEach((r) => {
+          r.classList.toggle('active', r === vc);
+        });
+        SoundEngine.switchClick();
+        syncVaultTheater();
+        return;
+      }
+      const vPlay = e.target.closest('[data-film-play="vault"]');
+      if (vPlay) {
+        stopSheetVideo();
+        STATE.vaultPlaying = true;
+        SoundEngine.switchClick();
+        syncVaultTheater();
+        return;
+      }
+      const vStop = e.target.closest('[data-film-stop="vault"]');
+      if (vStop) {
+        SoundEngine.switchClick();
+        stopVaultVideo();
+        return;
+      }
+      const vSwitch = e.target.closest('[data-film-switch="vault"]');
+      if (vSwitch) {
+        stopSheetVideo();
+        STATE.vaultUseSecondary = vSwitch.dataset.filmSlot === 'secondary';
+        STATE.vaultPlaying = vSwitch.dataset.filmAutoplay === '1';
+        SoundEngine.switchClick();
+        syncVaultTheater();
       }
     });
 
@@ -8945,6 +9898,29 @@ window.__BILLS_SIM_VERIFIED__ = {"meta":{"generatedAtUTC":"2026-12-21T04:55:00Z"
     document.getElementById('sheet-close')?.addEventListener('click', () => Sheet.close());
     document.getElementById('sheet-backdrop')?.addEventListener('click', () => Sheet.close());
     Sheet.panel.addEventListener('click', (e) => {
+      const sPlay = e.target.closest('[data-film-play="sheet"]');
+      if (sPlay) {
+        stopVaultVideo();
+        STATE.sheetPlaying = true;
+        SoundEngine.switchClick();
+        syncSheetFilm();
+        return;
+      }
+      const sStop = e.target.closest('[data-film-stop="sheet"]');
+      if (sStop) {
+        SoundEngine.switchClick();
+        stopSheetVideo();
+        return;
+      }
+      const sSwitch = e.target.closest('[data-film-switch="sheet"]');
+      if (sSwitch) {
+        stopVaultVideo();
+        STATE.sheetUseSecondary = sSwitch.dataset.filmSlot === 'secondary';
+        STATE.sheetPlaying = sSwitch.dataset.filmAutoplay === '1';
+        SoundEngine.switchClick();
+        syncSheetFilm();
+        return;
+      }
       const step = e.target.closest('[data-sheet-step]');
       if (step && !step.disabled) {
         const idx = Number(step.dataset.sheetStep);
