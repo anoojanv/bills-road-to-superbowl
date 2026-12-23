@@ -4171,156 +4171,1407 @@ body.overview-open #spatial-stage {
 }
 
 /* ==========================================================================
-   LENS 02 — FIELD (100-YARD SPATIAL SEASON HIGHWAY + 3-CARD PERSPECTIVE DECK)
+   LENS 02 — FIELD (100-YARD SEASON HIGHWAY + 2-COLUMN GAME COMMAND DESK v6.1)
    ========================================================================== */
 .lens-field-inner {
   height: 100%;
-  max-width: 1400px;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 66px 24px 124px;
+  padding: 60px 18px 130px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
 }
 
+/* Top Band: Rich Tactile 100-Yard Season Highway */
 .field-highway-bar {
   background: var(--sheet);
   border: 1px solid var(--rule-strong);
-  border-radius: 14px;
-  padding: 12px 18px 14px;
+  border-radius: 13px;
+  padding: 10px 16px 9px;
   box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.fh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.fh-title-grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.fh-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fh-splits {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fh-split-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.fh-split-pill strong { color: var(--ink); font-weight: 800; }
+.fh-split-pill.is-royal {
+  background: var(--royal-tint);
+  border-color: var(--royal-border);
+  color: var(--royal);
+}
+.fh-split-pill.is-win {
+  background: var(--win-tint);
+  border-color: var(--win-border);
+  color: var(--win-deep);
+}
+
+.fh-filter-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
   flex-shrink: 0;
 }
 
-.field-highway-bar .chrono-top-bar {
-  margin-bottom: 6px;
+.fh-filter-btn {
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition: background 140ms, color 140ms, box-shadow 140ms;
+  white-space: nowrap;
+}
+
+.fh-filter-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.7); }
+.fh-filter-btn.active {
+  background: var(--royal);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 51, 141, 0.25);
 }
 
 .field-highway-bar .chrono-track-wrap {
   height: auto;
-  overflow: hidden;
-  padding: 2px 0 6px;
+  overflow: visible;
+  padding: 2px 0 2px;
+  position: relative;
 }
 
 .field-highway-bar #chrono-sparkline {
-  height: 56px;
+  height: 40px;
 }
 
+.field-highway-bar .chrono-ruler {
+  height: 60px;
+  padding-top: 5px;
+  gap: 1px;
+}
+
+.field-highway-bar .vernier-cursor {
+  bottom: 26px;
+}
+
+.field-highway-bar .tick-btn {
+  gap: 2px;
+  padding: 2px 0 1px;
+  border-radius: 5px;
+  transition: opacity 180ms ease, background 120ms ease;
+}
+
+.field-highway-bar .tick-btn.is-dim {
+  opacity: 0.24;
+}
+
+.field-highway-bar .tick-btn.is-active {
+  background: rgba(0, 76, 232, 0.07);
+}
+
+.field-highway-bar .tick-btn.is-loss.is-active {
+  background: rgba(217, 4, 41, 0.07);
+}
+
+.field-highway-bar .tick-btn.is-post.is-active {
+  background: rgba(217, 155, 0, 0.11);
+}
+
+.field-highway-bar .tick-lbl {
+  font-size: 0.55rem;
+  line-height: 1.05;
+}
+
+.tick-opp {
+  font-family: var(--font-mono);
+  font-size: 0.49rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-3);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tick-btn.is-active .tick-opp { color: var(--royal); font-weight: 800; }
+.tick-btn.is-loss.is-active .tick-opp { color: var(--red); }
+.tick-btn.is-post .tick-opp { color: var(--gold); }
+
+/* Live Highway Hover Tooltip */
+.hw-tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 12;
+  box-shadow: 0 6px 18px -4px rgba(10, 15, 30, 0.35);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.hw-tooltip.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hw-tt-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.mobile-field-stepper { display: none; }
+
+/* Main Stage: Cohesive 2-Column Command Desk (Mirrors Lens 3 Bracket) */
 .chrono-deck {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 215px minmax(0, 1fr) 215px;
-  gap: 14px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 12px;
   align-items: stretch;
 }
 
-.chrono-ghost {
-  background: rgba(255, 255, 255, 0.72);
+/* Left Schedule Ledger Rail */
+.field-ledger-rail {
+  background: var(--sheet);
   border: 1px solid var(--rule-strong);
-  border-radius: 14px;
-  padding: 16px 14px;
+  border-radius: 13px;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  opacity: 0.78;
-  transform: scale(0.975);
-  transition: opacity 180ms ease, transform 240ms var(--ease-expo), border-color 160ms, background 160ms;
   min-height: 0;
   overflow: hidden;
 }
 
-.chrono-ghost:hover:not(:disabled) {
-  opacity: 1;
-  transform: scale(1);
-  border-color: var(--royal-electric);
-  background: var(--sheet);
-  box-shadow: var(--shadow-card);
+.fl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--frost);
+  flex-shrink: 0;
 }
 
-.chrono-ghost:disabled {
-  opacity: 0.34;
-  cursor: default;
+.fl-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
-.cg-dir {
+.fl-head-title {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--royal);
 }
 
-.cg-wk {
+.fl-head-count {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--ink-3);
-  margin-top: 8px;
-}
-
-.cg-opp {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  line-height: 1.15;
-  margin-top: 3px;
-}
-
-.cg-score {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 900;
-  color: var(--win-deep);
-  margin-top: 6px;
-}
-.cg-score.loss { color: var(--red); }
-.cg-score.gold { color: var(--gold); }
-
-.cg-hl {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--ink-2);
-  margin-top: 8px;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.cg-cta {
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.54rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--royal-electric);
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
 }
 
+.fl-head-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--red);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--red-tint);
+  border: 1px solid var(--red-border);
+}
+
+.fl-film-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.fl-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fl-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  background: transparent;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease, opacity 180ms ease;
+}
+
+.fl-row:hover {
+  background: var(--paper);
+  border-color: var(--rule);
+  border-left-color: var(--royal-border);
+}
+
+.fl-row.is-dim {
+  opacity: 0.32;
+}
+
+.fl-row.is-active {
+  background: var(--frost);
+  border-color: var(--royal-border);
+  border-left-color: var(--royal-electric);
+}
+
+.fl-row.is-active.is-win  { border-left-color: var(--win); }
+.fl-row.is-active.is-loss { border-left-color: var(--red); background: rgba(217, 4, 41, 0.05); border-color: var(--red-border); }
+.fl-row.is-active.is-post { border-left-color: var(--gold-bright); background: rgba(217, 155, 0, 0.08); border-color: var(--gold-border); }
+
+.fl-wk {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.fl-row.is-active .fl-wk { color: var(--ink); }
+.fl-row.is-post .fl-wk { color: var(--gold); }
+
+.fl-opp-col {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fl-opp {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-loc {
+  font-family: var(--font-mono);
+  font-size: 0.49rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+.fl-loc.hm { background: var(--royal-tint); color: var(--royal); }
+.fl-loc.rd { background: var(--paper); color: var(--ink-3); border: 1px solid var(--rule); }
+.fl-loc.po { background: var(--gold-tint); color: var(--gold); }
+
+.fl-film-tri {
+  color: var(--red);
+  font-size: 0.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fl-res-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fl-pill {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.fl-pill.win  { background: var(--win-tint); color: var(--win-deep); }
+.fl-pill.loss { background: var(--red-tint); color: var(--red); }
+.fl-pill.up   { background: var(--royal-tint); color: var(--royal); }
+.fl-pill.gold { background: var(--gold-tint); color: var(--gold); }
+.fl-pill.bye  { background: var(--paper); color: var(--ink-3); border: 1px solid var(--rule); }
+
+.fl-diff {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  min-width: 22px;
+  text-align: right;
+  color: var(--win-deep);
+}
+.fl-diff.neg { color: var(--red); }
+
+.fl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--royal);
+  flex-shrink: 0;
+  transition: background 140ms;
+}
+.fl-foot:hover { background: var(--frost); }
+
+/* Right Main Game Command Dossier */
 .chrono-spotlight-wrap {
   background: var(--sheet);
   border: 1px solid var(--rule-strong);
   border-top: 3px solid var(--win);
-  border-radius: 14px;
+  border-radius: 13px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
+}
+
+.chrono-spotlight-wrap.is-loss { border-top-color: var(--red); }
+.chrono-spotlight-wrap.is-up   { border-top-color: var(--royal-electric); }
+.chrono-spotlight-wrap.is-post { border-top-color: var(--gold-bright); }
+.chrono-spotlight-wrap.is-bye  { border-top-color: var(--royal); }
+
+.chrono-spotlight-wrap .chrono-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
   overflow-y: auto;
 }
 
-.chrono-spotlight-wrap .chrono-stage {
-  padding: 18px 22px;
-  gap: 14px 24px;
-  flex: 1;
-  align-content: space-between;
+/* Section A: Unified Broadcast Matchup Header Strip */
+.fcd-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(308px, auto);
+  gap: 14px 18px;
+  align-items: center;
+  padding: 13px 18px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, rgba(237, 243, 252, 0.58) 0%, #FFFFFF 100%);
+  flex-shrink: 0;
 }
+
+.fcd-header.is-loss {
+  background: linear-gradient(180deg, rgba(217, 4, 41, 0.05) 0%, #FFFFFF 100%);
+}
+.fcd-header.is-post {
+  background: linear-gradient(180deg, rgba(217, 155, 0, 0.08) 0%, #FFFFFF 100%);
+}
+
+.fcd-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fcd-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.fcd-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.fcd-eyebrow strong { color: var(--royal); font-weight: 800; }
+
+.fcd-venue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.fcd-venue-chip.is-home {
+  border-color: var(--royal-border);
+  background: var(--royal-tint);
+  color: var(--royal);
+}
+
+.fcd-venue-chip.is-lxi {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+
+.fcd-venue-chip .cvb-canopy-svg {
+  width: 24px;
+  height: 11px;
+}
+
+.fcd-3d-link {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--royal);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: background 140ms, transform 90ms;
+}
+.fcd-3d-link:hover { background: var(--royal-electric); }
+.fcd-3d-link:active { transform: scale(0.95); }
+
+.fcd-matchup {
+  font-family: var(--font-display);
+  font-size: clamp(1.36rem, 1.95vw, 1.78rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.fcd-subdeck {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fcd-context-tag {
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--frost);
+  border: 1px solid var(--royal-border);
+  color: var(--royal);
+  flex-shrink: 0;
+}
+.fcd-context-tag.is-loss { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+.fcd-context-tag.is-gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold); }
+
+.fcd-story-hl {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+/* Broadcast Scoreboard Module (Right Side of Header) */
+.fcd-scoreboard {
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 9px 13px;
+  box-shadow: 0 2px 10px -4px rgba(10, 15, 30, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 308px;
+}
+
+.sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sb-score-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.sb-tm {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+.sb-tm.is-buf { color: var(--royal); }
+
+.sb-num {
+  font-size: 1.56rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.sb-num.is-opp { color: var(--ink-2); }
+.sb-dash { color: var(--ink-disabled); font-weight: 700; font-size: 1.1rem; }
+
+.sb-badge-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sb-res-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--win-tint);
+  border: 1px solid var(--win-border);
+  color: var(--win-deep);
+  white-space: nowrap;
+}
+.sb-res-pill.loss { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+.sb-res-pill.gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold); }
+.sb-res-pill.royal { background: var(--royal-tint); border-color: var(--royal-border); color: var(--royal); }
+
+.sb-rec-tag {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* Compact Quarter-by-Quarter Line Score inside Scoreboard */
+.sb-q-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 4px;
+}
+
+.sb-q-table th, .sb-q-table td {
+  padding: 2px 5px;
+  text-align: center;
+  border-bottom: 1px solid rgba(10, 15, 30, 0.05);
+}
+.sb-q-table tr:last-child td { border-bottom: none; }
+.sb-q-table th {
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+.sb-q-table th:first-child, .sb-q-table td:first-child { text-align: left; padding-left: 0; font-weight: 800; }
+.sb-q-table td.tot { font-weight: 900; color: var(--ink); border-left: 1px solid var(--rule); }
+.sb-q-table tr.is-buf td:first-child { color: var(--royal); }
+
+/* Compact Game Snapshot Strip (when quarter splits not in PFR) */
+.sb-snap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+.sb-snap-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sb-snap-k {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.sb-snap-v {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.sb-snap-v.is-win { color: var(--win-deep); }
+.sb-snap-v.is-loss { color: var(--red); }
+
+/* Upcoming Matchup Bar + Inline Flip Switches inside Scoreboard */
+.sb-prob-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.sb-prob-bar {
+  display: flex;
+  height: 7px;
+  gap: 2px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sb-sim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+.sb-sim-row .seg-switch { width: 100%; display: flex; }
+.sb-sim-row .seg-btn {
+  flex: 1;
+  min-height: 25px;
+  padding: 0 7px;
+  font-size: 0.58rem;
+}
+
+/* Playoff Odds Scoreboard Module */
+.sb-po-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sb-po-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sb-po-k {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.sb-po-v {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--royal);
+}
+.sb-po-v.gold { color: var(--gold); }
+
+.sb-po-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Section B: Lower 2-Column Visual Intelligence Split (54% / 46%) */
+.fcd-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 18px 14px;
+  align-items: stretch;
+}
+
+.fcd-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 9px;
+}
+
+.fcd-panel-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.fcd-panel-hd strong { color: var(--royal); }
+.fcd-panel-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.fcd-panel-badge.is-win  { background: var(--win-tint); border-color: var(--win-border); color: var(--win-deep); }
+.fcd-panel-badge.is-loss { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+.fcd-panel-badge.is-gold { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold); }
+.fcd-panel-badge.is-royal { background: var(--royal-tint); border-color: var(--royal-border); color: var(--royal); }
+
+/* SVG Momentum Chart Card */
+.fcd-wp-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 8px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fcd-wp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.fcd-wp-turn {
+  color: var(--royal);
+  font-weight: 800;
+}
+.fcd-wp-turn.is-loss { color: var(--red); }
+
+.fcd-wp-svg {
+  display: block;
+  width: 100%;
+  height: 122px;
+  overflow: visible;
+}
+
+.fcd-wp-dot {
+  cursor: pointer;
+  transition: r 120ms ease;
+}
+
+/* Editorial Recap inside Left Panel */
+.fcd-narrative-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+}
+
+.fcd-narrative-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.fcd-narrative {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.fcd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.fcd-tag {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+}
+
+/* Box-Score Telemetry Bars (Right Panel) */
+.fcd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fcd-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fcd-bar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.fcd-bar-top strong {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.65rem;
+}
+
+.fcd-bar-top .is-pos { color: var(--win-deep); }
+.fcd-bar-top .is-neg { color: var(--red); }
+.fcd-bar-top .is-royal { color: var(--royal); }
+
+.fcd-bar-rail {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(10, 15, 30, 0.07);
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+  position: relative;
+}
+
+.fcd-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--royal-electric);
+  transition: width 260ms var(--ease-expo);
+}
+.fcd-bar-fill.win  { background: var(--win); }
+.fcd-bar-fill.red  { background: var(--red); }
+.fcd-bar-fill.gold { background: var(--gold-bright); }
+.fcd-bar-fill.slate { background: #8A9BB8; }
+
+/* Key Performers Pills Grid */
+.fcd-perf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fcd-perf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.fcd-perf-pill {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fcd-perf-pill strong {
+  font-family: var(--font-display);
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fcd-perf-pill span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Inline Click-to-Play Highlight Film Slate (Zero Cold Network Requests!) */
+.fcd-film-slate {
+  margin-top: auto;
+  background: linear-gradient(135deg, #F1F6FF 0%, #FFFFFF 65%, #FFF5F7 100%);
+  border: 1px solid var(--royal-border);
+  border-left: 3px solid var(--red);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fcd-film-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fcd-film-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fcd-film-ch {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--royal-tint);
+  color: var(--royal);
+}
+.fcd-film-ch.is-ext { background: var(--gold-tint); color: var(--gold); }
+
+.fcd-film-dur {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-2);
+}
+
+.fcd-film-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fcd-film-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.fcd-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px -2px rgba(217, 4, 41, 0.36);
+  transition: background 140ms, transform 90ms;
+}
+.fcd-play-btn:hover { background: var(--red-deep); }
+.fcd-play-btn:active { transform: scale(0.96); }
+
+/* Upcoming: Monte Carlo CRN Leverage Impact Matrix */
+.fcd-lev-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fcd-lev-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fcd-lev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.fcd-lev-delta {
+  color: var(--red);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--red-tint);
+}
+
+.fcd-lev-pair {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.fcd-lev-pair strong { text-align: right; color: var(--ink); font-weight: 800; }
+.fcd-lev-pair.is-win strong { color: var(--win-deep); }
+.fcd-lev-pair.is-loss strong { color: var(--red); }
+
+/* Playoff & Bye Stage Breakdown */
+.fcd-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--sheet);
+  border: 1px solid var(--royal-border);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--royal);
+}
+.fcd-status-strip.is-gold { border-color: var(--gold-border); color: var(--gold); }
+
+.fcd-opp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fcd-opp-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.fcd-opp-abbr {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.fcd-opp-val {
+  text-align: right;
+  font-weight: 800;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* 4-Stage Road-to-LXI Advancement Funnel */
+.fcd-funnel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.fcd-funnel-step {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 6px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fcd-funnel-step.is-cur {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+}
+
+.fcd-funnel-k {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.fcd-funnel-v {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+.fcd-funnel-step.is-cur .fcd-funnel-v { color: var(--gold); }
+
+/* Dual Mirrored Comparison Bar (Tale of the Tape) */
+.fcd-tape-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fcd-tape-lbls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+.fcd-tape-lbls .l { color: var(--royal); text-align: left; }
+.fcd-tape-lbls .c { color: var(--ink-3); font-size: 0.54rem; letter-spacing: 0.06em; text-align: center; padding: 0 6px; }
+.fcd-tape-lbls .r { color: var(--ink-2); text-align: right; }
+.fcd-tape-rails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.fcd-tape-half {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(10, 15, 30, 0.07);
+  overflow: hidden;
+  display: flex;
+}
+.fcd-tape-half.left { justify-content: flex-end; }
+.fcd-tape-fill { height: 100%; border-radius: 3px; }
+
+/* Scout Callout & Footer CTA Row inside Right Panel */
+.fcd-scout-box {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fcd-scout-qb {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--royal);
+}
+.fcd-scout-note {
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+.fcd-cta-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.fcd-cta-btn {
+  flex: 1;
+  min-height: 33px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 140ms, background 140ms, color 140ms;
+}
+.fcd-cta-btn:hover { border-color: var(--royal-electric); color: var(--royal); background: var(--frost); }
+.fcd-cta-btn.primary {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #FFFFFF;
+}
+.fcd-cta-btn.primary:hover { background: var(--royal-electric); border-color: var(--royal-electric); color: #FFFFFF; }
+
+/* Bye Week Pre vs Post Split Cards */
+.fcd-bye-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fcd-bye-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fcd-bye-card.post { border-color: var(--win-border); background: rgba(5, 150, 105, 0.05); }
+.fcd-bye-k { font-family: var(--font-mono); font-size: 0.56rem; font-weight: 800; color: var(--ink-3); text-transform: uppercase; }
+.fcd-bye-rec { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: var(--ink); line-height: 1.05; }
+.fcd-bye-card.post .fcd-bye-rec { color: var(--win-deep); }
+.fcd-bye-stats { font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-2); line-height: 1.45; }
+
+/* Live 3-Metric Equilibrium Strip (Upcoming / Bye / Playoff Right Panels) */
+.fcd-live-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.fcd-live-kpi {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.fcd-live-kpi-k {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.fcd-live-kpi-v {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.fcd-live-kpi-v.royal { color: var(--royal); }
+.fcd-live-kpi-v.win   { color: var(--win-deep); }
+.fcd-live-kpi-v.gold  { color: var(--gold); }
+
 
 /* ==========================================================================
    LENS 03 — BRACKET (MONTE CARLO CONSOLE + 7-COL SANKEY IN ONE VIEWPORT!)
@@ -5122,12 +6373,44 @@ body.overview-open #spatial-stage {
   .stadium-corner-meta { bottom: 12px; right: 14px; max-width: 295px; }
   .stadium-orbit-hint { display: none; }
 
-  .lens-field-inner { padding: 54px 16px 116px; gap: 10px; }
-  .field-highway-bar { padding: 8px 14px 10px; }
-  .field-highway-bar .chrono-track-wrap { height: auto; overflow: hidden; padding: 2px 0 4px; }
-  .field-highway-bar #chrono-sparkline { height: 44px; }
-  .chrono-deck { grid-template-columns: 184px minmax(0, 1fr) 184px; gap: 10px; }
-  .chrono-spotlight-wrap .chrono-stage { padding: 13px 16px; gap: 10px 18px; }
+  .lens-field-inner { padding: 50px 14px 118px; gap: 8px; }
+  .field-highway-bar { padding: 6px 14px 6px; }
+  .fh-header { margin-bottom: 3px; gap: 6px 8px; }
+  .fh-hide-md { display: none; }
+  .field-highway-bar .chrono-track-wrap { height: auto; overflow: visible; padding: 1px 0 1px; }
+  .field-highway-bar #chrono-sparkline { height: 26px; }
+  .field-highway-bar .chrono-ruler { height: 50px; padding-top: 3px; }
+  .field-highway-bar .vernier-cursor { bottom: 23px; }
+  .field-highway-bar .tick-lbl { font-size: 0.5rem; }
+  .tick-opp { font-size: 0.45rem; }
+  .chrono-deck { grid-template-columns: 234px minmax(0, 1fr); gap: 10px; }
+  .fl-head { padding: 7px 10px; }
+  .fl-row { padding: 5px 7px; gap: 5px; grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .fl-opp { font-size: 0.7rem; }
+  .fl-pill { font-size: 0.54rem; padding: 1.5px 4px; }
+  .fl-diff { font-size: 0.51rem; min-width: 19px; }
+  .fcd-header { padding: 8px 14px 8px; gap: 8px 14px; grid-template-columns: minmax(0, 1.24fr) minmax(272px, auto); }
+  .fcd-matchup { font-size: clamp(1.2rem, 1.7vw, 1.48rem); }
+  .fcd-story-hl { font-size: 0.82rem; }
+  .fcd-scoreboard { padding: 7px 10px; min-width: 272px; gap: 4px; }
+  .sb-num { font-size: 1.32rem; }
+  .sb-po-v { font-size: 1.18rem; }
+  .fcd-body { padding: 9px 14px 10px; gap: 10px; }
+  .fcd-panel { padding: 8px 10px; gap: 6px; }
+  .fcd-wp-svg { height: 90px; }
+  .fcd-narrative { font-size: 0.78rem; line-height: 1.42; }
+  .fcd-bars { gap: 5px; }
+  .fcd-perf-pill { padding: 4px 7px; }
+  .fcd-perf-pill strong { font-size: 0.66rem; }
+  .fcd-perf-pill span { font-size: 0.52rem; }
+  .fcd-film-slate { padding: 7px 9px; gap: 4px; }
+  .fcd-film-title { font-size: 0.72rem; }
+  .fcd-play-btn { padding: 5px 10px; font-size: 0.57rem; }
+  .fcd-lev-stack { gap: 5px; }
+  .fcd-lev-card { padding: 5px 8px; }
+  .fcd-opp-stack { gap: 5px; }
+  .fcd-live-kpi { padding: 5px 7px; }
+  .fcd-live-kpi-v { font-size: 0.88rem; }
 
   .lens-bracket-inner { padding: 54px 14px 108px; grid-template-columns: 280px minmax(0, 1fr); gap: 10px; }
   .lens-bracket .bracket-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.28fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -5324,24 +6607,94 @@ body.overview-open #spatial-stage {
     gap: 10px;
   }
   .field-highway-bar {
-    padding: 10px 10px 12px;
+    padding: 10px 10px 10px;
   }
+  .fh-header { gap: 6px; margin-bottom: 6px; }
+  .fh-title { font-size: 0.6rem; }
+  .fh-splits { gap: 4px; }
+  .fh-split-pill { font-size: 0.54rem; padding: 2px 5px; }
+  .fh-hide-sm { display: none; }
+  .fh-filter-pills { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fh-filter-btn { min-height: 36px; padding: 4px 4px; font-size: 0.55rem; text-align: center; }
   .field-highway-bar .chrono-track-wrap {
-    height: 126px;
+    height: auto;
     overflow: hidden;
+    padding: 2px 0 4px;
   }
   .field-highway-bar #chrono-sparkline {
-    height: 54px;
+    height: 44px;
+  }
+  .field-highway-bar .chrono-ruler {
+    height: 52px;
+    gap: 1px;
+  }
+  .field-highway-bar .vernier-cursor { bottom: 18px; }
+  .tick-opp { display: none; }
+  .hw-tooltip { display: none !important; }
+  .field-highway-bar .tick-lbl { font-size: 0.42rem; letter-spacing: -0.04em; }
+  .mobile-field-stepper {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-radius: 11px;
+    box-shadow: var(--shadow-card);
+  }
+  .mfs-btn {
+    min-height: 44px;
+    min-width: 78px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--royal);
+    text-transform: uppercase;
+  }
+  .mfs-btn:disabled { opacity: 0.35; }
+  .mfs-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .chrono-deck {
     grid-template-columns: 1fr;
   }
-  .chrono-ghost { display: none; }
+  .field-ledger-rail { display: none; }
   .chrono-spotlight-wrap { overflow: visible; }
-  .chrono-spotlight-wrap .chrono-stage { grid-template-columns: 1fr; padding: 14px; }
-  .cs-right { padding-left: 0; border-left: none; padding-top: 12px; border-top: 1px solid var(--rule); }
-  .chrono-ruler { gap: 1px; }
-  .tick-lbl { font-size: 0.41rem; letter-spacing: -0.04em; }
+  .chrono-spotlight-wrap .chrono-stage { height: auto; overflow: visible; }
+  .fcd-header {
+    grid-template-columns: 1fr;
+    padding: 12px 12px 11px;
+    gap: 10px;
+  }
+  .fcd-matchup { font-size: 1.38rem; }
+  .fcd-scoreboard { min-width: 0; width: 100%; padding: 10px 11px; }
+  .sb-sim-row .seg-btn { min-height: 44px; font-size: 0.64rem; }
+  .fcd-body {
+    grid-template-columns: 1fr;
+    padding: 10px 12px 12px;
+    gap: 10px;
+  }
+  .fcd-panel { padding: 11px; }
+  .fcd-wp-svg { height: 114px; }
+  .fcd-perf-grid { grid-template-columns: 1fr; }
+  .fcd-film-body { flex-direction: column; align-items: stretch; gap: 8px; }
+  .fcd-play-btn { width: 100%; justify-content: center; min-height: 44px; font-size: 0.66rem; }
+  .fcd-cta-row { flex-direction: column; }
+  .fcd-cta-btn { width: 100%; min-height: 44px; font-size: 0.64rem; }
+  .fcd-funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fcd-bye-grid { grid-template-columns: 1fr; }
 
   /* Mobile Lens 3: Bracket */
   .lens-bracket-inner {
@@ -5464,8 +6817,14 @@ body.overview-open #spatial-stage {
     border-top: 1px solid var(--rule-strong);
     border-radius: 18px 18px 0 0;
     transform: translate3d(0, 100%, 0);
+    visibility: hidden;
+    pointer-events: none;
   }
-  .sheet-panel.open { transform: translate3d(0, 0, 0); }
+  .sheet-panel.open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
 }
 
 .hud-mobile-right { display: none; }
@@ -5650,17 +7009,32 @@ body.overview-open #spatial-stage {
     </section>
 
     <!-- ==================================================================
-         LENS 02 — FIELD (100-YARD SPATIAL SEASON HIGHWAY + PERSPECTIVE DECK)
+         LENS 02 — FIELD (100-YARD SEASON HIGHWAY + 2-COLUMN GAME COMMAND DESK)
          ================================================================== -->
-    <section class="spatial-lens lens-field" id="lens-field" data-spatial-lens="field" aria-label="2026 Season 100-Yard Highway">
+    <section class="spatial-lens lens-field" id="lens-field" data-spatial-lens="field" aria-label="2026 Season 100-Yard Highway and Game Command Desk">
       <div class="lens-field-inner">
-        <div class="field-highway-bar">
-          <div class="chrono-top-bar tabular">
-            <span>100-YARD SEASON HIGHWAY · CUMULATIVE MARGIN &amp; <span class="chrono-home-legend">NEW HIGHMARK HOME</span></span>
-            <span>ACTUAL: <strong>+115 (12–2)</strong> · VERIFIED EPA: <strong>+6.07 / GM</strong></span>
+        <!-- Top Band: Tactile 100-Yard Season Highway -->
+        <div class="field-highway-bar" id="field-highway-bar">
+          <div class="fh-header tabular">
+            <div class="fh-title-grp">
+              <span class="fh-title">100-YARD SEASON HIGHWAY</span>
+              <div class="fh-splits" id="fh-splits" aria-label="2026 Season Splits">
+                <span class="fh-split-pill is-royal" id="fh-rec-pill">12–2 · #1 AFC</span>
+                <span class="fh-split-pill">HOME <strong>6–1</strong></span>
+                <span class="fh-split-pill">ROAD <strong>6–1</strong></span>
+                <span class="fh-split-pill is-win">+115 DIFF</span>
+                <span class="fh-split-pill fh-hide-md fh-hide-sm">EPA <strong>+6.07/GM</strong></span>
+              </div>
+            </div>
+            <div class="fh-filter-pills" id="fh-filter-pills" role="group" aria-label="Filter season highway milestones">
+              <button type="button" class="fh-filter-btn active" data-field-filter="all" aria-pressed="true">All 22</button>
+              <button type="button" class="fh-filter-btn" data-field-filter="highmark" aria-pressed="false">Highmark</button>
+              <button type="button" class="fh-filter-btn" data-field-filter="remaining" aria-pressed="false">Remaining + PO</button>
+            </div>
           </div>
           <div class="chrono-track-wrap" id="chrono-track" tabindex="0" role="slider" aria-label="Scrub Buffalo Bills 2026 weeks" aria-valuemin="1" aria-valuemax="22" aria-valuenow="15">
-            <svg id="chrono-sparkline" viewBox="0 0 1100 74" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="hw-tooltip tabular" id="hw-tooltip" aria-hidden="true"></div>
+            <svg id="chrono-sparkline" viewBox="0 0 1100 54" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div class="chrono-ruler" id="chrono-ruler"></div>
             <div class="vernier-cursor" id="vernier-cursor" aria-hidden="true">
               <div class="vernier-puck"></div>
@@ -5668,13 +7042,33 @@ body.overview-open #spatial-stage {
           </div>
         </div>
 
-        <!-- 3-Card Spatial Perspective Deck -->
+        <!-- Mobile-Only Touch Stepper (Hidden on Desktop where Dynamic Lip & Ledger Rail live) -->
+        <div class="mobile-field-stepper" aria-label="Step between games">
+          <button type="button" class="mfs-btn" id="mfs-prev">← Prev</button>
+          <span class="mfs-lbl tabular" id="mfs-label">15 / 22 · VS CHI</span>
+          <button type="button" class="mfs-btn" id="mfs-next">Next →</button>
+        </div>
+
+        <!-- Main Stage: Cohesive 2-Column Command Desk -->
         <div class="chrono-deck" id="chrono-deck">
-          <button type="button" class="chrono-ghost" id="chrono-prev-card" aria-label="Jump to previous milestone"></button>
-          <div class="chrono-spotlight-wrap scroll-well">
-            <div class="chrono-stage" id="chrono-stage"></div>
+          <aside class="field-ledger-rail" id="field-ledger-rail" aria-label="2026 Season Schedule Ledger">
+            <div class="fl-head tabular">
+              <div class="fl-head-left">
+                <span class="fl-head-title">2026 Schedule Ledger</span>
+                <span class="fl-head-count" id="fl-head-count">22 MILESTONES · CLICK TO SNAP</span>
+              </div>
+              <span class="fl-head-legend"><span class="fl-film-dot" aria-hidden="true"></span>FILM</span>
+            </div>
+            <div class="fl-list scroll-well" id="field-ledger-list" role="listbox" aria-label="Select 2026 game or playoff milestone"></div>
+            <button type="button" class="fl-foot tabular" data-go-lens="bracket">
+              <span>PLAYOFF BRACKET · #1 SEED</span>
+              <span>OPEN →</span>
+            </button>
+          </aside>
+
+          <div class="chrono-spotlight-wrap" id="chrono-spotlight-wrap">
+            <div class="chrono-stage scroll-well" id="chrono-stage"></div>
           </div>
-          <button type="button" class="chrono-ghost" id="chrono-next-card" aria-label="Jump to next milestone"></button>
         </div>
       </div>
     </section>
@@ -5994,7 +7388,7 @@ body.overview-open #spatial-stage {
       <!-- Lip 2: 100-Yard Season Stepper -->
       <div class="lip-pane" data-lip="field">
         <button type="button" class="lip-btn" id="lip-wk-prev">← Prev</button>
-        <span class="lip-readout tabular" id="lip-field-label"><strong>WK 15 / 22</strong> · VS CHI · W 34–28</span>
+        <span class="lip-readout tabular" id="lip-field-label"><strong>15 / 22</strong> · VS CHI · W 34–28</span>
         <button type="button" class="lip-btn" id="lip-wk-next">Next →</button>
         <span class="lip-sep" aria-hidden="true"></span>
         <span class="lip-readout">WK 16 @ DEN:</span>
@@ -6003,6 +7397,8 @@ body.overview-open #spatial-stage {
           <button type="button" class="seg-btn" data-game-ov="wk16_BUF_DEN" data-ov-val="away">BUF</button>
           <button type="button" class="seg-btn" data-game-ov="wk16_BUF_DEN" data-ov-val="home">DEN</button>
         </div>
+        <span class="lip-sep" aria-hidden="true"></span>
+        <button type="button" class="lip-btn" id="lip-field-sheet">Full Film Sheet ↗</button>
       </div>
 
       <!-- Lip 3: Playoff Bracket Presets -->
@@ -7749,6 +9145,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     sectionWindMph: 26, // 0..45 (Lab wind-tunnel cutaway)
     sectionSnow: false, // boolean (Lab lake-effect snowfall toggle)
     activeWeekIdx: 14,  // Default focus: Week 15 (0-indexed: 14 -> Wk 15 vs Bears AFC East clincher!)
+    fieldFilter: 'all', // 'all' | 'highmark' | 'remaining'
     ledgerTab: 'roster',
     rosterUnit: 'all',
     vaultFilter: 'featured', // 'featured' | 'games'
@@ -9904,12 +11301,289 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     return [...reg, ...post];
   }
 
+  const MONTH_ABBRS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  function fmtShortDate(iso) {
+    if (!iso || typeof iso !== 'string') return '';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    const mo = MONTH_ABBRS[Number(parts[1]) - 1] || parts[1];
+    return `${mo} ${Number(parts[2])}`;
+  }
+
+  function getFieldContextTag(item, bufSeed) {
+    if (item.kind === 'regular') {
+      if (item.week === 1) return 'ALLEN 300TH TD · BRADY DEBUT';
+      if (item.week === 2) return 'INAUGURAL GAME · 60,644 FANS';
+      if (item.week === 3) return 'NICKEL CITY DEBUT';
+      if (item.week === 4) return 'ONLY HOME LOSS';
+      if (item.week === 5) return 'OT BLOCKED FG · WALK-OFF';
+      if (item.week === 6) return 'WEST COAST SWEEP · 0 TO';
+      if (item.week === 7) return '3–4 DEFENSIVE RESET';
+      if (item.week === 8) return 'ALLEN PASSES KELLY RECORD';
+      if (item.week === 9) return 'MNF DEFENSIVE CLAMP';
+      if (item.week === 10) return '201 RUSH YDS · AFC EAST';
+      if (item.week === 11) return '8TH STRAIGHT WINNING SEASON';
+      if (item.week === 12) return '57-YD RAIN WALK-OFF FG';
+      if (item.week === 13) return 'FOXBOROUGH ROAD LOSS';
+      if (item.week === 14) return 'ALLEN 5-TD LAMBEAU COMEBACK';
+      if (item.week === 15) return 'RED HELMETS · AFC EAST CLINCHED';
+      if (item.week === 16) return 'CHRISTMAS DAY · #1 SEED CLASH';
+      if (item.week === 17) return 'POTENTIAL #1 SEED CLINCHER';
+      if (item.week === 18) return 'HIGHMARK REGULAR-SEASON FINALE';
+      return '6–1 AT NEW HIGHMARK';
+    }
+    if (item.idxKey === 'po-wc') return bufSeed === 1 ? 'FIRST-ROUND BYE · REST EDGE' : `HOSTS WILD CARD (#${bufSeed} SEED)`;
+    if (item.idxKey === 'po-div') return bufSeed <= 2 ? `PROJECTED #${bufSeed} HIGHMARK HOST` : 'DIVISIONAL ROAD TRIP';
+    if (item.idxKey === 'po-afc') return bufSeed === 1 ? 'AFC TITLE IN ORCHARD PARK' : 'CONFERENCE TITLE ROAD';
+    return 'FEB 14, 2027 · SOFI STADIUM';
+  }
+
+  function buildFieldMomentumSVG(m) {
+    const isWin = m.result === 'W';
+    const margin = (m.billsScore || 0) - (m.oppScore || 0);
+    let points = [];
+    let isVerifiedQ = false;
+    let turningPoint = '';
+
+    if (m.quarters && !m.quarters.estimated) {
+      isVerifiedQ = true;
+      let bd = 0, od = 0;
+      const qLabels = ['KICK', 'Q1', 'HALF', 'Q3', 'FINAL'];
+      points.push({ lbl: 'KICK', wp: 50, sc: '0–0' });
+      let maxSwing = -1;
+      let swingQ = 4;
+      let swingDelta = 0;
+      let prevWp = 50;
+      for (let i = 0; i < 4; i++) {
+        bd += m.quarters.bills[i];
+        od += m.quarters.opp[i];
+        const qDiff = m.quarters.bills[i] - m.quarters.opp[i];
+        const rawWp = i === 3
+          ? (isWin ? 98 : 3)
+          : Math.max(7, Math.min(94, Math.round(50 + (bd - od) * 3.15)));
+        const delta = Math.abs(rawWp - prevWp);
+        if (delta > maxSwing && i < 4) {
+          maxSwing = delta;
+          swingQ = i + 1;
+          swingDelta = qDiff;
+        }
+        prevWp = rawWp;
+        points.push({ lbl: qLabels[i + 1], wp: rawWp, sc: `${bd}–${od}` });
+      }
+      if (m.week === 15) turningPoint = 'RALLY FROM 14–0 DOWN · +17 IN Q4';
+      else if (m.week === 4) turningPoint = 'NE 4Q COMEBACK · 26–29';
+      else if (m.week === 13) turningPoint = 'TRAILED 20–10 AT HALF · 2-PT SHORT';
+      else if (m.week === 2) turningPoint = '14–0 Q1 SURGE AT HIGHMARK';
+      else if (m.week === 1) turningPoint = '+21 Q2 EXPLOSION · STRIP-SACK FINISH';
+      else turningPoint = `Q${swingQ} SWING (${swingDelta >= 0 ? '+' : ''}${swingDelta} PTS)`;
+    } else if (m.overtime) {
+      points = [
+        { lbl: 'KICK', wp: 50, sc: '0–0' },
+        { lbl: 'Q1', wp: 56, sc: 'Q1' },
+        { lbl: 'HALF', wp: 44, sc: 'HALF' },
+        { lbl: 'Q3', wp: 60, sc: 'Q3' },
+        { lbl: 'Q4', wp: 42, sc: '34–34' },
+        { lbl: 'OT', wp: 98, sc: `${m.billsScore}–${m.oppScore} OT` }
+      ];
+      turningPoint = 'ROUSSEAU OT FG BLOCK + 45-YD WALK-OFF';
+    } else if (m.tags?.includes('comeback')) {
+      points = [
+        { lbl: 'KICK', wp: 50, sc: '0–0' },
+        { lbl: 'Q1', wp: 36, sc: 'Q1' },
+        { lbl: 'HALF', wp: 28, sc: 'HALF' },
+        { lbl: 'Q3', wp: 46, sc: 'Q3' },
+        { lbl: 'Q4', wp: 74, sc: 'LATE' },
+        { lbl: 'FINAL', wp: 98, sc: `${m.billsScore}–${m.oppScore}` }
+      ];
+      turningPoint = m.week === 14 ? 'ALLEN 5-TD COMEBACK (:21 LEFT)' : 'LATE 4Q RALLY';
+    } else if (m.tags?.includes('walk-off')) {
+      points = [
+        { lbl: 'KICK', wp: 50, sc: '0–0' },
+        { lbl: 'Q1', wp: 54, sc: 'Q1' },
+        { lbl: 'HALF', wp: 48, sc: 'HALF' },
+        { lbl: 'Q3', wp: 56, sc: 'Q3' },
+        { lbl: 'Q4', wp: 52, sc: '10–10' },
+        { lbl: 'FINAL', wp: 98, sc: '13–10' }
+      ];
+      turningPoint = 'BASS 57-YD WALK-OFF FG AT :00';
+    } else if (margin >= 17) {
+      points = [
+        { lbl: 'KICK', wp: 50, sc: '0–0' },
+        { lbl: 'Q1', wp: 66, sc: 'Q1' },
+        { lbl: 'HALF', wp: 82, sc: 'HALF' },
+        { lbl: 'Q3', wp: 92, sc: 'Q3' },
+        { lbl: 'FINAL', wp: 99, sc: `${m.billsScore}–${m.oppScore}` }
+      ];
+      turningPoint = m.boxScore
+        ? `DOMINANT +${margin} WIN · DEF EPA ${m.boxScore.epaDefense >= 0 ? '+' : ''}${m.boxScore.epaDefense}`
+        : `WIRE-TO-WIRE +${margin} VICTORY`;
+    } else {
+      const mid = isWin ? Math.min(82, 56 + margin * 1.4) : Math.max(24, 46 + margin * 2);
+      points = [
+        { lbl: 'KICK', wp: 50, sc: '0–0' },
+        { lbl: 'Q1', wp: isWin ? 57 : 44, sc: 'Q1' },
+        { lbl: 'HALF', wp: Math.round(mid), sc: 'HALF' },
+        { lbl: 'Q3', wp: isWin ? Math.min(88, Math.round(mid + 10)) : 36, sc: 'Q3' },
+        { lbl: 'FINAL', wp: isWin ? 98 : 3, sc: `${m.billsScore}–${m.oppScore}` }
+      ];
+      if (m.week === 3) turningPoint = 'SURVIVED 5 TO · +5.08 ST EPA';
+      else if (m.week === 6) turningPoint = 'ZERO TURNOVERS · +11.74 OFF EPA';
+      else turningPoint = `${isWin ? 'WIN' : 'LOSS'} BY ${Math.abs(margin)} PTS`;
+    }
+
+    const W = 480, H = 122, padL = 34, padR = 14, padT = 12, padB = 20;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const midY = +(padT + plotH * 0.5).toFixed(1);
+    const coords = points.map((pt, i) => ({
+      ...pt,
+      x: +(padL + (i / (points.length - 1)) * plotW).toFixed(1),
+      y: +(padT + ((100 - pt.wp) / 100) * plotH).toFixed(1)
+    }));
+
+    // Smooth cubic path
+    let lineD = `M ${coords[0].x} ${coords[0].y}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const p0 = coords[i], p1 = coords[i + 1];
+      const cx = +((p0.x + p1.x) / 2).toFixed(1);
+      lineD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+    }
+    const areaD = `${lineD} L ${coords[coords.length - 1].x} ${midY} L ${coords[0].x} ${midY} Z`;
+    const uid = `wk${m.week}`;
+
+    const gridLines = coords.map((c, idx) => `
+      <line x1="${c.x}" y1="${padT}" x2="${c.x}" y2="${H - padB}" stroke="rgba(10,15,30,0.06)" stroke-dasharray="2 3"/>
+      <text x="${c.x}" y="${H - 5}" text-anchor="${idx === 0 ? 'start' : idx === coords.length - 1 ? 'end' : 'middle'}" fill="#556684" font-family="ui-monospace, monospace" font-size="9" font-weight="700">${c.lbl}</text>
+    `).join('');
+
+    const dots = coords.map((c, idx) => {
+      const col = c.wp >= 50 ? (idx === coords.length - 1 && isWin ? '#059669' : '#004CE8') : '#D90429';
+      return `<circle class="fcd-wp-dot" cx="${c.x}" cy="${c.y}" r="${idx === coords.length - 1 ? 4.5 : 3.4}" fill="${col}" stroke="#FFFFFF" stroke-width="1.6" data-wp-lbl="${escHtml(c.lbl)}" data-wp-pct="${c.wp}" data-wp-sc="${escHtml(c.sc)}"/>`;
+    }).join('');
+
+    return {
+      isVerifiedQ,
+      turningPoint,
+      svg: `
+        <svg class="fcd-wp-svg" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Buffalo Bills win probability momentum curve">
+          <defs>
+            <clipPath id="clip-above-${uid}"><rect x="0" y="0" width="${W}" height="${midY}"/></clipPath>
+            <clipPath id="clip-below-${uid}"><rect x="0" y="${midY}" width="${W}" height="${H - midY}"/></clipPath>
+            <linearGradient id="grad-above-${uid}" x1="0" y1="${padT}" x2="0" y2="${midY}" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#059669" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="#004CE8" stop-opacity="0.03"/>
+            </linearGradient>
+            <linearGradient id="grad-below-${uid}" x1="0" y1="${midY}" x2="0" y2="${H - padB}" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D90429" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#D90429" stop-opacity="0.26"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="rgba(10,15,30,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="2" y="${padT + 6}" fill="#059669" font-family="ui-monospace, monospace" font-size="8.5" font-weight="800">BUF</text>
+          <text x="2" y="${midY + 3}" fill="#556684" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">50%</text>
+          <text x="2" y="${H - padB - 1}" fill="#D90429" font-family="ui-monospace, monospace" font-size="8.5" font-weight="800">${escHtml(m.opponentAbbr || 'OPP')}</text>
+          <path d="${areaD}" fill="url(#grad-above-${uid})" clip-path="url(#clip-above-${uid})"/>
+          <path d="${areaD}" fill="url(#grad-below-${uid})" clip-path="url(#clip-below-${uid})"/>
+          <path d="${lineD}" stroke="#004CE8" stroke-width="2.4" stroke-linecap="round" clip-path="url(#clip-above-${uid})"/>
+          <path d="${lineD}" stroke="#D90429" stroke-width="2.4" stroke-linecap="round" clip-path="url(#clip-below-${uid})"/>
+          ${dots}
+        </svg>`
+    };
+  }
+
+  function buildTeamTapeHTML(oppAbbr, mp) {
+    const bufT = SIM_BASE.allTeams?.BUF || STATE.simResult.teams.BUF;
+    const oppT = SIM_BASE.allTeams?.[oppAbbr] || STATE.simResult.teams[oppAbbr];
+    if (!bufT || !oppT) return '';
+    const bufPpg = ((bufT.pf ?? 424) / 14);
+    const oppPpg = ((oppT.pf ?? 300) / 14);
+    const bufPag = ((bufT.pa ?? 309) / 14);
+    const oppPag = ((oppT.pa ?? 300) / 14);
+    const bufPd = bufT.pd ?? 0;
+    const oppPd = oppT.pd ?? 0;
+    const bufSrs = Number.isFinite(bufT.srs) ? bufT.srs : (mp.ratingA ?? 0);
+    const oppSrs = Number.isFinite(oppT.srs) ? oppT.srs : (mp.ratingB ?? 0);
+    const oppCol = teamColor(oppAbbr);
+
+    const rows = [
+      {
+        label: 'POWER ELO',
+        lTxt: `${Math.round(mp.eloA)}`, rTxt: `${Math.round(mp.eloB)}`,
+        lPct: Math.max(12, Math.min(100, ((mp.eloA - 1200) / 580) * 100)),
+        rPct: Math.max(12, Math.min(100, ((mp.eloB - 1200) / 580) * 100))
+      },
+      {
+        label: 'OFF PPG',
+        lTxt: `${bufPpg.toFixed(1)}`, rTxt: `${oppPpg.toFixed(1)}`,
+        lPct: Math.min(100, (bufPpg / 34) * 100),
+        rPct: Math.min(100, (oppPpg / 34) * 100)
+      },
+      {
+        label: 'DEF PA/G',
+        lTxt: `${bufPag.toFixed(1)}`, rTxt: `${oppPag.toFixed(1)}`,
+        lPct: Math.max(12, Math.min(100, ((34 - bufPag) / 20) * 100)),
+        rPct: Math.max(12, Math.min(100, ((34 - oppPag) / 20) * 100))
+      },
+      {
+        label: 'PT DIFF · SRS',
+        lTxt: `${bufPd >= 0 ? '+' : ''}${bufPd} (${bufSrs >= 0 ? '+' : ''}${bufSrs.toFixed(1)})`,
+        rTxt: `${oppPd >= 0 ? '+' : ''}${oppPd} (${oppSrs >= 0 ? '+' : ''}${oppSrs.toFixed(1)})`,
+        lPct: Math.max(10, Math.min(100, ((bufSrs + 12) / 24) * 100)),
+        rPct: Math.max(10, Math.min(100, ((oppSrs + 12) / 24) * 100))
+      }
+    ];
+
+    return `
+      <div class="fcd-bars tabular">
+        ${rows.map((r) => `
+          <div class="fcd-tape-row">
+            <div class="fcd-tape-lbls">
+              <span class="l">BUF ${r.lTxt}</span>
+              <span class="c">${r.label}</span>
+              <span class="r">${r.rTxt} ${oppAbbr}</span>
+            </div>
+            <div class="fcd-tape-rails">
+              <div class="fcd-tape-half left"><div class="fcd-tape-fill" style="width:${r.lPct.toFixed(0)}%;background:var(--royal-electric);"></div></div>
+              <div class="fcd-tape-half"><div class="fcd-tape-fill" style="width:${r.rPct.toFixed(0)}%;background:${oppCol};"></div></div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+  }
+
   function renderChronograph(playSound = false) {
     const items = buildMilestones();
     const activeIdx = Math.max(0, Math.min(items.length - 1, STATE.activeWeekIdx));
     const item = items[activeIdx];
+    const b = STATE.simResult.bills;
+    const pb = b.pathBreakdown || SIM_BASE.billsSummary?.pathBreakdown || {};
+    const bufSeed = STATE.simResult.projectedBracket.afc.find((x) => x.abbr === 'BUF')?.seed || 1;
+    const liveRec = getLiveBillsRecord();
 
     if (playSound) SoundEngine.tick(activeIdx === 14 || activeIdx === 21);
+
+    const isHighmarkRound = (m) => {
+      if (m.kind === 'regular') return m.location === 'home';
+      if (m.idxKey === 'po-wc') return bufSeed >= 2 && bufSeed <= 4;
+      if (m.idxKey === 'po-div') return bufSeed <= 2;
+      if (m.idxKey === 'po-afc') return bufSeed === 1;
+      return false;
+    };
+
+    const matchesFieldFilter = (m) => {
+      if (STATE.fieldFilter === 'highmark') return isHighmarkRound(m);
+      if (STATE.fieldFilter === 'remaining') return m.kind === 'postseason' || m.status === 'upcoming';
+      return true;
+    };
+
+    // Sync Top Season Split Pill & Filter Buttons
+    const recPill = document.getElementById('fh-rec-pill');
+    if (recPill) recPill.textContent = `${liveRec.str} · #${bufSeed} AFC`;
+    document.querySelectorAll('#fh-filter-pills .fh-filter-btn').forEach((btn) => {
+      const on = btn.dataset.fieldFilter === STATE.fieldFilter;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
 
     // 1. Render Cumulative Point Margin Sparkline SVG
     const svg = document.getElementById('chrono-sparkline');
@@ -9926,13 +11600,13 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
           cum += 5;
         }
         const x = ((i + 0.5) / items.length) * 1100;
-        const y = 66 - Math.max(-10, Math.min(165, cum)) / 165 * 56;
+        const y = 47 - Math.max(-10, Math.min(165, cum)) / 165 * 40;
         pts.push({ x: +x.toFixed(1), y: +y.toFixed(1) });
       });
 
       const solidPts = pts.slice(0, 15);
       const solidD = solidPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-      const areaD = `${solidD} L ${solidPts[solidPts.length - 1].x} 66 L ${solidPts[0].x} 66 Z`;
+      const areaD = `${solidD} L ${solidPts[solidPts.length - 1].x} 47 L ${solidPts[0].x} 47 Z`;
       const dashD = pts.slice(14).map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
       const ap = pts[activeIdx];
       const dotCol = activeIdx >= 18
@@ -9950,282 +11624,816 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
             <stop offset="100%" stop-color="#004CE8" stop-opacity="0.01"/>
           </linearGradient>
         </defs>
-        <line x1="0" y1="66" x2="1100" y2="66" stroke="rgba(10,15,30,0.10)" stroke-dasharray="3 4"/>
+        <line x1="0" y1="47" x2="1100" y2="47" stroke="rgba(10,15,30,0.09)" stroke-dasharray="3 4"/>
         <path d="${areaD}" fill="url(#chronoAreaGrad)"/>
-        <path d="${solidD}" fill="none" stroke="#00338D" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="${dashD}" fill="none" stroke="#004CE8" stroke-width="2.0" stroke-dasharray="5 4"/>
-        <circle cx="${ap.x}" cy="${ap.y}" r="5.2" fill="${dotCol}" stroke="#FFFFFF" stroke-width="1.8"/>`;
+        <path d="${solidD}" fill="none" stroke="#00338D" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="${dashD}" fill="none" stroke="#004CE8" stroke-width="1.9" stroke-dasharray="5 4"/>
+        <circle cx="${ap.x}" cy="${ap.y}" r="4.8" fill="${dotCol}" stroke="#FFFFFF" stroke-width="1.7"/>`;
     }
 
-    // 2. Render 22-Tick Precision Vernier Scale (with New Highmark home micro-markers)
-    const bufSeed = STATE.simResult.projectedBracket.afc.find((x) => x.abbr === 'BUF')?.seed || 1;
-    const isHighmarkRound = (m) => {
-      if (m.kind === 'regular') return m.location === 'home';
-      if (m.idxKey === 'po-wc') return bufSeed >= 2 && bufSeed <= 4;
-      if (m.idxKey === 'po-div') return bufSeed <= 2;
-      if (m.idxKey === 'po-afc') return bufSeed === 1;
-      return false;
-    };
-
+    // 2. Render 22-Node Precision Highway Ruler (Week/Round + Opponent Tag + Highmark Home Marker + Rack-Focus)
     const ruler = document.getElementById('chrono-ruler');
     if (ruler) {
       ruler.innerHTML = items.map((m, i) => {
         let cls = '';
-        let h = 16;
+        let h = 14;
+        let oppTag = '';
         if (m.kind === 'regular') {
           if (m.status === 'final') {
             const margin = Math.abs(m.billsScore - m.oppScore);
-            h = Math.max(10, Math.min(32, 8 + margin * 1.0));
+            h = Math.max(9, Math.min(25, 7 + margin * 0.72));
             cls = m.result === 'L' ? 'is-loss' : '';
+            oppTag = m.location === 'away' ? `@${m.opponentAbbr}` : m.opponentAbbr;
           } else if (m.status === 'bye') {
-            cls = 'is-bye'; h = 8;
+            cls = 'is-bye'; h = 7; oppTag = 'BYE';
           } else {
             cls = m.simWin ? 'is-sim-w' : m.simLoss ? 'is-sim-l' : 'is-upcoming';
-            h = 20;
+            h = 17;
+            oppTag = m.location === 'away' ? `@${m.opponentAbbr}` : m.opponentAbbr;
           }
         } else {
           cls = 'is-post';
-          h = i === 21 ? 30 : 19;
+          h = i === 21 ? 24 : 16;
+          if (m.idxKey === 'po-wc') oppTag = bufSeed === 1 ? 'BYE' : 'HOME';
+          else if (m.idxKey === 'po-div') oppTag = bufSeed <= 2 ? 'HOME' : 'ROAD';
+          else if (m.idxKey === 'po-afc') oppTag = bufSeed === 1 ? 'HOME' : 'ROAD';
+          else oppTag = 'SOFI';
         }
+        const dimCls = matchesFieldFilter(m) ? '' : 'is-dim';
         const homeMark = isHighmarkRound(m)
           ? '<span class="tick-home-dot" aria-hidden="true"></span>'
           : '<span class="tick-home-spacer" aria-hidden="true"></span>';
         return `
-          <button type="button" class="tick-btn ${cls} ${i === activeIdx ? 'is-active' : ''}" data-tick-idx="${i}" aria-label="Select ${m.kind === 'regular' ? `Week ${m.week}` : m.round}">
+          <button type="button" class="tick-btn ${cls} ${dimCls} ${i === activeIdx ? 'is-active' : ''}" data-tick-idx="${i}" aria-label="Select ${m.kind === 'regular' ? `Week ${m.week} ${oppTag}` : m.round}">
             <span class="tick-bar" style="height:${h}px"></span>
             <span class="tick-lbl">${m.shortLbl}</span>
+            <span class="tick-opp">${oppTag}</span>
             ${homeMark}
           </button>`;
       }).join('');
     }
 
-    // 3. Position Machined Vernier Cursor
+    // 3. Position Vernier Cursor
     const cursor = document.getElementById('vernier-cursor');
     const track = document.getElementById('chrono-track');
-    if (cursor) {
-      cursor.style.left = `${((activeIdx + 0.5) / items.length) * 100}%`;
-    }
+    if (cursor) cursor.style.left = `${((activeIdx + 0.5) / items.length) * 100}%`;
     if (track) track.setAttribute('aria-valuenow', String(activeIdx + 1));
 
-    // Sync Hero 3D New Highmark Stadium telemetry & weather ribbon
+    // Sync Hero 3D New Highmark Stadium telemetry
     Highmark3D.syncMilestone(item, activeIdx);
 
-    // 4. Render Focused Single-Game Editorial Stage + Inline New Highmark Architectural Venue Bar
+    // 4. Render Left Schedule Ledger Rail (22 Milestones)
+    const ledgerList = document.getElementById('field-ledger-list');
+    const ledgerCnt = document.getElementById('fl-head-count');
+    if (ledgerList) {
+      const matchCount = items.filter(matchesFieldFilter).length;
+      if (ledgerCnt) {
+        ledgerCnt.textContent = STATE.fieldFilter === 'all'
+          ? '22 GAMES & ROUNDS'
+          : `${matchCount} OF 22 MATCHING`;
+      }
+      ledgerList.innerHTML = items.map((m, i) => {
+        const isAct = i === activeIdx;
+        const dimCls = matchesFieldFilter(m) ? '' : 'is-dim';
+        const hasFilm = m.kind === 'regular' && m.status === 'final' && Boolean(getWeekFilm(m.week));
+        let rowTone = '';
+        let wkTag = m.kind === 'regular' ? `W${m.shortLbl}` : m.shortLbl;
+        let oppLabel = '';
+        let locBadge = '';
+        let resPill = '';
+        let diffHTML = '';
+
+        if (m.kind === 'regular') {
+          if (m.status === 'bye') {
+            oppLabel = 'Bye Week';
+            locBadge = '<span class="fl-loc hm">HM</span>';
+            resPill = '<span class="fl-pill bye">5–1</span>';
+          } else {
+            const isHome = m.location === 'home';
+            oppLabel = `${isHome ? 'vs.' : '@'} ${m.opponentAbbr}`;
+            locBadge = `<span class="fl-loc ${isHome ? 'hm' : 'rd'}">${isHome ? 'HM' : 'RD'}</span>`;
+            if (m.status === 'final') {
+              const d = m.billsScore - m.oppScore;
+              const isL = m.result === 'L';
+              rowTone = isL ? 'is-loss' : 'is-win';
+              resPill = `<span class="fl-pill ${isL ? 'loss' : 'win'}">${m.result} ${m.billsScore}–${m.oppScore}</span>`;
+              diffHTML = `<span class="fl-diff ${d < 0 ? 'neg' : ''}">${d > 0 ? '+' : ''}${d}</span>`;
+            } else {
+              rowTone = m.simWin ? 'is-win' : m.simLoss ? 'is-loss' : '';
+              const scTxt = m.simWin ? 'SIM W' : m.simLoss ? 'SIM L' : m.timeET.replace(' ET', '').replace(' PM', 'p').replace(' AM', 'a');
+              const pCls = m.simWin ? 'win' : m.simLoss ? 'loss' : 'up';
+              resPill = `<span class="fl-pill ${pCls}">${scTxt}</span>`;
+            }
+          }
+        } else {
+          rowTone = 'is-post';
+          oppLabel = m.idxKey === 'po-lxi' ? 'Super Bowl LXI'
+            : m.idxKey === 'po-wc' ? 'Wild Card'
+            : m.idxKey === 'po-div' ? 'Divisional'
+            : 'AFC Title';
+          const isHm = isHighmarkRound(m);
+          locBadge = m.idxKey === 'po-lxi'
+            ? '<span class="fl-loc po">SOFI</span>'
+            : (isHm ? '<span class="fl-loc hm">HM</span>' : '<span class="fl-loc po">PO</span>');
+          const poPct = m.idxKey === 'po-wc' ? `${b.seed1Pct.toFixed(0)}% BYE`
+            : m.idxKey === 'po-div' ? `${b.divRoundPct.toFixed(0)}%`
+            : m.idxKey === 'po-afc' ? `${b.confChampPct.toFixed(0)}%`
+            : `${b.sbWinPct.toFixed(1)}%`;
+          resPill = `<span class="fl-pill gold">${poPct}</span>`;
+        }
+
+        return `
+          <button type="button" class="fl-row tabular ${rowTone} ${dimCls} ${isAct ? 'is-active' : ''}" role="option" aria-selected="${isAct ? 'true' : 'false'}" data-ledger-idx="${i}">
+            <span class="fl-wk">${wkTag}</span>
+            <span class="fl-opp-col">
+              <span class="fl-opp">${escHtml(oppLabel)}</span>
+              ${locBadge}
+              ${hasFilm ? '<span class="fl-film-tri" title="Verified 2026 Game Film" aria-hidden="true">▶</span>' : ''}
+            </span>
+            <span class="fl-res-col">${resPill}${diffHTML}</span>
+          </button>`;
+      }).join('');
+
+      // Keep active row smoothly visible inside ONLY #field-ledger-list (never scrolling outer document!)
+      const activeRow = ledgerList.querySelector('.fl-row.is-active');
+      if (activeRow) {
+        const rTop = activeRow.offsetTop;
+        const rBot = rTop + activeRow.offsetHeight;
+        const viewTop = ledgerList.scrollTop;
+        const viewBot = viewTop + ledgerList.clientHeight;
+        if (rTop < viewTop + 8) {
+          ledgerList.scrollTop = Math.max(0, rTop - 16);
+        } else if (rBot > viewBot - 8) {
+          ledgerList.scrollTop = Math.max(0, rBot - ledgerList.clientHeight + 16);
+        }
+      }
+    }
+
+    // 5. Render Right Main Game Command Dossier (Zero giant white voids!)
+    const wrap = document.getElementById('chrono-spotlight-wrap');
     const stage = document.getElementById('chrono-stage');
     if (!stage) return;
 
     const atHighmark = isHighmarkRound(item);
     const isLxi = item.idxKey === 'po-lxi';
-    let venueTag = '6–1 HOME IN 2026';
-    if (item.kind === 'regular') {
-      if (item.week === 2) venueTag = 'INAUGURAL GAME · 60,644 FANS';
-      else if (item.week === 3) venueTag = 'NICKEL CITY DEBUT';
-      else if (item.week === 4) venueTag = 'ONLY HOME LOSS';
-      else if (item.week === 8) venueTag = 'ALLEN BREAKS KELLY RECORD';
-      else if (item.week === 11) venueTag = '8TH WINNING SEASON';
-      else if (item.week === 12) venueTag = '57-YD RAIN WALK-OFF';
-      else if (item.week === 15) venueTag = 'RED HELMETS · AFC EAST CLINCHED';
-      else if (item.week === 18) venueTag = 'REGULAR-SEASON FINALE';
-    } else if (item.idxKey === 'po-div') {
-      venueTag = `PROJECTED #${bufSeed} SEED HOST`;
-    } else if (item.idxKey === 'po-afc') {
-      venueTag = `AFC TITLE IN ORCHARD PARK`;
-    } else if (item.idxKey === 'po-wc') {
-      venueTag = bufSeed === 1 ? 'FIRST-ROUND BYE · REST WEEK' : `HOSTS WILD CARD (#${bufSeed} SEED)`;
+    const isLoss = item.kind === 'regular' && (item.result === 'L' || item.simLoss);
+    const isUp = item.kind === 'regular' && item.status === 'upcoming';
+    const isBye = item.kind === 'regular' && item.status === 'bye';
+    const isPost = item.kind === 'postseason';
+
+    if (wrap) {
+      wrap.classList.remove('is-loss', 'is-up', 'is-post', 'is-bye');
+      if (isPost) wrap.classList.add('is-post');
+      else if (isLoss) wrap.classList.add('is-loss');
+      else if (isUp) wrap.classList.add('is-up');
+      else if (isBye) wrap.classList.add('is-bye');
     }
 
-    const wkFilm = (item.kind === 'regular' && item.status === 'final') ? getWeekFilm(item.week) : null;
-    const filmPillHTML = wkFilm
-      ? `<span class="cvb-film-pill tabular"><span class="cvb-film-dot" aria-hidden="true"></span>FILM${wkFilm.duration ? ` · ${escHtml(wkFilm.duration)}` : ''}</span>`
-      : '';
-    const watchBtnHTML = wkFilm
-      ? `<button type="button" class="cvb-watch-btn" data-watch-week="${activeIdx}">Watch Highlights ▶</button>`
-      : '';
+    const ctxTag = getFieldContextTag(item, bufSeed);
+    const jumpLens = (item.week === 12 || item.week === 15 || item.week === 18 || isPost) ? 'aero' : (isBye ? 'xray' : 'arch');
 
-    let venueBarHTML = '';
+    // Integrated Inline Venue Chip inside Header Eyebrow
+    let venueChipHTML = '';
     if (atHighmark) {
-      const jumpLens = (item.week === 12 || item.week === 15 || item.week === 18 || item.kind === 'postseason') ? 'aero' : 'arch';
-      venueBarHTML = `
-        <div class="chrono-venue-bar is-home">
-          <div class="cvb-left">
-            ${miniCanopySvg(true, 'cvb-canopy-svg')}
-            <span class="cvb-badge">AT NEW HIGHMARK STADIUM · ORCHARD PARK</span>
-            <span class="cvb-tag">${venueTag}</span>
-            ${filmPillHTML}
-          </div>
-          <div class="cvb-actions">
-            ${watchBtnHTML}
-            <button type="button" class="cvb-jump" data-jump-stadium="${jumpLens}">Inspect in 3D →</button>
-          </div>
-        </div>`;
+      venueChipHTML = `
+        <span class="fcd-venue-chip is-home">
+          ${miniCanopySvg(true, 'cvb-canopy-svg')}
+          <span>AT NEW HIGHMARK STADIUM</span>
+          <button type="button" class="fcd-3d-link" data-jump-stadium="${jumpLens}" title="Inspect New Highmark Stadium in 3D">3D ↑</button>
+        </span>`;
     } else if (isLxi) {
-      venueBarHTML = `
-        <div class="chrono-venue-bar is-lxi">
-          <div class="cvb-left">
-            ${miniCanopySvg(false, 'cvb-canopy-svg')}
-            <span class="cvb-badge">NEUTRAL CHAMPIONSHIP · SOFI STADIUM, INGLEWOOD</span>
-            <span class="cvb-tag">FEB 14, 2027 · ABC / ESPN</span>
-          </div>
-          <span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>
-        </div>`;
-    } else if (item.status === 'bye' || (item.idxKey === 'po-wc' && bufSeed === 1)) {
-      venueBarHTML = `
-        <div class="chrono-venue-bar is-home">
-          <div class="cvb-left">
-            ${miniCanopySvg(true, 'cvb-canopy-svg')}
-            <span class="cvb-badge">ORCHARD PARK BYE WEEK · NEW HIGHMARK STANDBY</span>
-            <span class="cvb-tag">${item.idxKey === 'po-wc' ? 'BYE REST EDGE' : '3–4 DEFENSIVE RESET'}</span>
-          </div>
-          <button type="button" class="cvb-jump" data-jump-stadium="xray">X-Ray Bowl →</button>
-        </div>`;
+      venueChipHTML = `
+        <span class="fcd-venue-chip is-lxi">
+          ${miniCanopySvg(false, 'cvb-canopy-svg')}
+          <span>SOFI STADIUM · INGLEWOOD</span>
+          <button type="button" class="fcd-3d-link" style="background:var(--gold);" data-go-lens="bracket">BRACKET →</button>
+        </span>`;
+    } else if (isBye || (item.idxKey === 'po-wc' && bufSeed === 1)) {
+      venueChipHTML = `
+        <span class="fcd-venue-chip is-home">
+          ${miniCanopySvg(true, 'cvb-canopy-svg')}
+          <span>NEW HIGHMARK STANDBY</span>
+          <button type="button" class="fcd-3d-link" data-jump-stadium="xray">X-RAY ↑</button>
+        </span>`;
     } else {
-      venueBarHTML = `
-        <div class="chrono-venue-bar">
-          <div class="cvb-left">
-            ${miniCanopySvg(false, 'cvb-canopy-svg')}
-            <span class="cvb-badge">ROAD VENUE · ${item.venue}</span>
-            ${filmPillHTML}
-          </div>
-          <div class="cvb-actions">
-            ${watchBtnHTML || `<span class="tabular">HIGHMARK HOME RECORD: <strong>6–1</strong> (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)</span>`}
-          </div>
-        </div>`;
+      const shortVenue = (item.venue || 'Road Venue').split(',')[0];
+      venueChipHTML = `
+        <span class="fcd-venue-chip">
+          <span>ROAD · ${escHtml(shortVenue)}</span>
+        </span>`;
     }
 
-    let metaTxt = '', matchupTxt = '', scoreTxt = '', scoreCls = '', trio = [], simCtrlHTML = '';
-    if (item.kind === 'regular') {
-      metaTxt = `<strong>WK ${String(item.week).padStart(2, '0')}</strong> · ${item.day} ${item.date} · ${item.venue} · ${item.network}`;
-      matchupTxt = item.status === 'bye'
-        ? 'Week 7 Bye — Orchard Park Reset'
-        : `Buffalo ${item.location === 'away' ? 'at' : 'vs.'} ${item.opponent}`;
-      if (item.status === 'final') {
-        scoreTxt = `${item.result} ${item.billsScore}–${item.oppScore}${item.overtime ? ' OT' : ''}`;
-        scoreCls = item.result === 'L' ? 'loss' : '';
-        const bs = item.boxScore;
-        trio = bs
-          ? [['TOTAL YDS', `${bs.billsTotalYds}`], ['RUSH YDS', `${bs.billsRushYds}`], ['OFF EPA', `${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense}`]]
-          : [['RECORD', item.recordAfter], ['VENUE', item.location.toUpperCase()], ['RESULT', item.result]];
-      } else if (item.status === 'bye') {
-        scoreTxt = '5–1 AT BYE';
-        scoreCls = 'muted';
-        trio = [['POST-BYE DEF', '9.4 PPG'], ['WIN STREAK', '6 STRAIGHT'], ['SCHEME', '3–4 BASE']];
-      } else {
-        scoreTxt = item.simWin ? 'SIM WIN' : item.simLoss ? 'SIM LOSS' : item.timeET;
-        scoreCls = item.simWin ? '' : item.simLoss ? 'loss' : 'gold';
-        const gp = ENGINE.runSimulation({ trials: 1, overrides: STATE.simOpts.overrides, offensePct: STATE.simOpts.offensePct, defensePct: STATE.simOpts.defensePct, hfaPts: STATE.simOpts.hfaPts, rivalModes: STATE.simOpts.rivalModes }).gameProbs?.[item.simId];
-        const billsWinP = gp ? (item.location === 'home' ? gp.homeWinProbPct : gp.awayWinProbPct) : 54.4;
-        trio = [['BILLS WIN PROB', `${billsWinP.toFixed(1)}%`], ['STAKES', item.week === 16 ? '#1 SEED' : 'SEEDING'], ['LOCATION', item.location.toUpperCase()]];
-        const curOv = STATE.simOpts.overrides[item.simId] || 'auto';
-        const winVal = item.location === 'home' ? 'home' : 'away';
-        const lossVal = item.location === 'home' ? 'away' : 'home';
-        simCtrlHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;">
-            <span class="mono" style="font-size:0.66rem;color:var(--ink-3);text-transform:uppercase;">Simulate Outcome:</span>
-            <div class="seg-switch">
+    // Header Text & Scoreboard Module
+    let eyebrowHTML = '';
+    let matchupTitle = '';
+    let scoreboardHTML = '';
+    let lipShortScore = '';
+    let bodyHTML = '';
+
+    if (item.kind === 'regular' && item.status === 'final') {
+      const diff = item.billsScore - item.oppScore;
+      const bs = item.boxScore;
+      eyebrowHTML = `<strong>WK ${item.shortLbl}</strong> · ${escHtml(item.day)} ${fmtShortDate(item.date)} · ${escHtml(item.network)}`;
+      matchupTitle = `Buffalo Bills ${item.location === 'away' ? 'at' : 'vs.'} ${item.opponent}`;
+      lipShortScore = `${item.result} ${item.billsScore}–${item.oppScore}${item.overtime ? ' OT' : ''}`;
+
+      // Scoreboard Sub-Block: Verified Quarter-by-Quarter Line Score OR Verified Box Snapshot
+      let sbBottomHTML = '';
+      if (item.quarters && !item.quarters.estimated) {
+        sbBottomHTML = `
+          <table class="sb-q-table tabular" aria-label="Quarter-by-quarter score">
+            <thead><tr><th>TEAM</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>T</th></tr></thead>
+            <tbody>
+              <tr class="is-buf"><td>BUF</td>${item.quarters.bills.map((v) => `<td>${v}</td>`).join('')}<td class="tot">${item.billsScore}</td></tr>
+              <tr><td>${escHtml(item.opponentAbbr)}</td>${item.quarters.opp.map((v) => `<td>${v}</td>`).join('')}<td class="tot">${item.oppScore}</td></tr>
+            </tbody>
+          </table>`;
+      } else if (bs) {
+        const yDiff = bs.billsTotalYds - bs.oppTotalYds;
+        const toDiff = bs.oppTurnovers - bs.billsTurnovers;
+        sbBottomHTML = `
+          <div class="sb-snap-strip tabular">
+            <div class="sb-snap-cell">
+              <span class="sb-snap-k">YARDS EDGE</span>
+              <span class="sb-snap-v ${yDiff >= 0 ? 'is-win' : 'is-loss'}">${bs.billsTotalYds}–${bs.oppTotalYds} (${yDiff >= 0 ? '+' : ''}${yDiff})</span>
+            </div>
+            <div class="sb-snap-cell">
+              <span class="sb-snap-k">OFF / DEF EPA</span>
+              <span class="sb-snap-v">${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense} / ${bs.epaDefense >= 0 ? '+' : ''}${bs.epaDefense}</span>
+            </div>
+            <div class="sb-snap-cell">
+              <span class="sb-snap-k">TURNOVER MARGIN</span>
+              <span class="sb-snap-v ${toDiff > 0 ? 'is-win' : toDiff < 0 ? 'is-loss' : ''}">${toDiff > 0 ? '+' : ''}${toDiff} (${bs.billsTurnovers}–${bs.oppTurnovers})</span>
+            </div>
+          </div>`;
+      }
+
+      scoreboardHTML = `
+        <div class="fcd-scoreboard tabular">
+          <div class="sb-top">
+            <div class="sb-score-line">
+              <span class="sb-tm is-buf">BUF</span>
+              <span class="sb-num">${item.billsScore}</span>
+              <span class="sb-dash">—</span>
+              <span class="sb-num is-opp">${item.oppScore}</span>
+              <span class="sb-tm">${escHtml(item.opponentAbbr)}</span>
+            </div>
+            <div class="sb-badge-grp">
+              <span class="sb-res-pill ${isLoss ? 'loss' : ''}">${isLoss ? 'LOSS' : 'WIN'} ${diff > 0 ? '+' : ''}${diff}${item.overtime ? ' OT' : ''}</span>
+              <span class="sb-rec-tag">${escHtml(item.recordAfter || '')}</span>
+            </div>
+          </div>
+          ${sbBottomHTML}
+        </div>`;
+
+      // Lower Left Panel: Split-Color SVG Win-Prob Curve + Editorial Recap + Verified Tags
+      const wpObj = buildFieldMomentumSVG(item);
+      const niceTags = (item.tags || []).slice(0, 4).map((t) => `<span class="fcd-tag">${escHtml(t.replace(/-/g, ' '))}</span>`).join('');
+      const leftPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>GAME MOMENTUM · WIN PROBABILITY</span>
+            <span class="fcd-panel-badge ${isLoss ? 'is-loss' : 'is-win'}">${wpObj.isVerifiedQ ? 'VERIFIED Q-BY-Q' : 'GAME FLOW CURVE'}</span>
+          </div>
+          <div class="fcd-wp-card">
+            <div class="fcd-wp-meta tabular">
+              <span class="fcd-wp-turn ${isLoss ? 'is-loss' : ''}" id="fcd-wp-readout">${escHtml(wpObj.turningPoint)}</span>
+              <span>HOVER NODES</span>
+            </div>
+            ${wpObj.svg}
+          </div>
+          <div class="fcd-narrative-box">
+            <div class="fcd-narrative-lbl">VERIFIED 2026 GAME RECAP · RECORD AFTER: ${escHtml(item.recordAfter)}</div>
+            <p class="fcd-narrative">${escHtml(item.summary)}</p>
+            ${niceTags ? `<div class="fcd-tags">${niceTags}</div>` : ''}
+          </div>
+        </div>`;
+
+      // Lower Right Panel: Verified Box-Score Telemetry + Key Performers Pills + Click-to-Play Highlight Film Slate
+      let boxHTML = '';
+      if (bs) {
+        const yEdge = bs.billsTotalYds - bs.oppTotalYds;
+        const passShare = bs.billsTotalYds > 0 ? Math.round((bs.billsPassYds / bs.billsTotalYds) * 100) : 50;
+        const rushShare = 100 - passShare;
+        const offPct = Math.max(8, Math.min(100, ((bs.epaOffense + 18) / 48) * 100));
+        const defPct = Math.max(8, Math.min(100, ((bs.epaDefense + 25) / 52) * 100));
+        const toDiff = bs.oppTurnovers - bs.billsTurnovers;
+        const toCls = toDiff > 0 ? 'is-win' : toDiff < 0 ? 'is-loss' : '';
+
+        boxHTML = `
+          <div class="fcd-panel-hd tabular">
+            <span>VERIFIED BOX SCORE TELEMETRY</span>
+            <span class="fcd-panel-badge ${toCls}">TO: BUF ${bs.billsTurnovers} · ${escHtml(item.opponentAbbr)} ${bs.oppTurnovers}</span>
+          </div>
+          <div class="fcd-bars tabular">
+            <div class="fcd-bar-row">
+              <div class="fcd-bar-top">
+                <span>TOTAL YARDS (BUF vs ${escHtml(item.opponentAbbr)})</span>
+                <strong><span class="is-royal">${bs.billsTotalYds}</span> vs ${bs.oppTotalYds} <span class="${yEdge >= 0 ? 'is-pos' : 'is-neg'}">(${yEdge >= 0 ? '+' : ''}${yEdge})</span></strong>
+              </div>
+              <div class="fcd-bar-rail">
+                <div class="fcd-bar-fill" style="width:${Math.min(100, (bs.billsTotalYds / 510) * 100).toFixed(0)}%"></div>
+              </div>
+            </div>
+            <div class="fcd-bar-row">
+              <div class="fcd-bar-top">
+                <span>ATTACK SPLIT (PASS / RUSH)</span>
+                <strong>${bs.billsPassYds} PASS · ${bs.billsRushYds} RUSH</strong>
+              </div>
+              <div class="fcd-bar-rail">
+                <div class="fcd-bar-fill" style="width:${passShare}%"></div>
+                <div class="fcd-bar-fill gold" style="width:${rushShare}%"></div>
+              </div>
+            </div>
+            <div class="fcd-bar-row">
+              <div class="fcd-bar-top">
+                <span>OFFENSIVE EPA</span>
+                <strong class="${bs.epaOffense >= 0 ? 'is-pos' : 'is-neg'}">${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense}</strong>
+              </div>
+              <div class="fcd-bar-rail">
+                <div class="fcd-bar-fill ${bs.epaOffense >= 0 ? 'win' : 'red'}" style="width:${offPct.toFixed(0)}%"></div>
+              </div>
+            </div>
+            <div class="fcd-bar-row">
+              <div class="fcd-bar-top">
+                <span>DEFENSIVE EPA</span>
+                <strong class="${bs.epaDefense >= 0 ? 'is-pos' : 'is-neg'}">${bs.epaDefense >= 0 ? '+' : ''}${bs.epaDefense}</strong>
+              </div>
+              <div class="fcd-bar-rail">
+                <div class="fcd-bar-fill ${bs.epaDefense >= 0 ? 'win' : 'red'}" style="width:${defPct.toFixed(0)}%"></div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Key Performers Pills (100% from verified item.topPerformers + verified boxScore fallback for balanced 2x2 symmetry)
+      const perfChips = (item.topPerformers || []).slice(0, 4).map((raw) => {
+        const ci = raw.indexOf(':');
+        return ci > 0
+          ? { who: raw.slice(0, ci).trim(), stat: raw.slice(ci + 1).trim() }
+          : { who: 'Key Highlight', stat: raw.trim() };
+      });
+      if (bs) {
+        const yEdge = bs.billsTotalYds - bs.oppTotalYds;
+        const fallbacks = [
+          { who: 'Bills Pass Attack', stat: `${bs.billsPassYds} net pass yds (vs ${bs.oppPassYds} allowed)` },
+          { who: 'Bills Rush Attack', stat: `${bs.billsRushYds} rush yds (vs ${bs.oppRushYds} allowed)` },
+          { who: 'Opp Total Allowed', stat: `${bs.oppTotalYds} yds · ${bs.oppTurnovers} takeaway${bs.oppTurnovers === 1 ? '' : 's'}` },
+          { who: 'Yardage & EPA Split', stat: `${yEdge >= 0 ? '+' : ''}${yEdge} yds · Off ${bs.epaOffense >= 0 ? '+' : ''}${bs.epaOffense}` }
+        ];
+        for (const fb of fallbacks) {
+          if (perfChips.length >= 4) break;
+          if (!perfChips.some((c) => c.who.toLowerCase().includes(fb.who.split(' ')[1].toLowerCase()))) {
+            perfChips.push(fb);
+          }
+        }
+        while (perfChips.length < 4 && fallbacks.length) perfChips.push(fallbacks.pop());
+      }
+
+      const perfHTML = perfChips.length ? `
+        <div class="fcd-perf-wrap">
+          <div class="fcd-narrative-lbl">KEY PERFORMERS (VERIFIED LOG)</div>
+          <div class="fcd-perf-grid">
+            ${perfChips.map((p) => `
+              <div class="fcd-perf-pill" title="${escHtml(p.who)}: ${escHtml(p.stat)}">
+                <strong>${escHtml(p.who)}</strong>
+                <span>${escHtml(p.stat)}</span>
+              </div>`).join('')}
+          </div>
+        </div>` : '';
+
+      // Inline Highlight Film Slate (ZERO external requests until clicked!)
+      const wkFilm = getWeekFilm(item.week);
+      let filmSlateHTML = '';
+      if (wkFilm) {
+        const isBillsCh = wkFilm.channel === 'Buffalo Bills';
+        const chTag = isBillsCh ? '@BUFFALOBILLS · MINI MOVIE' : '@NFL · OFFICIAL HIGHLIGHTS';
+        const durTag = wkFilm.duration
+          ? wkFilm.duration
+          : (wkFilm.secondaryVideo?.duration ? `+ POSTGAME ${wkFilm.secondaryVideo.duration}` : 'VERIFIED 2026');
+        filmSlateHTML = `
+          <div class="fcd-film-slate">
+            <div class="fcd-film-top tabular">
+              <div class="fcd-film-badges">
+                <span class="fcd-film-ch ${isBillsCh ? '' : 'is-ext'}">${escHtml(chTag)}</span>
+                <span class="fcd-film-dur">${escHtml(durTag)}</span>
+              </div>
+              <span class="mono" style="font-size:0.52rem;font-weight:700;color:var(--ink-3);">NOCOOKIE</span>
+            </div>
+            <div class="fcd-film-body">
+              <div class="fcd-film-title">${escHtml(wkFilm.title)}</div>
+              <button type="button" class="fcd-play-btn" data-play-week-film="${activeIdx}">▶ Play Film</button>
+            </div>
+          </div>`;
+      }
+
+      const rightPanelHTML = `<div class="fcd-panel">${boxHTML}${perfHTML}${filmSlateHTML}</div>`;
+      bodyHTML = `<div class="fcd-body">${leftPanelHTML}${rightPanelHTML}</div>`;
+
+    } else if (item.kind === 'regular' && item.status === 'upcoming') {
+      // UPCOMING WEEKS 16–18
+      eyebrowHTML = `<strong>WK ${item.shortLbl}</strong> · ${escHtml(item.day)} ${fmtShortDate(item.date)} · ${escHtml(item.timeET)} · ${escHtml(item.network)}`;
+      matchupTitle = `Buffalo Bills ${item.location === 'away' ? 'at' : 'vs.'} ${item.opponent}`;
+      lipShortScore = item.simWin ? 'SIM WIN' : item.simLoss ? 'SIM LOSS' : item.timeET;
+
+      const mp = ENGINE.getMatchupWinProb('BUF', item.opponentAbbr, item.location === 'home' ? 'home' : 'away', {
+        offensePct: STATE.simOpts.offensePct,
+        defensePct: STATE.simOpts.defensePct,
+        hfaPts: STATE.simOpts.hfaPts,
+        rivalModes: STATE.simOpts.rivalModes
+      });
+      const curOv = STATE.simOpts.overrides[item.simId] || 'auto';
+      const winVal = item.location === 'home' ? 'home' : 'away';
+      const lossVal = item.location === 'home' ? 'away' : 'home';
+      const spreadTxt = mp.spreadA > 0 ? `BUF -${mp.spreadA.toFixed(1)}` : mp.spreadA < 0 ? `${item.opponentAbbr} -${Math.abs(mp.spreadA).toFixed(1)}` : 'PICK';
+
+      scoreboardHTML = `
+        <div class="fcd-scoreboard tabular">
+          <div class="sb-prob-head">
+            <span style="color:var(--royal);">BUF ${mp.winProbA.toFixed(1)}%</span>
+            <span class="sb-res-pill ${item.simWin ? '' : item.simLoss ? 'loss' : 'royal'}">${item.simWin ? 'LOCKED WIN' : item.simLoss ? 'LOCKED LOSS' : spreadTxt}</span>
+            <span style="color:var(--ink-2);">${mp.winProbB.toFixed(1)}% ${escHtml(item.opponentAbbr)}</span>
+          </div>
+          <div class="sb-prob-bar" aria-label="Monte Carlo matchup win probability">
+            <div style="width:${mp.winProbA}%;background:var(--royal-electric);"></div>
+            <div style="width:${mp.winProbB}%;background:${teamColor(item.opponentAbbr)};"></div>
+          </div>
+          <div class="sb-sim-row">
+            <div class="seg-switch" role="group" aria-label="Simulate Week ${item.week} outcome">
               <button type="button" class="seg-btn ${curOv === 'auto' ? 'active' : ''}" data-game-ov="${item.simId}" data-ov-val="auto">Auto</button>
               <button type="button" class="seg-btn ${curOv === winVal ? 'active is-win' : ''}" data-game-ov="${item.simId}" data-ov-val="${winVal}">Bills Win</button>
               <button type="button" class="seg-btn ${curOv === lossVal ? 'active is-loss' : ''}" data-game-ov="${item.simId}" data-ov-val="${lossVal}">Bills Loss</button>
             </div>
-          </div>`;
-      }
+          </div>
+        </div>`;
+
+      // Left Panel: Visual Monte Carlo Leverage Impact Matrix (CRN paired Win vs Loss horizontal delta bars!)
+      const lev = LEV_BY_ID[item.simId];
+      const winIf = lev ? (item.location === 'home' ? lev.ifHomeWins : lev.ifAwayWins) : null;
+      const lossIf = lev ? (item.location === 'home' ? lev.ifAwayWins : lev.ifHomeWins) : null;
+      const levRows = lev ? [
+        { k: 'AFC #1 SEED & BYE', w: winIf.billsSeed1Pct, l: lossIf.billsSeed1Pct, d: lev.swing.seed1DeltaPct, wCls: 'win' },
+        { k: 'REACH AFC CHAMPIONSHIP', w: winIf.billsConfChampPct, l: lossIf.billsConfChampPct, d: lev.swing.confChampDeltaPct, wCls: '' },
+        { k: 'WIN SUPER BOWL LXI', w: winIf.billsSbWinPct, l: lossIf.billsSbWinPct, d: lev.swing.sbWinDeltaPct, wCls: 'gold' }
+      ] : [];
+
+      const leftPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>MONTE CARLO LEVERAGE IMPACT MATRIX</span>
+            <span class="fcd-panel-badge is-loss">${lev ? `±${lev.swing.seed1DeltaPct.toFixed(1)}% #1 SEED` : 'LIVE SIM'}</span>
+          </div>
+          <div class="fcd-lev-stack tabular">
+            ${levRows.map((r) => `
+              <div class="fcd-lev-card">
+                <div class="fcd-lev-head">
+                  <span>${r.k}</span>
+                  <span class="fcd-lev-delta">+${r.d.toFixed(1)} PTS SWING</span>
+                </div>
+                <div class="fcd-lev-pair is-win">
+                  <span>IF WIN</span>
+                  <div class="fcd-bar-rail"><div class="fcd-bar-fill ${r.wCls}" style="width:${Math.min(100, r.w).toFixed(1)}%"></div></div>
+                  <strong>${r.w.toFixed(1)}%</strong>
+                </div>
+                <div class="fcd-lev-pair is-loss">
+                  <span>IF LOSS</span>
+                  <div class="fcd-bar-rail"><div class="fcd-bar-fill red" style="width:${Math.min(100, r.l).toFixed(1)}%"></div></div>
+                  <strong>${r.l.toFixed(1)}%</strong>
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="fcd-narrative-box">
+            <div class="fcd-narrative-lbl">10,000 CRN TRIALS / BRANCH · MATCHUP PREVIEW</div>
+            <p class="fcd-narrative">${escHtml(item.summary)}</p>
+          </div>
+        </div>`;
+
+      // Right Panel: Team Matchup Comparison Bars + QB/Scout Box + Actions
+      const oppMeta = TEAM_META_MAP[item.opponentAbbr];
+      const oppTeam = SIM_BASE.allTeams?.[item.opponentAbbr] || STATE.simResult.teams[item.opponentAbbr];
+      const oppQb = oppMeta?.qb || (item.opponentAbbr === 'MIA' ? 'Dolphins Offense' : item.opponentAbbr === 'NYJ' ? 'Jets Offense' : `${item.opponent} QB`);
+      const oppSrsTxt = Number.isFinite(oppTeam?.srs) ? `${oppTeam.srs >= 0 ? '+' : ''}${oppTeam.srs.toFixed(1)}` : '—';
+      const oppNote = oppMeta?.note || (oppTeam ? `${oppTeam.currentRecord || ''} record · ${(oppTeam.pd ?? 0) >= 0 ? '+' : ''}${oppTeam.pd ?? 0} point differential · SRS ${oppSrsTxt}.` : 'AFC East divisional matchup.');
+      const hfaTxt = item.location === 'home' ? `+${STATE.simOpts.hfaPts.toFixed(1)} PTS NEW HIGHMARK HFA` : `-${STATE.simOpts.hfaPts.toFixed(1)} PTS ROAD HFA`;
+
+      const rightPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>TALE OF THE TAPE · BUF VS ${escHtml(item.opponentAbbr)}</span>
+            <span class="fcd-panel-badge is-royal">${hfaTxt}</span>
+          </div>
+          ${buildTeamTapeHTML(item.opponentAbbr, mp)}
+          <div class="fcd-scout-box">
+            <div class="fcd-scout-qb tabular">MATCHUP INTEL · JOSH ALLEN VS. ${escHtml(oppQb.toUpperCase())}</div>
+            <div class="fcd-scout-note">${escHtml(oppNote)}</div>
+          </div>
+          <div class="fcd-live-trio tabular">
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">LIVE #1 SEED</span><span class="fcd-live-kpi-v royal">${b.seed1Pct.toFixed(1)}%</span></div>
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">PROJ AVG WINS</span><span class="fcd-live-kpi-v win">${b.avgWins.toFixed(2)} W</span></div>
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">WIN SB LXI</span><span class="fcd-live-kpi-v gold">${b.sbWinPct.toFixed(1)}%</span></div>
+          </div>
+          <div class="fcd-cta-row">
+            <button type="button" class="fcd-cta-btn" data-inspect-week="${activeIdx}">Inspect Full Dossier →</button>
+            <button type="button" class="fcd-cta-btn primary" data-go-lens="bracket">Tune in Bracket →</button>
+          </div>
+        </div>`;
+      bodyHTML = `<div class="fcd-body">${leftPanelHTML}${rightPanelHTML}</div>`;
+
+    } else if (isBye) {
+      // BYE WEEK (WEEK 7)
+      eyebrowHTML = `<strong>WK 07</strong> · SUN OCT 25 · ORCHARD PARK, NY · BYE WEEK`;
+      matchupTitle = 'Week 7 Bye — Defensive Reset';
+      lipShortScore = 'BYE · 5–1';
+
+      const preGames = DATA.schedule.filter((g) => g.status === 'final' && g.week < 7);
+      const postGames = DATA.schedule.filter((g) => g.status === 'final' && g.week > 7);
+      const avg = (arr, fn) => arr.length ? (arr.reduce((s, x) => s + fn(x), 0) / arr.length) : 0;
+      const prePpg = avg(preGames, (g) => g.billsScore).toFixed(1);
+      const prePag = avg(preGames, (g) => g.oppScore).toFixed(1);
+      const postPpg = avg(postGames, (g) => g.billsScore).toFixed(1);
+      const postPag = avg(postGames, (g) => g.oppScore).toFixed(1);
+      const clamp5 = DATA.schedule.filter((g) => g.week >= 8 && g.week <= 12);
+
+      scoreboardHTML = `
+        <div class="fcd-scoreboard tabular">
+          <div class="sb-top">
+            <span class="sb-res-pill royal">5–1 ENTERING BYE</span>
+            <span class="sb-res-pill">7–1 POST-BYE SURGE</span>
+          </div>
+          <div class="sb-snap-strip">
+            <div class="sb-snap-cell"><span class="sb-snap-k">OPP PPG DROP</span><span class="sb-snap-v is-win">${prePag} → ${postPag}</span></div>
+            <div class="sb-snap-cell"><span class="sb-snap-k">5-GM CLAMP</span><span class="sb-snap-v is-win">${avg(clamp5, (g) => g.oppScore).toFixed(1)} PPG</span></div>
+            <div class="sb-snap-cell"><span class="sb-snap-k">DEF SCHEME</span><span class="sb-snap-v">3–4 BASE</span></div>
+          </div>
+        </div>`;
+
+      const leftPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>PRE-BYE VS POST-BYE TRANSFORMATION</span>
+            <span class="fcd-panel-badge is-win">LEONHARD 3–4 PIVOT</span>
+          </div>
+          <div class="fcd-bye-grid tabular">
+            <div class="fcd-bye-card">
+              <span class="fcd-bye-k">WEEKS 1–6 (PRE-BYE)</span>
+              <span class="fcd-bye-rec">5–1 (+26)</span>
+              <div class="fcd-bye-stats">OFF: ${prePpg} PPG<br>DEF: ${prePag} PA/G<br>Shootout offense carrying</div>
+            </div>
+            <div class="fcd-bye-card post">
+              <span class="fcd-bye-k">WEEKS 8–15 (POST-BYE)</span>
+              <span class="fcd-bye-rec">7–1 (+89)</span>
+              <div class="fcd-bye-stats">OFF: ${postPpg} PPG<br>DEF: ${postPag} PA/G<br>5-game streak at ${avg(clamp5, (g) => g.oppScore).toFixed(1)} PA/G</div>
+            </div>
+          </div>
+          <div class="fcd-narrative-box">
+            <div class="fcd-narrative-lbl">ORCHARD PARK INFLECTION POINT</div>
+            <p class="fcd-narrative">${escHtml(item.summary)}</p>
+          </div>
+        </div>`;
+
+      const rightPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>POST-BYE 5-GAME DEFENSIVE EPA SURGE</span>
+            <span class="fcd-panel-badge is-royal">WKS 8–12</span>
+          </div>
+          <div class="fcd-bars tabular">
+            ${clamp5.map((g) => {
+              const depa = g.boxScore?.epaDefense ?? 0;
+              const pct = Math.max(12, Math.min(100, (depa / 25) * 100));
+              return `
+                <div class="fcd-bar-row">
+                  <div class="fcd-bar-top">
+                    <span>WK ${String(g.week).padStart(2, '0')} ${g.location === 'away' ? '@' : 'VS'} ${g.opponentAbbr} (${g.billsScore}–${g.oppScore})</span>
+                    <strong class="is-pos">+${depa.toFixed(2)} DEF EPA</strong>
+                  </div>
+                  <div class="fcd-bar-rail"><div class="fcd-bar-fill win" style="width:${pct.toFixed(0)}%"></div></div>
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="fcd-live-trio tabular">
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">WIN STREAK</span><span class="fcd-live-kpi-v win">6 STRAIGHT</span></div>
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">POST-BYE DIFF</span><span class="fcd-live-kpi-v royal">+89 PTS</span></div>
+            <div class="fcd-live-kpi"><span class="fcd-live-kpi-k">CURRENT SEED</span><span class="fcd-live-kpi-v gold">#${bufSeed} AFC</span></div>
+          </div>
+          <div class="fcd-cta-row">
+            <button type="button" class="fcd-cta-btn" data-jump-stadium="xray">X-Ray Bowl in 3D →</button>
+            <button type="button" class="fcd-cta-btn primary" data-go-lens="bracket">Open Bracket →</button>
+          </div>
+        </div>`;
+      bodyHTML = `<div class="fcd-body">${leftPanelHTML}${rightPanelHTML}</div>`;
+
     } else {
-      metaTxt = `<strong>${item.round.toUpperCase()}</strong> · ${item.date} · ${item.venue} · ${item.network}`;
-      matchupTxt = `${item.round}: ${item.opponent}`;
-      scoreTxt = item.shortLbl;
-      scoreCls = 'gold';
-      trio = item.trio;
+      // POSTSEASON MILESTONES (WC, DIV, AFC, LXI)
+      eyebrowHTML = `<strong>${escHtml(item.round.toUpperCase())}</strong> · ${escHtml(item.date)} · ${escHtml(item.network)}`;
+      matchupTitle = `${item.round}: ${item.opponent}`;
+      lipShortScore = item.idxKey === 'po-lxi' ? `${b.sbWinPct.toFixed(1)}% WIN LXI` : `${item.shortLbl} · #${bufSeed} SEED`;
+
+      let poStat1 = ['', ''], poStat2 = ['', ''], oppList = [], oppTitle = '';
+      if (item.idxKey === 'po-wc') {
+        poStat1 = ['#1 SEED & BYE', `${b.seed1Pct.toFixed(1)}%`];
+        poStat2 = ['REACH DIV ROUND', `${b.divRoundPct.toFixed(1)}%`];
+        oppTitle = 'IF BUFFALO PLAYS WILD CARD (TOP FOES)';
+        oppList = (pb.wildCardOpponents || []).slice(0, 4).map((o) => ({ abbr: o.abbr, name: o.name, share: o.conditionalSharePct, sub: `${o.conditionalSharePct.toFixed(1)}% share` }));
+      } else if (item.idxKey === 'po-div') {
+        poStat1 = ['REACH DIV ROUND', `${b.divRoundPct.toFixed(1)}%`];
+        poStat2 = ['ADVANCE TO AFCCG', `${b.confChampPct.toFixed(1)}%`];
+        oppTitle = 'SIMULATED DIVISIONAL OPPONENTS (RE-SEEDED)';
+        oppList = (pb.divisionalOpponents || []).slice(0, 5).map((o) => ({ abbr: o.abbr, name: o.name, share: o.conditionalSharePct, sub: `${o.conditionalSharePct.toFixed(1)}% share` }));
+      } else if (item.idxKey === 'po-afc') {
+        poStat1 = ['REACH AFC TITLE', `${b.confChampPct.toFixed(1)}%`];
+        poStat2 = ['WIN AFC → SB LXI', `${b.sbAppearPct.toFixed(1)}%`];
+        oppTitle = 'SIMULATED AFC CHAMPIONSHIP FOES';
+        oppList = (pb.afcChampOpponents || []).slice(0, 4).map((o) => ({ abbr: o.abbr, name: o.name, share: o.conditionalSharePct, sub: `${o.conditionalSharePct.toFixed(1)}% share` }));
+      } else {
+        poStat1 = ['APPEAR IN SB LXI', `${b.sbAppearPct.toFixed(1)}%`];
+        poStat2 = ['WIN SUPER BOWL LXI', `${b.sbWinPct.toFixed(1)}%`];
+        oppTitle = 'SIMULATED NFC OPPONENTS AT SOFI STADIUM';
+        oppList = (pb.superBowlOpponents || []).slice(0, 5).map((o) => ({ abbr: o.abbr, name: o.name, share: o.shareOfBillsSBsPct, sub: `${o.shareOfBillsSBsPct.toFixed(1)}% · ${o.billsWinProbGivenMatchupPct.toFixed(0)}% W` }));
+      }
+
+      scoreboardHTML = `
+        <div class="fcd-scoreboard tabular">
+          <div class="sb-po-grid">
+            <div class="sb-po-stat"><span class="sb-po-k">${poStat1[0]}</span><span class="sb-po-v">${poStat1[1]}</span></div>
+            <div class="sb-po-stat"><span class="sb-po-k">${poStat2[0]}</span><span class="sb-po-v gold">${poStat2[1]}</span></div>
+          </div>
+          <div class="sb-po-foot">
+            <span class="sb-res-pill ${isLxi ? 'gold' : 'royal'}">${isLxi ? 'NEUTRAL SITE · SOFI' : atHighmark ? `HIGHMARK HOST (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)` : `PROJ #${bufSeed} SEED`}</span>
+            <button type="button" class="cvb-jump" data-go-lens="bracket">Open Bracket →</button>
+          </div>
+        </div>`;
+
+      const statusBanner = isLxi
+        ? `<div class="fcd-status-strip is-gold tabular"><span>SOFI STADIUM · FEB 14, 2027</span><span>BILLS #2 NFL TITLE ODDS</span></div>`
+        : `<div class="fcd-status-strip tabular"><span>NEW HIGHMARK HOME-FIELD STATUS</span><span>${atHighmark ? `HOSTED IN ORCHARD PARK (+${STATE.simOpts.hfaPts.toFixed(1)} HFA)` : (item.idxKey === 'po-wc' && bufSeed === 1 ? 'FIRST-ROUND BYE · REST EDGE' : 'AWAY PLAYOFF TRACK')}</span></div>`;
+
+      const maxShare = Math.max(25, ...oppList.map((o) => o.share || 0));
+      const leftPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>${oppTitle}</span>
+            <span class="fcd-panel-badge is-gold">20K MONTE CARLO</span>
+          </div>
+          ${statusBanner}
+          <div class="fcd-opp-stack tabular">
+            ${oppList.map((o) => `
+              <div class="fcd-opp-row">
+                <span class="fcd-opp-abbr">${escHtml(o.abbr)}</span>
+                <div class="fcd-bar-rail"><div class="fcd-bar-fill" style="width:${Math.max(8, (o.share / maxShare) * 100).toFixed(0)}%;background:${teamColor(o.abbr)};"></div></div>
+                <span class="fcd-opp-val">${escHtml(o.sub)}</span>
+              </div>`).join('')}
+          </div>
+          <div class="fcd-narrative-box">
+            <div class="fcd-narrative-lbl">ROAD-TO-LXI STAGE BREAKDOWN</div>
+            <p class="fcd-narrative">${escHtml(item.summary)}</p>
+          </div>
+        </div>`;
+
+      const topFoe = oppList[0]?.abbr || (isLxi ? 'SF' : 'JAX');
+      const poLoc = isLxi ? 'neutral' : (atHighmark ? 'home' : 'away');
+      const poMp = ENGINE.getMatchupWinProb('BUF', topFoe, poLoc, {
+        offensePct: STATE.simOpts.offensePct,
+        defensePct: STATE.simOpts.defensePct,
+        hfaPts: STATE.simOpts.hfaPts,
+        rivalModes: STATE.simOpts.rivalModes
+      });
+      const funnelSteps = [
+        { id: 'po-wc', k: '#1 BYE', v: `${b.seed1Pct.toFixed(1)}%` },
+        { id: 'po-div', k: 'DIV RD', v: `${b.divRoundPct.toFixed(1)}%` },
+        { id: 'po-afc', k: 'AFCCG', v: `${b.confChampPct.toFixed(1)}%` },
+        { id: 'po-lxi', k: 'WIN LXI', v: `${b.sbWinPct.toFixed(1)}%` }
+      ];
+
+      const rightPanelHTML = `
+        <div class="fcd-panel">
+          <div class="fcd-panel-hd tabular">
+            <span>TOP PROJECTED CLASH · BUF VS ${escHtml(topFoe)}</span>
+            <span class="fcd-panel-badge is-royal">${poMp.spreadA > 0 ? `BUF -${poMp.spreadA.toFixed(1)}` : `${topFoe} -${Math.abs(poMp.spreadA).toFixed(1)}`}</span>
+          </div>
+          <div>
+            <div class="sb-prob-head tabular" style="margin-bottom:4px;">
+              <span style="color:var(--royal);">BUF ${poMp.winProbA.toFixed(1)}%</span>
+              <span style="color:var(--ink-2);">${poMp.winProbB.toFixed(1)}% ${escHtml(topFoe)}</span>
+            </div>
+            <div class="sb-prob-bar">
+              <div style="width:${poMp.winProbA}%;background:var(--royal-electric);"></div>
+              <div style="width:${poMp.winProbB}%;background:${teamColor(topFoe)};"></div>
+            </div>
+          </div>
+          ${buildTeamTapeHTML(topFoe, poMp)}
+          <div class="fcd-funnel tabular">
+            ${funnelSteps.map((s) => `
+              <div class="fcd-funnel-step ${s.id === item.idxKey ? 'is-cur' : ''}">
+                <span class="fcd-funnel-k">${s.k}</span>
+                <span class="fcd-funnel-v">${s.v}</span>
+              </div>`).join('')}
+          </div>
+          <div class="fcd-scout-box">
+            <div class="fcd-scout-qb tabular">${isLxi ? 'SOFI STADIUM · FEB 14, 2027 · ABC / ESPN' : `POSTSEASON VENUE · ${escHtml(item.venue.toUpperCase())}`}</div>
+            <div class="fcd-scout-note">${isLxi ? 'Neutral championship site in Inglewood — Buffalo already won 37–34 OT at SoFi in Week 5.' : `New Highmark Stadium (60,108 seats · 64% wind canopy) provides +${STATE.simOpts.hfaPts.toFixed(1)} pts HFA under live model tuning.`}</div>
+          </div>
+          <div class="fcd-cta-row">
+            <button type="button" class="fcd-cta-btn" data-inspect-week="${activeIdx}">Stage Dossier →</button>
+            <button type="button" class="fcd-cta-btn primary" data-go-lens="bracket">Simulate in Bracket →</button>
+          </div>
+        </div>`;
+      bodyHTML = `<div class="fcd-body">${leftPanelHTML}${rightPanelHTML}</div>`;
     }
 
     stage.innerHTML = `
-      ${venueBarHTML}
-      <div>
-        <div class="cs-meta">${metaTxt}</div>
-        <div class="cs-headline-row">
-          <h3 class="cs-matchup">${matchupTxt}</h3>
-          <span class="cs-score tabular ${scoreCls}">${scoreTxt}</span>
-        </div>
-        <p class="cs-story-title">${item.headline}</p>
-        <p class="cs-summary">${item.summary}</p>
-      </div>
-      <div class="cs-right">
-        <div class="cs-stats-trio tabular">
-          ${trio.map(([k, v]) => `
-            <div class="cs-stat">
-              <div class="cs-stat-k">${k}</div>
-              <div class="cs-stat-v">${v}</div>
-            </div>`).join('')}
-        </div>
-        ${simCtrlHTML}
-        <div class="cs-actions">
-          <div class="cs-step-group">
-            <button type="button" class="icon-btn" id="cs-prev" ${activeIdx === 0 ? 'disabled' : ''} aria-label="Previous milestone">←</button>
-            <button type="button" class="icon-btn" id="cs-next" ${activeIdx === items.length - 1 ? 'disabled' : ''} aria-label="Next milestone">→</button>
+      <div class="fcd-header ${isLoss ? 'is-loss' : isPost ? 'is-post' : ''}">
+        <div class="fcd-head-left">
+          <div class="fcd-eyebrow-row tabular">
+            <span class="fcd-eyebrow">${eyebrowHTML}</span>
+            ${venueChipHTML}
           </div>
-          <button type="button" class="btn-outline" data-inspect-week="${activeIdx}">Inspect Game Film →</button>
+          <h3 class="fcd-matchup">${escHtml(matchupTitle)}</h3>
+          <div class="fcd-subdeck">
+            <span class="fcd-context-tag ${isLoss ? 'is-loss' : isPost ? 'is-gold' : ''}">${escHtml(ctxTag)}</span>
+            <span class="fcd-story-hl">${escHtml(item.headline)}</span>
+          </div>
         </div>
-      </div>`;
+        ${scoreboardHTML}
+      </div>
+      ${bodyHTML}`;
 
-    // 5. Render Left / Right Spatial Ghost Cards & Sync Dynamic Lip Stepper
-    const renderGhost = (el, gItem, dirLabel, isPrev) => {
-      if (!el) return;
-      if (!gItem) {
-        el.disabled = true;
-        el.innerHTML = `<div class="cg-dir">${dirLabel}</div><div class="cg-hl" style="color:var(--ink-disabled)">${isPrev ? 'Season Start' : 'Super Bowl LXI Finale'}</div><div class="cg-cta">—</div>`;
-        return;
-      }
-      el.disabled = false;
-      const gWk = gItem.kind === 'regular' ? `WEEK ${String(gItem.week).padStart(2, '0')} · ${gItem.date}` : gItem.date;
-      const gOpp = gItem.kind === 'regular' ? (gItem.status === 'bye' ? 'BYE WEEK' : `${gItem.location === 'away' ? '@' : 'vs.'} ${gItem.opponentAbbr}`) : gItem.round;
-      let gSc = '', gCls = '';
-      if (gItem.kind === 'regular') {
-        if (gItem.status === 'final') { gSc = `${gItem.result} ${gItem.billsScore}–${gItem.oppScore}`; gCls = gItem.result === 'L' ? 'loss' : ''; }
-        else if (gItem.status === 'bye') { gSc = '5–1'; gCls = 'gold'; }
-        else { gSc = gItem.simWin ? 'SIM W' : gItem.simLoss ? 'SIM L' : gItem.timeET; gCls = gItem.simLoss ? 'loss' : 'gold'; }
-      } else {
-        gSc = gItem.shortLbl; gCls = 'gold';
-      }
-      el.innerHTML = `
-        <div>
-          <div class="cg-dir">${dirLabel}</div>
-          <div class="cg-wk tabular">${gWk}</div>
-          <div class="cg-opp">${gOpp}</div>
-          <div class="cg-score tabular ${gCls}">${gSc}</div>
-          <div class="cg-hl">${escHtml(gItem.headline)}</div>
-        </div>
-        <div class="cg-cta">${isPrev ? '← Snap Here' : 'Snap Here →'}</div>`;
-    };
-
-    renderGhost(document.getElementById('chrono-prev-card'), items[activeIdx - 1] || null, '← PREVIOUS', true);
-    renderGhost(document.getElementById('chrono-next-card'), items[activeIdx + 1] || null, 'NEXT →', false);
+    // 6. Sync Dynamic Lip Stepper & Mobile Touch Stepper
+    const shortTag = item.kind === 'regular'
+      ? (item.status === 'bye' ? 'BYE WEEK · 5–1' : `${item.location === 'away' ? '@' : 'VS'} ${item.opponentAbbr} · ${lipShortScore}`)
+      : `${item.shortLbl} · ${item.round}`;
 
     const lipLbl = document.getElementById('lip-field-label');
     if (lipLbl) {
-      const shortTag = item.kind === 'regular'
-        ? (item.status === 'bye' ? 'BYE WEEK' : `${item.location === 'away' ? '@' : 'VS'} ${item.opponentAbbr} · ${scoreTxt}`)
-        : `${item.shortLbl} · ${item.round}`;
       lipLbl.innerHTML = `<strong>${String(activeIdx + 1).padStart(2, '0')} / ${items.length}</strong> · ${escHtml(shortTag)}`;
     }
     const lipPrev = document.getElementById('lip-wk-prev');
     const lipNext = document.getElementById('lip-wk-next');
     if (lipPrev) lipPrev.disabled = activeIdx === 0;
     if (lipNext) lipNext.disabled = activeIdx === items.length - 1;
+
+    const mfsLbl = document.getElementById('mfs-label');
+    if (mfsLbl) mfsLbl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${items.length} · ${shortTag}`;
+    const mfsPrev = document.getElementById('mfs-prev');
+    const mfsNext = document.getElementById('mfs-next');
+    if (mfsPrev) mfsPrev.disabled = activeIdx === 0;
+    if (mfsNext) mfsNext.disabled = activeIdx === items.length - 1;
+
     syncOverviewMetrics();
   }
 
   function initChronograph() {
     const track = document.getElementById('chrono-track');
     const stage = document.getElementById('chrono-stage');
+    const tooltip = document.getElementById('hw-tooltip');
+    const ledgerList = document.getElementById('field-ledger-list');
+    const filterPills = document.getElementById('fh-filter-pills');
     if (!track) return;
 
     let dragging = false;
-    const scrubClientX = (clientX) => {
+    const idxFromClientX = (clientX) => {
       const rect = track.getBoundingClientRect();
       const ratio = Math.min(0.999, Math.max(0, (clientX - rect.left) / rect.width));
-      const idx = Math.floor(ratio * 22);
+      return Math.floor(ratio * 22);
+    };
+
+    const scrubClientX = (clientX) => {
+      const idx = idxFromClientX(clientX);
       if (idx !== STATE.activeWeekIdx) {
         STATE.activeWeekIdx = idx;
         renderChronograph(true);
       }
+    };
+
+    const updateTooltip = (clientX) => {
+      if (!tooltip || window.innerWidth < 1024) return;
+      const idx = idxFromClientX(clientX);
+      const items = buildMilestones();
+      const m = items[idx];
+      if (!m) return;
+      let dot = '#059669';
+      let txt = '';
+      if (m.kind === 'regular') {
+        if (m.status === 'final') {
+          const d = m.billsScore - m.oppScore;
+          dot = m.result === 'L' ? '#D90429' : '#059669';
+          txt = `WK ${m.shortLbl} · ${m.location === 'away' ? '@' : 'VS'} ${m.opponentAbbr} · ${m.result} ${m.billsScore}–${m.oppScore} (${d > 0 ? '+' : ''}${d})${m.location === 'home' ? ' · HIGHMARK' : ''}`;
+        } else if (m.status === 'bye') {
+          dot = '#004CE8';
+          txt = 'WK 07 · BYE WEEK · 5–1 AT BYE';
+        } else {
+          dot = m.simWin ? '#059669' : m.simLoss ? '#D90429' : '#004CE8';
+          const st = m.simWin ? 'SIM WIN' : m.simLoss ? 'SIM LOSS' : m.timeET;
+          txt = `WK ${m.shortLbl} · ${m.location === 'away' ? '@' : 'VS'} ${m.opponentAbbr} · ${fmtShortDate(m.date)} · ${st}`;
+        }
+      } else {
+        dot = '#D99B00';
+        txt = `${m.shortLbl} · ${m.round.toUpperCase()} · ${m.date}`;
+      }
+      const pct = Math.max(10, Math.min(90, ((idx + 0.5) / 22) * 100));
+      tooltip.style.left = `${pct}%`;
+      tooltip.innerHTML = `<span class="hw-tt-dot" style="background:${dot}"></span>${escHtml(txt)}`;
+      tooltip.classList.add('visible');
     };
 
     // Rauno Freiberg Pointer Persistence: pointer capture keeps scrub smooth on vertical drift!
@@ -10234,14 +12442,19 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       track.classList.add('dragging');
       track.setPointerCapture?.(e.pointerId);
       scrubClientX(e.clientX);
+      updateTooltip(e.clientX);
     });
     track.addEventListener('pointermove', (e) => {
+      updateTooltip(e.clientX);
       if (dragging) scrubClientX(e.clientX);
     });
     track.addEventListener('pointerup', (e) => {
       dragging = false;
       track.classList.remove('dragging');
       track.releasePointerCapture?.(e.pointerId);
+    });
+    track.addEventListener('pointerleave', () => {
+      if (!dragging && tooltip) tooltip.classList.remove('visible');
     });
 
     // Debounced Wheel Scrub over the 100-Yard Highway Track
@@ -10266,11 +12479,45 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     track.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft' && STATE.activeWeekIdx > 0) {
         e.preventDefault();
+        e.stopPropagation();
         STATE.activeWeekIdx--;
         renderChronograph(true);
       } else if (e.key === 'ArrowRight' && STATE.activeWeekIdx < 21) {
         e.preventDefault();
+        e.stopPropagation();
         STATE.activeWeekIdx++;
+        renderChronograph(true);
+      }
+    });
+
+    // Rack-Focus Filter Pills (ALL 22 | HIGHMARK | REMAINING + PO)
+    filterPills?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-field-filter]');
+      if (!btn) return;
+      const nextF = btn.dataset.fieldFilter;
+      if (nextF === STATE.fieldFilter) return;
+      STATE.fieldFilter = nextF;
+      SoundEngine.switchClick();
+      // If active week is dimmed out by the filter, snap cleanly to the first matching milestone!
+      const items = buildMilestones();
+      const bufSeed = STATE.simResult.projectedBracket.afc.find((x) => x.abbr === 'BUF')?.seed || 1;
+      const isHm = (m) => m.kind === 'regular' ? m.location === 'home'
+        : (m.idxKey === 'po-wc' ? bufSeed >= 2 && bufSeed <= 4 : m.idxKey === 'po-div' ? bufSeed <= 2 : m.idxKey === 'po-afc' ? bufSeed === 1 : false);
+      const matches = (m) => nextF === 'highmark' ? isHm(m) : nextF === 'remaining' ? (m.kind === 'postseason' || m.status === 'upcoming') : true;
+      if (!matches(items[STATE.activeWeekIdx])) {
+        const firstIdx = items.findIndex(matches);
+        if (firstIdx >= 0) STATE.activeWeekIdx = firstIdx;
+      }
+      renderChronograph(false);
+    });
+
+    // Left Schedule Ledger Rail Click-to-Snap
+    ledgerList?.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-ledger-idx]');
+      if (!row) return;
+      const idx = Number(row.dataset.ledgerIdx);
+      if (Number.isFinite(idx) && idx >= 0 && idx <= 21) {
+        STATE.activeWeekIdx = idx;
         renderChronograph(true);
       }
     });
@@ -10278,24 +12525,45 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     const stepPrev = () => { if (STATE.activeWeekIdx > 0) { STATE.activeWeekIdx--; renderChronograph(true); } };
     const stepNext = () => { if (STATE.activeWeekIdx < 21) { STATE.activeWeekIdx++; renderChronograph(true); } };
 
-    document.getElementById('chrono-prev-card')?.addEventListener('click', stepPrev);
-    document.getElementById('chrono-next-card')?.addEventListener('click', stepNext);
     document.getElementById('lip-wk-prev')?.addEventListener('click', stepPrev);
     document.getElementById('lip-wk-next')?.addEventListener('click', stepNext);
+    document.getElementById('mfs-prev')?.addEventListener('click', stepPrev);
+    document.getElementById('mfs-next')?.addEventListener('click', stepNext);
+    document.getElementById('lip-field-sheet')?.addEventListener('click', () => {
+      SoundEngine.switchClick();
+      openWeekSheet(STATE.activeWeekIdx);
+    });
 
+    // Stage Actions (Play Highlight Film directly into Theater Sheet, Inspect Dossier, Interactive WP Hover)
     stage?.addEventListener('click', (e) => {
-      if (e.target.closest('#cs-prev')) { stepPrev(); return; }
-      if (e.target.closest('#cs-next')) { stepNext(); return; }
-      const watchBtn = e.target.closest('[data-watch-week]');
-      if (watchBtn) {
+      const playBtn = e.target.closest('[data-play-week-film]');
+      if (playBtn) {
         SoundEngine.switchClick();
-        openWeekSheet(Number(watchBtn.dataset.watchWeek));
+        openWeekSheet(Number(playBtn.dataset.playWeekFilm), { autoplay: true });
         return;
       }
       const insp = e.target.closest('[data-inspect-week]');
       if (insp) {
         SoundEngine.switchClick();
         openWeekSheet(Number(insp.dataset.inspectWeek));
+      }
+    });
+
+    stage?.addEventListener('pointerover', (e) => {
+      const dot = e.target.closest('.fcd-wp-dot');
+      if (!dot) return;
+      const readout = document.getElementById('fcd-wp-readout');
+      if (readout) {
+        if (!readout.dataset.orig) readout.dataset.orig = readout.textContent;
+        readout.textContent = `${dot.dataset.wpLbl} · SCORE ${dot.dataset.wpSc} · BUF ${dot.dataset.wpPct}% WP`;
+      }
+    });
+    stage?.addEventListener('pointerout', (e) => {
+      const dot = e.target.closest('.fcd-wp-dot');
+      if (!dot) return;
+      const readout = document.getElementById('fcd-wp-readout');
+      if (readout && readout.dataset.orig) {
+        readout.textContent = readout.dataset.orig;
       }
     });
   }
@@ -12162,11 +14430,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
     };
   }
 
-  function openWeekSheet(idx) {
+  function openWeekSheet(idx, opts = {}) {
     const items = buildMilestones();
     const m = items[idx];
     if (!m) return;
-    STATE.sheetPlaying = false;
+    const wkFilmOpt = (m.kind === 'regular' && m.status === 'final') ? getWeekFilm(m.week) : null;
+    const autoEmbed = Boolean(opts.autoplay && wkFilmOpt && wkFilmOpt.embeddable && isValidYtId(wkFilmOpt.videoId));
+    if (autoEmbed) stopVaultVideo();
+    STATE.sheetPlaying = autoEmbed;
     STATE.sheetUseSecondary = false;
     let body = '';
 
