@@ -4469,6 +4469,7 @@ body.overview-open #spatial-stage {
 }
 
 .fl-list {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -5006,6 +5007,7 @@ body.overview-open #spatial-stage {
   flex-shrink: 0;
 }
 
+.fcd-panel-hd > span:first-child { min-width: 0; }
 .fcd-panel-hd strong { color: var(--royal); }
 .fcd-panel-badge {
   padding: 2px 6px;
@@ -5015,6 +5017,8 @@ body.overview-open #spatial-stage {
   font-size: 0.56rem;
   font-weight: 800;
   color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .fcd-panel-badge.is-win  { background: var(--win-tint); border-color: var(--win-border); color: var(--win-deep); }
 .fcd-panel-badge.is-loss { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
@@ -11756,15 +11760,17 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
 
       // Keep active row smoothly visible inside ONLY #field-ledger-list (never scrolling outer document!)
       const activeRow = ledgerList.querySelector('.fl-row.is-active');
-      if (activeRow) {
-        const rTop = activeRow.offsetTop;
-        const rBot = rTop + activeRow.offsetHeight;
+      if (activeRow && ledgerList.clientHeight > 0) {
+        const listRect = ledgerList.getBoundingClientRect();
+        const rowRect = activeRow.getBoundingClientRect();
+        const rTop = (rowRect.top - listRect.top) + ledgerList.scrollTop;
+        const rBot = rTop + rowRect.height;
         const viewTop = ledgerList.scrollTop;
         const viewBot = viewTop + ledgerList.clientHeight;
         if (rTop < viewTop + 8) {
-          ledgerList.scrollTop = Math.max(0, rTop - 16);
+          ledgerList.scrollTop = Math.max(0, rTop - 12);
         } else if (rBot > viewBot - 8) {
-          ledgerList.scrollTop = Math.max(0, rBot - ledgerList.clientHeight + 16);
+          ledgerList.scrollTop = Math.max(0, rBot - ledgerList.clientHeight + 12);
         }
       }
     }
