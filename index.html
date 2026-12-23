@@ -876,7 +876,13 @@ body.overview-open #spatial-stage {
   align-items: flex-end;
   gap: 3px;
   pointer-events: none;
-  max-width: 285px;
+  max-width: 380px;
+}
+
+#dock-lip .seg-btn {
+  min-height: 26px;
+  padding: 0 7px;
+  font-size: 0.59rem;
 }
 
 .stadium-corner-pill {
@@ -4187,11 +4193,17 @@ body.overview-open #spatial-stage {
 }
 
 .field-highway-bar .chrono-top-bar {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .field-highway-bar .chrono-track-wrap {
-  height: 112px;
+  height: auto;
+  overflow: hidden;
+  padding: 2px 0 6px;
+}
+
+.field-highway-bar #chrono-sparkline {
+  height: 56px;
 }
 
 .chrono-deck {
@@ -4401,21 +4413,25 @@ body.overview-open #spatial-stage {
 
 .audit-launch-btn {
   width: 100%;
-  padding: 9px 12px;
+  padding: 9px 11px;
   border-top: 1px solid var(--rule);
   background: var(--frost);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.59rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--royal);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
   flex-shrink: 0;
   transition: background 140ms, color 140ms;
 }
+.audit-launch-btn > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.audit-launch-btn > span:last-child  { flex-shrink: 0; }
 .audit-launch-btn:hover { background: var(--royal-tint); color: var(--royal-electric); }
 
 .bracket-main {
@@ -4656,6 +4672,7 @@ body.overview-open #spatial-stage {
 
 .lab-bench-pane[data-bench="physics"] #lab-pane-cutaway { display: none; }
 .lab-bench-pane[data-bench="cutaway"] #lab-pane-physics { display: none; }
+.lab-bench-pane[data-bench="cutaway"] #table-counter    { display: none; }
 
 .lab-bench-pane .sandbox-canvas-wrap {
   flex: 1;
@@ -5102,27 +5119,33 @@ body.overview-open #spatial-stage {
   .hero-verdict { font-size: 0.88rem; margin-top: 8px; }
   .leverage-slip { margin-top: 10px; padding: 9px 10px; gap: 6px; }
   .leverage-slip .seg-btn { padding: 0 6px; font-size: 0.57rem; }
-  .stadium-corner-meta { bottom: 12px; right: 14px; max-width: 240px; }
+  .stadium-corner-meta { bottom: 12px; right: 14px; max-width: 295px; }
   .stadium-orbit-hint { display: none; }
 
-  .lens-field-inner { padding: 54px 16px 108px; gap: 10px; }
-  .field-highway-bar { padding: 9px 14px 10px; }
-  .field-highway-bar .chrono-track-wrap { height: 112px; }
+  .lens-field-inner { padding: 54px 16px 116px; gap: 10px; }
+  .field-highway-bar { padding: 8px 14px 10px; }
+  .field-highway-bar .chrono-track-wrap { height: auto; overflow: hidden; padding: 2px 0 4px; }
+  .field-highway-bar #chrono-sparkline { height: 44px; }
   .chrono-deck { grid-template-columns: 184px minmax(0, 1fr) 184px; gap: 10px; }
-  .chrono-spotlight-wrap .chrono-stage { padding: 14px 16px; gap: 10px 18px; }
+  .chrono-spotlight-wrap .chrono-stage { padding: 13px 16px; gap: 10px 18px; }
 
-  .lens-bracket-inner { padding: 54px 14px 104px; grid-template-columns: 270px minmax(0, 1fr); gap: 10px; }
+  .lens-bracket-inner { padding: 54px 14px 108px; grid-template-columns: 280px minmax(0, 1fr); gap: 10px; }
+  .lens-bracket .bracket-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.28fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .lens-bracket .b-col-head { font-size: 0.51rem; letter-spacing: 0.02em; }
   .lens-bracket .t-slot { min-height: 25px; padding: 2px 5px; }
-  .lens-bracket .t-name { font-size: 0.69rem; }
+  .lens-bracket .t-name { font-size: 0.68rem; }
   .lens-bracket .pod-top { padding: 2px 5px; font-size: 0.49rem; }
   .lens-bracket .lombardi-svg { width: 36px; height: 50px; }
   .lens-bracket .lombardi-medallion { padding: 7px 6px; }
   .lens-bracket .hm-bracket-strip { padding: 5px 10px; }
+  .lens-bracket .lg-title { font-size: 0.69rem; }
+  .lens-bracket .lg-swing { font-size: 0.56rem; }
+  .audit-launch-btn { font-size: 0.56rem; padding: 8px 10px; }
 
-  .lens-film-inner { padding: 54px 16px 108px; grid-template-columns: minmax(0, 1.5fr) 316px; gap: 12px; }
-  .film-cinema-pane .film-stage-16x9 { max-height: calc(100dvh - 292px); }
+  .lens-film-inner { padding: 54px 16px 112px; grid-template-columns: minmax(0, 1.5fr) 316px; gap: 12px; }
+  .film-cinema-pane .film-stage-16x9 { max-height: calc(100dvh - 296px); }
 
-  .lens-lab-inner { padding: 54px 16px 108px; grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr); gap: 12px; }
+  .lens-lab-inner { padding: 54px 16px 112px; grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr); gap: 12px; }
 }
 
 /* ==========================================================================
@@ -5402,8 +5425,17 @@ body.overview-open #spatial-stage {
   .lens-lab-inner[data-mlab="legacy"] .lab-bench-pane { display: none; }
   .lab-bench-pane { height: auto; }
   .lab-bench-pane .lab-bench-switch { display: none; }
+  .lab-bench-pane[data-bench="cutaway"] .lab-bench-head { display: none; }
   .lab-bench-pane .sandbox-canvas-wrap,
   .lab-bench-pane .hm-sec-canvas-wrap { height: 295px; flex: none; }
+  .hm-section-controls { gap: 10px; }
+  .hm-sec-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .hm-sec-slider-grp { width: 100%; flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hm-sec-slider-grp span,
+  .hm-sec-slider-grp strong { white-space: nowrap; flex-shrink: 0; }
+  .hm-sec-slider-grp input[type="range"] { flex: 1 1 auto; min-width: 0; width: auto; }
+  .hm-sec-snow-btn { width: 100%; justify-content: center; }
+  .hm-sec-jumps { display: flex; flex-wrap: wrap; gap: 6px; }
   .dossier-bench-pane { height: auto; }
 
   /* Mobile Overlays (Vaul bottom-sheet style) */
@@ -5717,7 +5749,7 @@ body.overview-open #spatial-stage {
             </div>
 
             <button type="button" class="audit-launch-btn tabular" id="btn-open-audit">
-              <span>LOO Brier 0.1752 Calibration Audit</span>
+              <span>LOO Brier 0.1752 Audit</span>
               <span>Inspect →</span>
             </button>
           </div>
@@ -8473,19 +8505,19 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         const m = this.getAeroMetrics();
         this.telemetryEl.innerHTML = m.windMph === 0
           ? `<strong>CALM AIR</strong> · 0 MPH WSW · 62°F TURF`
-          : `<strong>WSW ${m.windMph} MPH</strong> · FIELD ${m.fieldMph} MPH (-${m.pct}%) · 62°F TURF`;
+          : `<strong>WSW ${m.windMph} MPH</strong> · FIELD ${m.fieldMph} (-${m.pct}%) · 62°F`;
         return;
       }
       if (lens === 'xray') {
-        this.telemetryEl.innerHTML = `<strong>12 FT</strong> PROXIMITY · 3 TIERS · <strong>${b.sbWinPct.toFixed(1)}%</strong> LXI ARC`;
+        this.telemetryEl.innerHTML = `<strong>12 FT</strong> BOWL · 3 TIERS · <strong>${b.sbWinPct.toFixed(1)}%</strong> LXI`;
         return;
       }
       if (lens === 'gameday') {
-        this.telemetryEl.innerHTML = `<strong>60,644 FANS</strong> · CROWD WAVE · BISON STEAM · TD ARCS`;
+        this.telemetryEl.innerHTML = `<strong>60,644</strong> FANS · WAVE · BISON STEAM · TDs`;
         return;
       }
       if (lens === 'blizzard') {
-        this.telemetryEl.innerHTML = `<strong>LAKE-EFFECT</strong> · 95+ IN/YR MELT RING · <strong>62°F</strong> CLEAR TURF`;
+        this.telemetryEl.innerHTML = `<strong>BLIZZARD</strong> · MELT RING · <strong>62°F</strong> TURF`;
         return;
       }
       const m = this.activeMilestone;
@@ -10283,12 +10315,15 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
         if (!lev) return '';
         const cur = STATE.simOpts.overrides[gid] || 'auto';
         const rootSide = lev.billsRootFor === lev.away ? 'away' : 'home';
+        const shortLabel = lev.label.replace(/^Wk 16 Christmas:\s*/i, 'Wk 16: ');
         return `
           <div class="lab-game-row">
             <div class="lg-info">
-              <span class="lg-title">${lev.label}</span>
+              <span class="lg-title">${shortLabel}</span>
               <span class="lg-swing ${lev.swing.seed1DeltaPct >= 30 ? 'hot' : ''} tabular">
-                Root ${lev.billsRootFor} · <strong>±${lev.swing.seed1DeltaPct.toFixed(1)}%</strong> #1 Seed
+                <span class="nowrap">Root ${lev.billsRootFor}</span>
+                <strong>±${lev.swing.seed1DeltaPct.toFixed(1)}%</strong>
+                <span class="nowrap">#1</span>
               </span>
             </div>
             <div class="seg-switch">
@@ -12635,11 +12670,18 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
       if (next) {
         CommandPalette.selectedIdx = 0;
         if (inp) {
+          inp.disabled = false;
+          inp.tabIndex = 0;
           inp.value = '';
           CommandPalette.render('');
-          setTimeout(() => inp.focus(), 30);
+          setTimeout(() => { if (STATE.paletteOpen) inp.focus(); }, 30);
         }
         SoundEngine.switchClick();
+      } else if (inp) {
+        inp.blur();
+        inp.disabled = true;
+        inp.tabIndex = -1;
+        if (document.activeElement === inp) document.activeElement.blur?.();
       }
       Highmark3D.syncAutoUI();
     },
@@ -13263,8 +13305,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
 
     // Global Spatial Keyboard Choreography (1–5, 0, ⌘K, /, [, ], ←/→, layered Esc)
     window.addEventListener('keydown', (e) => {
-      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      const inInput = tag === 'input' || tag === 'textarea' || e.target?.isContentEditable;
+      const target = e.target;
+      const tag = (target && target.tagName) ? target.tagName.toLowerCase() : '';
+      const isPaletteInputClosed = target?.id === 'cmd-input' && !STATE.paletteOpen;
+      const inInput = !isPaletteInputClosed && (
+        (tag === 'input' && target.type !== 'range') ||
+        tag === 'textarea' ||
+        target?.isContentEditable
+      );
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -13336,6 +13384,8 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-22T00:
   }
 
   function boot() {
+    const cmdInp = document.getElementById('cmd-input');
+    if (cmdInp) { cmdInp.disabled = true; cmdInp.tabIndex = -1; }
     Highmark3D.init();
     initChronograph();
     PhysicsSandbox.init();
