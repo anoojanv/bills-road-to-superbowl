@@ -9833,6 +9833,14 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
       const hdrTxt = document.getElementById('wk16-header-clock-txt');
       if (hdrWrap) this.applyPhaseClass(hdrWrap, snap.phase);
       if (hdrTxt) hdrTxt.textContent = snap.headerText;
+
+      // Keep Lens 2 Dynamic Lip & Mobile Stepper Wk 16 clock suffix synced across all phase transitions!
+      if (STATE.activeWeekIdx === 15 && !STATE.simOpts.overrides.wk16_BUF_DEN) {
+        const lipLbl = document.getElementById('lip-field-label');
+        if (lipLbl) lipLbl.innerHTML = `<strong>16 / 22</strong> · @ DEN · ${escHtml(snap.compactText)}`;
+        const mfsLbl = document.getElementById('mfs-label');
+        if (mfsLbl) mfsLbl.textContent = `16 / 22 · @ DEN · ${snap.compactText}`;
+      }
     },
 
     init() {
@@ -12445,7 +12453,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
       id: 'heartbreak',
       title: 'OT Rematch Heartbreak',
       scoreTag: 'DEN 27–24',
-      sub: 'DEN Win + Hot DEN · ~45% #1',
+      sub: 'DEN Win + Hot DEN · ~38% #1',
       tone: 'is-loss',
       pill: 'SIM · DEN 27–24',
       apply() {
@@ -12919,7 +12927,40 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
       const W = this.w, H = this.h;
       const st = STATE.warRoom;
       const isFg = st.ballisticsMode === 'fg';
-      const padL = 40, padR = 22, padT = 26, turfH = 19, padB = turfH + 2;
+      const narrow = W < 500;
+      const compact = W < 440;
+      const padL = compact ? 34 : 40;
+      const padR = compact ? 14 : 22;
+
+      // Measure top legend & wind readout up front to guarantee >=14px separation on all widths!
+      const windOpt = this.getWindOptions()[st.windIdx % 4];
+      const wMph = windOpt.windMph;
+      const rhoDelta = ((this.mhSol.rho / this.opSol.rho) - 1) * 100;
+      const legFont = compact
+        ? '800 7.8px ui-monospace, SFMono-Regular, Menlo, monospace'
+        : '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const opLegTxt = narrow ? 'OP 600 FT' : 'OP 600 FT (32°F)';
+      const mhLegTxt = compact
+        ? `MH 5,280 FT (${rhoDelta.toFixed(0)}% ρ)`
+        : narrow
+          ? `MH 5,280 FT (${rhoDelta.toFixed(1)}% ρ)`
+          : `MILE HIGH 5,280 FT (${this.getDenverTempF()}°F · ${rhoDelta.toFixed(1)}% ρ)`;
+      const windTxt = `WIND: ${windOpt.label}`;
+
+      ctx.save();
+      ctx.font = legFont;
+      const opLegW = ctx.measureText(opLegTxt).width;
+      const mhLegW = ctx.measureText(mhLegTxt).width;
+      const windW = ctx.measureText(windTxt).width;
+      ctx.restore();
+
+      const legGap = compact ? 10 : 14;
+      const legX2 = padL + 18 + opLegW + legGap;
+      const legendEndX = legX2 + 18 + mhLegW;
+      const stackWind = compact || (legendEndX + 14 > W - 10 - windW);
+
+      const padT = stackWind ? 34 : 26;
+      const turfH = 19, padB = turfH + 2;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const maxYd = 74;
@@ -12973,7 +13014,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
         ctx.fillText(`${yd}yd`, x, turfY + turfH * 0.52);
       }
 
-      // 60-Yard Goalpost Upright (FG Mode)
+      // 60-Yard Goalpost Upright (FG Mode) — frosted pill cleanly right of upright, zero arc crossing!
       if (isFg) {
         const gx = xOfYd(60);
         const barY = yOfFt(10);
@@ -12988,60 +13029,70 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
         ctx.moveTo(gx - 4.5, barY); ctx.lineTo(gx - 4.5, topY);
         ctx.moveTo(gx + 4.5, barY); ctx.lineTo(gx + 4.5, topY);
         ctx.stroke();
+
+        const gpTxt = '60 YD BAR';
+        ctx.font = '800 7.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const gpW = ctx.measureText(gpTxt).width + 8;
+        const gpX = Math.min(W - gpW - 6, gx + 8);
+        const gpY = topY - 4;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.strokeStyle = 'rgba(217, 155, 0, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(gpX, gpY, gpW, 13, 3.5);
+        ctx.fill();
+        ctx.stroke();
         ctx.fillStyle = '#9A6604';
-        ctx.font = '800 8px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('60 YD · 10 FT BAR', gx, topY - 8);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(gpTxt, gpX + 4, gpY + 6.7);
         ctx.restore();
       }
 
-      // Subtle Animated Denver Wind Chevrons (Top-Right Sky)
-      const windOpt = this.getWindOptions()[st.windIdx % 4];
-      const wMph = windOpt.windMph;
+      // Top-Left Legend Strip (Row 1, guaranteed >=14px clear of wind readout)
       ctx.save();
-      ctx.font = '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillStyle = wMph === 0 ? '#556684' : '#0369A1';
-      ctx.fillText(`WIND: ${windOpt.label}`, W - 10, 13);
-      if (Math.abs(wMph) > 0) {
-        const dir = wMph > 0 ? 1 : -1;
-        const speed = Math.abs(wMph) > 6 ? 2.2 : 0.9;
-        for (let k = 0; k < 3; k++) {
-          const shift = ((this.windPhase * speed * 14 + k * 22) % 66);
-          const cx = dir > 0 ? (W - 92 + shift) : (W - 26 - shift);
-          const cy = 27 + (k % 2) * 8;
-          ctx.strokeStyle = 'rgba(2, 132, 199, 0.34)';
-          ctx.lineWidth = 1.3;
-          ctx.beginPath();
-          ctx.moveTo(cx - dir * 5, cy - 3);
-          ctx.lineTo(cx, cy);
-          ctx.lineTo(cx - dir * 5, cy + 3);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-
-      // Top-Left Legend Pill Strip
-      const rhoDelta = ((this.mhSol.rho / this.opSol.rho) - 1) * 100;
-      const narrow = W < 500;
-      ctx.save();
-      ctx.font = '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.font = legFont;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 1.8;
       ctx.setLineDash([4, 3]);
-      ctx.beginPath(); ctx.moveTo(padL, 13); ctx.lineTo(padL + 14, 13); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, 12); ctx.lineTo(padL + 14, 12); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#3B4A66';
-      ctx.fillText(narrow ? 'OP 600 FT' : 'OP 600 FT (32°F)', padL + 18, 13);
+      ctx.fillText(opLegTxt, padL + 18, 12);
 
-      const legX2 = padL + (narrow ? 82 : 114);
       ctx.strokeStyle = isFg ? '#D99B00' : '#004CE8';
       ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(legX2, 13); ctx.lineTo(legX2 + 14, 13); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(legX2, 12); ctx.lineTo(legX2 + 14, 12); ctx.stroke();
       ctx.fillStyle = isFg ? '#9A6604' : '#00338D';
-      ctx.fillText(narrow ? `MH 5,280 FT (${rhoDelta.toFixed(1)}% ρ)` : `MILE HIGH 5,280 FT (${this.getDenverTempF()}°F · ${rhoDelta.toFixed(1)}% ρ)`, legX2 + 18, 13);
+      ctx.fillText(mhLegTxt, legX2 + 18, 12);
+      ctx.restore();
+
+      // Subtle Animated Denver Wind Readout + Chevrons (Row 1 on wide, Row 2 on narrow/mobile)
+      const windY = stackWind ? 24 : 12;
+      ctx.save();
+      ctx.font = legFont;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = wMph === 0 ? '#556684' : '#0369A1';
+      ctx.fillText(windTxt, W - 10, windY);
+      if (Math.abs(wMph) > 0) {
+        const dir = wMph > 0 ? 1 : -1;
+        const speed = Math.abs(wMph) > 6 ? 2.2 : 0.9;
+        for (let k = 0; k < 3; k++) {
+          const shift = ((this.windPhase * speed * 14 + k * 22) % 62);
+          const cx = dir > 0 ? (W - 86 + shift) : (W - 24 - shift);
+          const cy = windY + 12 + (k % 2) * 5;
+          ctx.strokeStyle = 'rgba(2, 132, 199, 0.30)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(cx - dir * 4.5, cy - 2.6);
+          ctx.lineTo(cx, cy);
+          ctx.lineTo(cx - dir * 4.5, cy + 2.6);
+          ctx.stroke();
+        }
+      }
       ctx.restore();
 
       // Helper to sample animated trajectory up to simTime (snappy 2.4x speed)
@@ -13123,7 +13174,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
         ctx.restore();
       }
 
-      // Shaded Altitude-Boost Dimension Bracket & Zero-Collision Landing Pins
+      // Shaded Turf Altitude-Boost Dimension Bracket + Open-Sky Upper-Right Result Card (ZERO arc/upright overlap!)
       if (opDone && mhDone) {
         const opYd = isFg ? this.opSol.maxCrossbarYd : this.opSol.carryYd;
         const mhYd = isFg ? this.mhSol.maxCrossbarYd : this.mhSol.carryYd;
@@ -13131,7 +13182,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
         const x2 = xOfYd(mhYd);
         const delta = mhYd - opYd;
 
-        // Shaded boost band on turf
+        // 1. Clean Shaded Boost Band on Turf + Uncluttered Left OP Micro-Tag
         ctx.save();
         ctx.fillStyle = isFg ? 'rgba(217, 155, 0, 0.22)' : 'rgba(5, 150, 105, 0.20)';
         ctx.fillRect(Math.min(x1, x2), turfY - 12, Math.abs(x2 - x1), 12);
@@ -13143,44 +13194,62 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
         ctx.moveTo(x1, turfY - 7); ctx.lineTo(x2, turfY - 7);
         ctx.stroke();
 
-        // Crisp Delta Pill positioned cleanly above OP/MH tags
-        const midX = Math.max(padL + 50, Math.min(W - padR - 58, (x1 + x2) * 0.5));
-        const badgeTxt = isFg
-          ? `+${delta.toFixed(1)} YD · ${this.mhSol.clearsCrossbar ? 'GOOD!' : 'SHORT'}`
-          : `+${delta.toFixed(1)} YD AIR`;
-        ctx.font = '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-        const bw = ctx.measureText(badgeTxt).width + 12;
-        const by = turfY - 40;
-        ctx.fillStyle = isFg ? '#FFF8E6' : '#ECFDF5';
-        ctx.strokeStyle = isFg ? '#D99B00' : '#059669';
-        ctx.lineWidth = 1.2;
+        // Frosted OP Landing Micro-Tag cleanly to the left of OP impact (zero arc overlap)
+        const opTxt = isFg ? `OP ${opYd.toFixed(1)} YD · SHORT` : `OP ${opYd.toFixed(1)} YD`;
+        ctx.font = '800 7.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const opW = ctx.measureText(opTxt).width + 8;
+        const opX = Math.max(padL + 4, x1 - opW - 9);
+        const opY = turfY - 16;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.30)';
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(midX - bw * 0.5, by, bw, 15, 4);
+        ctx.roundRect(opX, opY, opW, 13, 3.5);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = isFg ? '#9A6604' : '#047857';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(badgeTxt, midX, by + 7.5);
-
-        // OP Tag cleanly to the left of x1, MH Tag cleanly to the right of x2 (zero overlap!)
-        ctx.font = '800 8px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.fillStyle = '#475569';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(opTxt, opX + 4, opY + 6.7);
+
+        // 2. Open-Sky Upper-Right Result Telemetry Card (completely above arcs, goalpost & balls!)
+        const headTxt = isFg
+          ? `+${delta.toFixed(1)} YD · ${this.mhSol.clearsCrossbar ? '60-YD GOOD!' : 'SHORT'}`
+          : `+${delta.toFixed(1)} YD AIR GAIN`;
+        const subTxt = isFg && this.mhSol.heightAtCrossbarFt !== null
+          ? (compact ? `MH ${mhYd.toFixed(1)} · ${this.mhSol.heightAtCrossbarFt.toFixed(0)}ft@60` : `MH ${mhYd.toFixed(1)} YD (${this.mhSol.heightAtCrossbarFt.toFixed(0)}ft@60)`)
+          : `MH ${mhYd.toFixed(1)} YD vs OP ${opYd.toFixed(1)}`;
+
+        ctx.font = compact
+          ? '800 7.8px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const w1 = ctx.measureText(headTxt).width;
+        ctx.font = '800 7.3px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const w2 = ctx.measureText(subTxt).width;
+        const cardW = Math.max(w1, w2) + 14;
+        const cardH = compact ? 27 : 29;
+        const cardX = W - cardW - 8;
+        const cardY = stackWind ? 46 : 42;
+
+        ctx.fillStyle = isFg ? 'rgba(255, 248, 230, 0.96)' : 'rgba(236, 253, 245, 0.96)';
+        ctx.strokeStyle = isFg ? '#D99B00' : '#059669';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.roundRect(cardX, cardY, cardW, cardH, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isFg ? '#9A6604' : '#047857';
+        ctx.font = compact
+          ? '800 7.8px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '800 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillText(isFg ? `OP ${opYd.toFixed(1)} YD (SHORT)` : `OP ${opYd.toFixed(1)} YD`, Math.max(padL + 64, x1 - 7), turfY - 16);
-        ctx.fillStyle = isFg ? '#9A6604' : '#00338D';
-        const mhTag = isFg && this.mhSol.heightAtCrossbarFt !== null
-          ? `MH ${mhYd.toFixed(1)} YD (${this.mhSol.heightAtCrossbarFt.toFixed(0)}ft@60)`
-          : `MH ${mhYd.toFixed(1)} YD`;
-        const mhW = ctx.measureText(mhTag).width;
-        if (x2 + 6 + mhW <= W - 6) {
-          ctx.textAlign = 'left';
-          ctx.fillText(mhTag, x2 + 6, turfY - 16);
-        } else {
-          ctx.textAlign = 'right';
-          ctx.fillText(mhTag, W - 8, turfY - 56);
-        }
+        ctx.fillText(headTxt, cardX + cardW - 7, cardY + (compact ? 8.5 : 9.5));
+
+        ctx.fillStyle = isFg ? '#784E06' : '#00338D';
+        ctx.font = '800 7.3px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(subTxt, cardX + cardW - 7, cardY + (compact ? 19.5 : 21));
         ctx.restore();
       }
 
@@ -13265,7 +13334,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
           actors: [
             { id: '4',  tag: 'COOK',  team: 'BUF', role: 'hot', pts: [[0,0.50,0.84],[1.0,0.50,0.83],[2.2,0.61,0.66],[3.5,0.51,0.26]] },
             { id: '17', tag: 'ALLEN', team: 'BUF', role: 'off', pts: [[0,0.50,0.72],[1.0,0.50,0.73],[2.2,0.44,0.78],[3.5,0.34,0.74]] },
-            { id: '88', tag: 'KNOX',  team: 'BUF', role: 'off', pts: [[0,0.33,0.71],[1.0,0.42,0.70],[2.2,0.65,0.60],[3.5,0.69,0.56]] },
+            { id: '88', tag: 'KNOX',  team: 'BUF', role: 'off', tagAbove: true, pts: [[0,0.33,0.71],[1.0,0.42,0.70],[2.2,0.65,0.60],[3.5,0.69,0.56]] },
             { id: 'RG', tag: 'PULL',  team: 'BUF', role: 'off', pts: [[0,0.54,0.66],[1.0,0.55,0.68],[2.2,0.62,0.56],[3.5,0.64,0.48]] },
             { id: 'OLB',tag: 'EDGE',  team: 'DEN', role: 'def', pts: [[0,0.66,0.60],[1.0,0.66,0.60],[2.2,0.68,0.58],[3.5,0.72,0.57]] },
             { id: 'LB1',tag: 'ILB',   team: 'DEN', role: 'def', pts: [[0,0.46,0.50],[1.0,0.49,0.50],[2.2,0.58,0.51],[3.5,0.64,0.50]] },
@@ -13562,7 +13631,7 @@ window.__BILLS_VIDEOS__ = {"meta":{"season":2026,"verifiedAtUTC":"2026-12-25T05:
           ctx.fillText(a.id, x, y + 0.4);
           ctx.fillStyle = '#0A0F1E';
           ctx.font = '800 7px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(a.tag, x, y + 16);
+          ctx.fillText(a.tag, x, a.tagAbove ? y - 14.5 : y + 16);
         } else if (a.role === 'denOff') {
           // Broncos offense (hollow orange circle)
           if (a.id === 'NIX' && t >= 3.0) {
