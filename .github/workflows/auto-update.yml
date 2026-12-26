@@ -1,0 +1,151 @@
+name: Auto-Update NFL Results & 20k-Trial Odds
+
+# Triggers ONLY on targeted NFL post-game schedules and manual dispatch (never `push`).
+# Pushing updated `index.html` to `main` cleanly triggers GitHub Pages deployment
+# without infinite workflow loops (deliberately omits `[skip ci]` so Pages builds!).
+on:
+  schedule:
+    # Post-TNF (Fri UTC), Post-Sat Night (Sun UTC), Post-SNF / Conf Champ / SB LXI (Mon UTC), Post-MNF / WC Mon (Tue UTC)
+    - cron: '30 4 * * 0,1,2,5'
+    - cron: '15 5 * * 0,1,2,5'
+    # Post-Fri afternoon & nightcap holiday games (Sat UTC) + Post-Sat 1:00 PM ET games
+    - cron: '30 1 * * 6'
+    - cron: '45 4 * * 6'
+    - cron: '30 21 * * 6'
+    # Post-Sat 4:30 PM ET (Sun UTC) & Post-Sun 4:25 PM ET (Mon UTC) + OT buffer
+    - cron: '30 0 * * 0,1'
+    - cron: '15 1 * * 0,1'
+    # Post-Sun 1:00 PM ET early slate + OT buffer
+    - cron: '15 21 * * 0'
+    - cron: '0 22 * * 0'
+    # Daily 14:00 UTC morning catch-up sweep (stat corrections, flex updates, roster totals)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force rewrite & commit index.html even if no game results changed'
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: 'Run live fetch, 20k-trial sim & validators without modifying index.html'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bills-road-to-superbowl-auto-update
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    name: Sync ESPN NFL Data & Run 20,000-Trial Monte Carlo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12 (stdlib only — zero pip packages)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22 (for JS syntax & BillsSimEngine smoke verification)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch live ESPN NFL data & run 20,000-trial simulation
+        id: update
+        env:
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=(--summary-json /tmp/updater_summary.json)
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 scripts/update_site.py "${ARGS[@]}"
+
+      - name: Independent verification gate (sentinel integrity + node --check + BillsSimEngine smoke)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          python3 scripts/update_site.py --verify-only
+
+      - name: Publish GitHub Actions Step Summary
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          from pathlib import Path
+
+          p = Path("/tmp/updater_summary.json")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if not p.is_file() or not summary_path:
+              raise SystemExit(0)
+          s = json.loads(p.read_text(encoding="utf-8"))
+          b = s.get("bills") or {}
+          ng = s.get("nextGame") or {}
+          tl = s.get("topLeverageGame") or {}
+          cal = s.get("calibrationLOO") or {}
+          tm = s.get("timingsSec") or {}
+
+          lines = [
+              "## Buffalo Bills Auto-Updater Run Summary",
+              "",
+              f"- **Status:** `{s.get('status')}` | **Synced (UTC):** `{s.get('asOfUtc')}` | **Phase:** `{s.get('seasonPhase')}`",
+              f"- **Regular Season Progress:** `{s.get('completedRegSeasonGames')}/272` final (`{s.get('remainingRegSeasonGames')}` remaining)",
+              f"- **Runtime:** `{tm.get('total')}s` (fetch `{tm.get('fetch')}s`, 20k-trial sim `{tm.get('simulation')}s`)",
+              "",
+              "| Metric | Value |",
+              "| :--- | :--- |",
+              f"| **Buffalo Bills Record & Seed** | `{b.get('record')}` (AFC `#{b.get('seed')}`) |",
+              f"| **Power Rating / Elo** | `{b.get('rating'):+.3f}` pts / `{b.get('elo')}` Elo |",
+              f"| **AFC #1 Seed Odds** | **{b.get('seed1Pct')}%** (`{b.get('clinchHeadline')}`) |",
+              f"| **AFC Championship / SB Appear / SB LXI Win** | `{b.get('confChampPct')}%` / `{b.get('sbAppearPct')}%` / **{b.get('sbWinPct')}%** |",
+              f"| **Next Game** | `{ng.get('shortTitle', 'Season Complete')}` ({ng.get('date', '—')} {ng.get('timeET', '')} ET, {ng.get('network', '—')}) |",
+              f"| **#1 Leverage Game** | `{tl.get('label', 'None')}` (Root `{tl.get('billsRootFor', '—')}`, #1 swing `{((tl.get('swing') or {}).get('seed1DeltaPct', 0)):+.2f}%`) |",
+              f"| **LOO Brier Calibration** | `{cal.get('brierScore')}` across `{cal.get('gamesEvaluated')}` games (`{cal.get('accuracy')}`) |",
+          ]
+          with open(summary_path, "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          PYEOF
+
+      - name: Commit and push updated index.html to main
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html; then
+            echo "No changes to index.html — skipping commit."
+            exit 0
+          fi
+
+          COMMIT_MSG=$(python3 - <<'PYEOF'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("/tmp/updater_summary.json").read_text(encoding="utf-8"))
+          b = s.get("bills") or {}
+          rec = b.get("record", "")
+          s1 = b.get("seed1Pct", "")
+          sb = b.get("sbWinPct", "")
+          print(f"chore(data): auto-update NFL results & 20k-trial odds (BUF {rec} | #1 {s1}% | SB {sb}%)")
+          PYEOF
+          )
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "$COMMIT_MSG"
+          git pull --rebase origin main
+          git push origin main
