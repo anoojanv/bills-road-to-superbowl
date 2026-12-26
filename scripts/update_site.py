@@ -919,7 +919,7 @@ def load_snapshot_bundle(
     """
     Load either:
       (a) a full ESPN raw snapshot saved with `--save-snapshot`, OR
-      (b) a curated post-game intel snapshot (e.g. `/home/antigravity/research/post-xmas-wk16-intel.json`).
+      (b) a curated post-game intel snapshot (e.g. `snapshots/post-game-intel.json`).
     """
     raw = json.loads(snapshot_path.read_text(encoding="utf-8"))
 
@@ -3893,7 +3893,7 @@ def validate_candidate_html(
     # Check local-path leaks inside injected payloads
     for key, obj in parsed.items():
         dumped = json.dumps(obj)
-        for bad in ("/home/antigravity", "/Users/", "file:///", "C:\\\\"):
+        for bad in ("/home/", "/Users/", "file:///", "C:\\\\"):
             if bad in dumped:
                 report["leaksFound"].append(f"{key}:{bad}")
     if report["leaksFound"]:
