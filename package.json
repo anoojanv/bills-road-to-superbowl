@@ -1,0 +1,12 @@
+{
+  "name": "bills-road-to-superbowl",
+  "version": "9.0.0",
+  "private": true,
+  "description": "Buffalo Bills 2026 Road to Super Bowl LXI — FIELD OS Live Auto-Sync Spatial Studio",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
