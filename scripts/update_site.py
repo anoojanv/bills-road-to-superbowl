@@ -873,13 +873,71 @@ def fetch_live_espn_bundle(
         except UpdaterError:
             return (aid, None)
 
+    def _fetch_rushing_leaders() -> Optional[List[Dict[str, Any]]]:
+        try:
+            ldr_url = f"{ESPN_CORE_BASE}/seasons/{SEASON_YEAR}/types/2/leaders?limit=5"
+            ldr_raw = http_get_json(ldr_url, retries=2, timeout=10.0)
+            rush_cat = None
+            for cat in (ldr_raw.get("categories") or []):
+                if cat.get("name") == "rushingYards":
+                    rush_cat = cat
+                    break
+            if not rush_cat:
+                return None
+            out_rows: List[Dict[str, Any]] = []
+            for rank_i, item in enumerate((rush_cat.get("leaders") or [])[:4], start=1):
+                ath_ref = (item.get("athlete") or {}).get("$ref")
+                tm_ref = (item.get("team") or {}).get("$ref")
+                st_ref = (item.get("statistics") or {}).get("$ref")
+                if not ath_ref or not tm_ref:
+                    continue
+                ath_d = http_get_json(ath_ref, retries=1, timeout=8.0)
+                tm_d = http_get_json(tm_ref, retries=1, timeout=8.0)
+                abbr = norm_abbr(tm_d.get("abbreviation"))
+                yds = int(round(safe_float(item.get("value"))))
+                att = 0
+                tds = 0
+                avg = 0.0
+                gp_p = 0
+                if st_ref:
+                    try:
+                        st_d = http_get_json(st_ref, retries=1, timeout=8.0)
+                        for sc in ((st_d.get("splits") or {}).get("categories") or []):
+                            cname = sc.get("name")
+                            smap = {s.get("name"): safe_float(s.get("value")) for s in (sc.get("stats") or [])}
+                            if cname == "general" and smap.get("gamesPlayed", 0) > 0:
+                                gp_p = int(round(smap["gamesPlayed"]))
+                            elif cname == "rushing":
+                                att = int(round(smap.get("rushingAttempts", 0)))
+                                tds = int(round(smap.get("rushingTouchdowns", 0)))
+                                avg = round(smap.get("yardsPerRushAttempt", 0.0), 1)
+                                if smap.get("rushingYards", 0) > 0:
+                                    yds = int(round(smap["rushingYards"]))
+                    except UpdaterError:
+                        pass
+                out_rows.append({
+                    "rank": rank_i,
+                    "name": str(ath_d.get("displayName") or ""),
+                    "abbr": abbr,
+                    "yards": yds,
+                    "att": att,
+                    "avg": avg if avg > 0 else (round(yds / att, 1) if att > 0 else 0.0),
+                    "tds": tds,
+                    "gamesPlayed": gp_p,
+                })
+            return out_rows if len(out_rows) >= 2 else None
+        except UpdaterError:
+            return None
+
     bills_summaries_raw: Dict[str, Dict[str, Any]] = {}
     bills_summaries_parsed: Dict[str, Dict[str, Any]] = {}
     athlete_stats_raw: Dict[str, Dict[str, Any]] = {}
+    rushing_leaders_raw: Optional[List[Dict[str, Any]]] = None
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         sum_futs = [pool.submit(_fetch_summary, eid) for eid in summary_targets]
         ath_futs = [pool.submit(_fetch_athlete, aid) for aid in unique_athlete_ids]
+        rush_fut = pool.submit(_fetch_rushing_leaders)
 
         for eid, raw in (f.result() for f in sum_futs):
             if raw is not None:
@@ -888,6 +946,7 @@ def fetch_live_espn_bundle(
         for aid, raw in (f.result() for f in ath_futs):
             if raw is not None:
                 athlete_stats_raw[aid] = raw
+        rushing_leaders_raw = rush_fut.result()
 
     bundle = {
         "sourceType": "espn_live",
@@ -899,6 +958,7 @@ def fetch_live_espn_bundle(
         "billsSummaries": bills_summaries_parsed,
         "bufTeamStats": buf_team_stats_raw,
         "athleteStats": athlete_stats_raw,
+        "rushingLeaders": rushing_leaders_raw,
         "snapshotExtras": None,
     }
 
@@ -2055,11 +2115,13 @@ def compute_leverage_table(
         favorable_team = away if buf_wants == "away" else home
         unfavorable_team = home if buf_wants == "away" else away
 
+        po_wk_map = {"WC": 19, "DIV": 20, "CONF": 21, "SB": 22}
+        po_rnd = g.get("playoffRound") or g.get("round")
         rows.append({
             "gameId": gid,
-            "week": g.get("week", 19),
+            "week": g.get("week") if g.get("week") is not None else po_wk_map.get(str(po_rnd or "").upper(), 19),
             "seasonType": g.get("seasonType", 3 if season_phase == "playoffs" else 2),
-            "playoffRound": g.get("playoffRound") or g.get("round"),
+            "playoffRound": po_rnd,
             "away": away,
             "home": home,
             "label": g["label"],
@@ -2608,6 +2670,31 @@ def _apply_live_athlete_stats(roster: Dict[str, Any], bundle: Dict[str, Any], bu
                     st["puntReturnAvg"] = round(ret.get("yardsPerPuntReturn", st.get("puntReturnAvg", 0.0)), 1)
 
 
+PO_ROUND_WEEK = {"WC": 19, "DIV": 20, "CONF": 21, "SB": 22}
+
+
+def compute_current_week(rem_reg_games: List[Dict[str, Any]], playoff_state: Dict[str, Any]) -> int:
+    """Compute canonical current NFL week across regular season (1..18) and playoffs (19..22)."""
+    if rem_reg_games:
+        return min(g["week"] for g in rem_reg_games)
+    if playoff_state.get("superBowlWinner"):
+        return 22
+    sched_po = playoff_state.get("scheduledPlayoffGames") or []
+    if sched_po:
+        return min(PO_ROUND_WEEK.get(str(pg.get("round") or "").upper(), 19) for pg in sched_po)
+    comp_po = playoff_state.get("completedPlayoffGames") or []
+    by_rnd: Dict[str, int] = defaultdict(int)
+    for pg in comp_po:
+        by_rnd[str(pg.get("round") or "").upper()] += 1
+    if by_rnd["SB"] >= 1 or by_rnd["CONF"] >= 2:
+        return 22
+    if by_rnd["DIV"] >= 4:
+        return 21
+    if by_rnd["WC"] >= 6:
+        return 20
+    return 19
+
+
 def merge_bills_data(
     existing_data: Dict[str, Any],
     bundle: Dict[str, Any],
@@ -2870,8 +2957,12 @@ def merge_bills_data(
             entry["status"] = "live" if pg["state"] == "in" else "upcoming"
             entry["result"] = None
             entry["overtime"] = False
-            entry["billsScore"] = None
-            entry["oppScore"] = None
+            entry["billsScore"] = pg["homeScore"] if (is_home and pg["state"] == "in") else (
+                pg["awayScore"] if (not is_home and pg["state"] == "in") else None
+            )
+            entry["oppScore"] = pg["awayScore"] if (is_home and pg["state"] == "in") else (
+                pg["homeScore"] if (not is_home and pg["state"] == "in") else None
+            )
             entry["recordAfter"] = None
             entry.setdefault("headline", f"{entry['playoffRound']}: Bills {'vs.' if is_home or r_code == 'SB' else '@'} {entry['opponent']}")
             entry.setdefault("summary", "")
@@ -2924,8 +3015,8 @@ def merge_bills_data(
         opp_t = teams.get(opp_ab)
         loc = ng.get("location", "away")
         hfa_buf = HFA_PTS if loc == "home" else (-HFA_PTS if loc == "away" else 0.0)
-        win_prob = round(100.0 * logistic_win_prob(buf["rating"], opp_t["rating"], hfa_a=hfa_buf), 1) if opp_t else 50.0
-        model_spread = round((buf["rating"] - opp_t["rating"]) + hfa_buf, 1) if opp_t else 0.0
+        win_prob = round(100.0 * logistic_win_prob(buf["rating"], opp_t["rating"], hfa_a=hfa_buf), 1) if opp_t else None
+        model_spread = round((buf["rating"] - opp_t["rating"]) + hfa_buf, 1) if opp_t else None
         summ_next = (bundle.get("billsSummaries") or {}).get(ng.get("espnEventId") or "")
         spread_str = ng.get("spread")
         ou_val = ng.get("overUnder")
@@ -2942,6 +3033,17 @@ def merge_bills_data(
             ou_val = ou_val or eo.get("overUnder")
 
         round_lbl = ng.get("playoffRound") or f"Week {ng['week']}"
+        if ng.get("isPlayoff"):
+            rc = str(ng.get("playoffRoundCode") or "").upper()
+            po_stakes_map = {
+                "WC": "Win and advance to the AFC Divisional Round.",
+                "DIV": "Win and advance to the AFC Championship Game.",
+                "CONF": "Win the AFC Championship and advance to Super Bowl LXI at SoFi Stadium.",
+                "SB": "Super Bowl LXI — Win Buffalo's first Lombardi Trophy at SoFi Stadium.",
+            }
+            stakes_txt = po_stakes_map.get(rc, f"{round_lbl} elimination matchup.")
+        else:
+            stakes_txt = clinch_status["clinchDetail"]
         next_game = {
             "gameId": ng.get("gameId"),
             "espnEventId": ng.get("espnEventId"),
@@ -2949,12 +3051,14 @@ def merge_bills_data(
             "week": ng.get("week"),
             "isPlayoff": bool(ng.get("isPlayoff")),
             "playoffRound": ng.get("playoffRound"),
+            "playoffRoundCode": ng.get("playoffRoundCode"),
             "roundLabel": round_lbl,
             "title": f"{round_lbl} {'vs' if loc != 'away' else '@'} {TEAM_META.get(opp_ab, {}).get('name', opp_ab)}",
             "shortTitle": f"{'WK ' + str(ng['week']) if not ng.get('isPlayoff') else ng.get('playoffRoundCode', 'PO')} {'vs' if loc != 'away' else '@'} {opp_ab}",
             "opponent": ng.get("opponent"),
             "opponentAbbr": opp_ab,
             "opponentRecord": opp_t["record"] if opp_t else "",
+            "isTbd": opp_t is None,
             "location": loc,
             "venue": ng.get("venue"),
             "date": ng.get("date"),
@@ -2969,17 +3073,13 @@ def merge_bills_data(
             "espnPredictorBufWinPct": summ_next.get("predictorBufWinPct") if summ_next else (
                 (snap_next.get("earlyOdds") or {}).get("espnMatchupPredictorBufWinPct") if snap_next else None
             ),
-            "stakes": clinch_status["clinchDetail"],
+            "stakes": stakes_txt,
         }
     data["nextGame"] = next_game
 
     # 3. Update top-level `lastSyncedUtc`, `season2026`, `meta`
     data["lastSyncedUtc"] = now_utc
-    current_week = (
-        min((g["week"] for g in rem_reg), default=18)
-        if rem_reg
-        else (19 + len({pg["round"] for pg in playoff_state["completedPlayoffGames"]}))
-    )
+    current_week = compute_current_week(rem_reg, playoff_state)
     data["season2026"] = {
         "season": SEASON_YEAR,
         "postseason": f"{SEASON_YEAR}-{str(SEASON_YEAR + 1)[-2:]}",
@@ -3308,6 +3408,41 @@ def merge_bills_data(
                 data["superBowlLXI"]["finalScore"] = f"{sbg['away']} {sbg['awayScore']}, {sbg['home']} {sbg['homeScore']}"
                 data["superBowlLXI"]["champion"] = sbg["winner"]
 
+    # 9. Update `rushingRace` (live NFL Rushing Title tracker — James Cook III vs Jahmyr Gibbs & field)
+    rl_raw = bundle.get("rushingLeaders")
+    if isinstance(rl_raw, list) and len(rl_raw) >= 2:
+        prev_rr = data.get("rushingRace") if isinstance(data.get("rushingRace"), dict) else {}
+        prev_notes = {
+            (r.get("name"), r.get("abbr")): r.get("note")
+            for r in (prev_rr.get("top4") or [])
+            if isinstance(r, dict) and r.get("note")
+        }
+        top4_out: List[Dict[str, Any]] = []
+        for row in rl_raw[:4]:
+            ab = row.get("abbr") or ""
+            tm_obj = teams.get(ab)
+            tm_rem = max(0, 17 - tm_obj["gp"]) if tm_obj else max(0, 17 - safe_int(row.get("gamesPlayed")))
+            rec_row: Dict[str, Any] = {
+                "rank": safe_int(row.get("rank"), len(top4_out) + 1),
+                "name": str(row.get("name") or ""),
+                "abbr": ab,
+                "yards": safe_int(row.get("yards")),
+                "att": safe_int(row.get("att")),
+                "avg": round(safe_float(row.get("avg")), 1),
+                "tds": safe_int(row.get("tds")),
+                "gamesPlayed": safe_int(row.get("gamesPlayed")),
+                "gamesRemaining": tm_rem,
+            }
+            prior_note = prev_notes.get((rec_row["name"], ab))
+            if prior_note and len(rem_reg) > 0:
+                rec_row["note"] = prior_note
+            top4_out.append(rec_row)
+        data["rushingRace"] = {
+            "updatedUtc": now_utc,
+            "seasonComplete": len(rem_reg) == 0,
+            "top4": top4_out,
+        }
+
     return data
 
 
@@ -3433,7 +3568,7 @@ def build_sim_verified(
         p_h = logistic_win_prob(teams[pg["home"]]["rating"], teams[pg["away"]]["rating"], hfa_a=hfa)
         rem_sched_out.append({
             "gameId": pg["gameId"],
-            "week": 19,
+            "week": PO_ROUND_WEEK.get(str(pg.get("round") or "").upper(), 19),
             "seasonType": 3,
             "playoffRound": pg["round"],
             "away": pg["away"],
@@ -3447,7 +3582,7 @@ def build_sim_verified(
             "homeWinProbPct": round(100.0 * p_h, 1),
         })
 
-    current_week = min((g["week"] for g in rem_reg_games), default=18)
+    current_week = compute_current_week(rem_reg_games, playoff_state)
 
     bills_summary = {
         **all_t["BUF"],
@@ -3550,7 +3685,7 @@ def build_sim_engine_state(
     pivotal_ids = {r["gameId"] for r in leverage}
 
     # Exact canonical division-grouped 32-team array matching BillsSimEngine TypedArray layout
-    # [abbr, name, confIdx, divIdx, w, l, t, pf, pa, sos, clinchedDiv, cw, cl, ct, dw, dl, dt, clinchedBye, espnSeed]
+    # [abbr, name, confIdx, divIdx, w, l, t, pf, pa, sos, clinchedDiv, cw, cl, ct, dw, dl, dt, clinchedBye, espnSeed, rating]
     raw_teams = []
     for ab in ID_TO_ABBR:
         t = teams[ab]
@@ -3574,6 +3709,7 @@ def build_sim_engine_state(
             t["divT"],
             1 if t["clinchedBye"] else 0,
             t["espnSeed"],
+            round(t["rating"], 3),
         ])
 
     # Compress H2H pairs into net-nonzero [winner, loser, count] or flat pairs (keep exact [w, l] pairs for backward simplicity!)
@@ -3642,6 +3778,8 @@ def build_sim_engine_state(
                     "away": pg["away"],
                     "home": pg["home"],
                     "label": pg["label"],
+                    "kickoffUtc": pg.get("kickoffUtc"),
+                    "network": pg.get("network"),
                     "neutralSite": bool(pg.get("neutralSite") or pg["round"] == "SB"),
                 }
                 for pg in playoff_state["scheduledPlayoffGames"]
@@ -3661,12 +3799,14 @@ VOLATILE_KEYS = {
     "generatedAtUTC",
     "pythonRuntimeSec",
     "lastSyncedUtc",
+    "updatedUtc",
     "asOfTimestampUTC",
     "asOfDate",
     "asOfContext",
     "asOfNote",
     "dataSnapshot",
     "hoursSinceKickoff",
+    "no1SeedProbabilitySource",
     "source",
     "syncSource",
 }
